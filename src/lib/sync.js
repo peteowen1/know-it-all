@@ -435,7 +435,7 @@ async function signInAndMerge(credential) {
       // Record the server's copy as agreed, so push sends only what the merge changed.
       for (const [k, e] of Object.entries(server)) {
         meta.updated[k] = e.updatedAt;
-        if (e.value !== null) meta.shadow[k] = e.value;
+        if (e.value !== null && isSyncedKey(k)) meta.shadow[k] = e.value;
       }
     }
   } catch (err) {
