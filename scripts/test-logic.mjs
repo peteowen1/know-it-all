@@ -981,6 +981,14 @@ test('missing link: people clues are surnames, not giveaway full names', () => {
     assert.deepEqual(d, { sqt_v4_b: '2', sqt_v4_new: 'x', sqt_v4_gone: null });
   });
 
+  test('sync: a shadow key that is not synced is never sent as a deletion', () => {
+    // The Worker answers 400 to a whole batch holding one key it does not sync.
+    const stray = ['sqt_v4_live_tab', 'kia_sync', 'someone_elses_key'];
+    for (const k of stray) assert.equal(isSyncedKey(k), false, k);
+    const shadow = { sqt_v4_a: '1', ...Object.fromEntries(stray.map((k) => [k, 'x'])) };
+    assert.deepEqual(diffSnapshot({ sqt_v4_a: '1' }, shadow), {});
+  });
+
   test('sync: pull takes only keys newer than this device last saw', () => {
     const server = {
       sqt_v4_stats: { value: 'new', updatedAt: 200 },

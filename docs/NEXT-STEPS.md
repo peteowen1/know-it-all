@@ -1,35 +1,33 @@
 # Know-It-All: next steps
 
-The living queue. Each item is marked OPEN until it ships or is dropped; delete
-it then (decisions worth keeping go in the commit or PR). Started 2026-10-18.
-Older reviews: `REVIEW-2026-10-17.md`, `PLAYTEST-2026-10-01.md`,
-`OVERNIGHT-2026-10-18.md`.
+Status as at 2026-12-06: live. The living queue. Each item is marked OPEN until
+it ships or is dropped; delete it then (decisions worth keeping go in the commit
+or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
+`docs/DATA-NOTES.md`. Older reviews: `REVIEW-2026-10-17.md`,
+`PLAYTEST-2026-10-01.md`, `OVERNIGHT-2026-10-18.md`.
 
 ## Needs Pete
 
-- None right now.
+- OPEN **Buy `know-it-all.fyi`** (2026-12-06): picked at Cloudflare Registrar,
+  $5.20 a year. Done when: Pete has paid. Then a session adds it to `routes` in
+  `wrangler.toml` beside `quiz.peteowen.dev` and ships it with the link
+  previews below.
+- OPEN **Leaderboards: first real use** (Pete, 2026-11-26). Clock on every
+  game (#96, #97) and boards, friends and groups (#98, #99) are live, not yet
+  used with two real accounts. Done when: Pete adds a friend from a second
+  account. Then group member removal and the weekend quiz timer. Plan:
+  `docs/plans/LEADERBOARDS.md`.
 
-## Data
+## In flight
 
-- OPEN **Old Wikidata batches saved trimmed**: `data-raw/famous/entities/*.json`
-  (519 batches) and the first 201 of `entities-vital/` were saved slimmed, before
-  the save-raw rule. New batches are raw. Refetching them is about 750 requests;
-  only worth it if a field we dropped is wanted.
+- OPEN **Link previews and a sync guard, on `dev`, not shipped** (2026-12-06):
+  a picture for pasted links (`public/og-image.png`, drawn by
+  `scripts/build-og-image.mjs`) and a guard so a server key the app no longer
+  syncs is never sent as a deletion. Done when: reviewed and merged in one PR
+  with the domain change. Each screen still shares one preview; a title per
+  screen would need the Worker to rewrite the page.
 
 ## Build
-
-- OPEN **Timed rounds and leaderboards** (Pete, 2026-11-26). Phase 1 shipped:
-  the clock on every game (#96, #97) except the weekend quiz and Daily five.
-  Next: Phase 2 boards, starting by asking Pete how often random boards
-  reset. Plan: `docs/plans/LEADERBOARDS.md`. Done when boards are live.
-
-- OPEN **Four by four tricks**: hidden words, traps and red herrings (#56) and
-  fill-the-gap groups (2026-10-20: 30 puzzles from 20 phrases, 17 with a
-  famous-surname red herring) live in `scripts/fbf-variety.mjs`, which reruns
-  after any Four by four rebuild and only tops up. Traps are all "Famous X"
-  puzzles. A herring surname is capped at two puzzles from now on (Sally Field
-  was already in three). Gold, Silver, ___ Cake and ___mark found no fit in the
-  10 new slots; they are there for the next top-up.
 
 - OPEN **Map: 40 small countries left out** (2026-11-26): Find it on the
   map asks only countries at least 8 px across at 360 px wide
@@ -37,67 +35,27 @@ Older reviews: `REVIEW-2026-10-17.md`, `PLAYTEST-2026-10-01.md`,
   the list: microstates, most island nations, plus Sri Lanka, Taiwan,
   Singapore, Cyprus, Luxembourg. A zoomed South and East Asia view would add
   Sri Lanka and Taiwan; islands need a different way to ask (a dot to tap,
-  or pinch zoom).
+  or pinch zoom). Done when: Sri Lanka and Taiwan can be asked.
+
 ## Fix (small, from the 2026-11-25 full review)
 
-- OPEN **Sync clashes: two rare cases left** (after the 2026-11-25 clash fix).
+- OPEN **Sync clashes: rare cases left** (after the 2026-11-25 clash fix).
   A refused push merges progress, done-today and counted marks; other keys
   (rounds, settings, `word_play_history`) keep this device's copy, so a word
-  history built on both devices keeps only one side. And a push whose reply is
-  lost, followed by another device writing before this one retries, adds that
-  lost batch twice. Both need the clash plus a second coincidence. Update
-  2026-11-25: the second case is fixed by write ids (kv_writes); left: more
-  than 10 different unsent values for one key while offline evicts the lost
-  write's entry. Also a second open tab is not remounted when the first tab
-  merges a clash (the storage listener watches only kia_sync), so it can save
-  its stale in-memory copy back.
+  history built on both devices keeps only one side. More than 10 different
+  unsent values for one key while offline evicts a lost write's entry
+  (kv_writes), so that batch can be added twice. And a second open tab is not
+  remounted when the first tab merges a clash (the storage listener watches
+  only kia_sync), so it can save its stale in-memory copy back. Each needs the
+  clash plus a second coincidence. Done when: each has a test and a fix, or is
+  dropped as too rare.
 - OPEN **Progress page still counts removed Vault questions**: the Vault tab
   and drills now skip ids no longer in the bank (2026-11-25), but
   `AnalyticsDashboard` "N tracked in the vault" uses App's `vaultSummary`,
   which cannot see the bank until it loads. Small; prune only once every
-  device runs a bundle with the same bank, or a stale tab deletes new ids.- OPEN **Account switch backup has no restore button**: signing in as a
+  device runs a bundle with the same bank, or a stale tab deletes new ids.
+  Done when: the count matches the Vault tab.
+- OPEN **Account switch backup has no restore button**: signing in as a
   different account keeps what was played here while signed out in
-  `kia_switched_from` (2026-11-26), one slot, readable only in devtools. Add a
-  "bring back" option if anyone shares a device.
-- OPEN **Unconfirmed: server keys outside `isSyncedKey` in the shadow**
-  (review, 2026-11-26): sign-in copies every server key into `meta.shadow`;
-  one that fails `isSyncedKey` is never in local, so `diffSnapshot` may send
-  it as a deletion. Check `diffSnapshot` and the Worker's key check.
-
-## Check
-
-- OPEN **Fame lines (was Match the curve) reasons**: 236 of 281 peaks have a line saying why
-  (`scripts/curve-reasons.json`, checked by hand from Wikipedia's weekly Top 25
-  Report, saved raw in `data-raw/famous/top25/`). 45 have none and show the
-  month only. A reason is dropped when the person's peak month moves, so after
-  `npm run data:famous` and `npm run data:curves`, run
-  `node scripts/fetch-top25.mjs` and write lines for the new peaks. Tried and
-  dropped: Portal:Current events explained 6 of 21 pilot peaks (no film or TV
-  releases); the Top 25 Report explained 18.
-
-- OPEN **Who am I works clues**: 2,779 of 4,455 top-15 people have one
-  (2026-10-24); the answer is always one of them. Works the person's Wikipedia
-  opening links come first (#72); a kind it backs none of is passed over (#76)
-  unless Wikidata lists the work among their notable works (#80). Band members
-  get their band's works when the opening links the band, released in their
-  years and not covers (`scripts/fetch-famous-bands.mjs`): Marc Bolan "Recorded
-  Electric Warrior and Hot Love". The second work is one they won a major
-  award for, if any (`scripts/fetch-famous-awards.mjs`; 15+ sitelinks, no
-  Razzies or fan votes): Diane Keaton "The Godfather and Annie Hall". Known
-  misses: Dave Mustaine gets Kill 'Em All (fired months before it); about 15
-  of the 243 award picks are weaker (Gene Kelly: Invitation to the Dance, not
-  Singin' in the Rain); Wikidata ties Sally Field's Oscars to no film, so she
-  gets Brothers & Sisters. Raw data is `data-raw/famous/works-v2`, `bands/`,
-  `awards/` and `leads/`. New top-15 people: `npm run data:famous`, then
-  `node scripts/fetch-famous-works.mjs`, `fetch-famous-bands.mjs`,
-  `fetch-famous-awards.mjs` and `fetch-famous-leads.mjs`, then
-  `npm run data:famous` again.
-
-- OPEN **Download sizes**: three games load a small file of their own, built by
-  `scripts/build-game-slices.mjs` (#73, #78), and Google's sign-in script waits
-  for the account menu (#79). On a slow phone (Lighthouse mobile) on
-  2026-10-24: Clue ladder 4.36 s to its first screen (was 8.42 s), Who am I
-  3.65 s (7.25 s), Odd one out 2.09 s (5.10 s). Still loading the full files,
-  gzipped: `famous.json` 670 KB (Famous first names), `obscure.json` 334 KB
-  (Obscure-est, Missing link), the question bank about 835 KB (quizzes).
-  Revisit if one of those feels slow.
+  `kia_switched_from` (2026-11-26), one slot, readable only in devtools.
+  Parked until someone shares a device; then add a "bring back" option.

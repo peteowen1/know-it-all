@@ -25,7 +25,12 @@ export const isSyncedKey = (k) => KEY_PATTERN.test(k) && !LOCAL_ONLY.has(k);
 export function diffSnapshot(current, shadow) {
   const changes = {};
   for (const [k, v] of Object.entries(current)) if (shadow[k] !== v) changes[k] = v;
-  for (const k of Object.keys(shadow)) if (!(k in current) && shadow[k] !== null) changes[k] = null;
+  // A key that is not synced is never in `current`, so one left in the shadow
+  // (the server held it from before it became local-only) would go out as a
+  // deletion, and the Worker refuses the whole batch over one bad key.
+  for (const k of Object.keys(shadow)) {
+    if (!(k in current) && shadow[k] !== null && isSyncedKey(k)) changes[k] = null;
+  }
   return changes;
 }
 
