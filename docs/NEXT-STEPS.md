@@ -1,6 +1,6 @@
 # Know-It-All: next steps
 
-Status as at 2026-12-06: live. The living queue. Each item is marked OPEN until
+Status as at 2026-12-08: live. The living queue. Each item is marked OPEN until
 it ships or is dropped; delete it then (decisions worth keeping go in the commit
 or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
 `docs/DATA-NOTES.md`. Older reviews: `REVIEW-2026-10-17.md`,
@@ -8,14 +8,13 @@ or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
 
 ## Needs Pete
 
-- OPEN **`know-it-all.fyi` as a second address** (bought 2026-12-08). Added to
-  `routes` in `wrangler.toml` beside `quiz.peteowen.dev`; the "Edit Cloudflare
-  Workers" token now covers both zones. Done when: the site loads at
-  https://know-it-all.fyi and Google sign-in works there (needs
-  `https://know-it-all.fyi` in the OAuth client's Authorised JavaScript
-  origins; the client lives in Google Cloud project "My First Project",
-  `crypto-ascent-361004`). Pete chose both addresses for now; making .fyi the main one
-  (hand-over plus redirect, share links, `og:image`) is a later decision.
+- OPEN **Make `know-it-all.fyi` the main address?** (2026-12-08). Both
+  addresses are live since #101 and Google sign-in works on both (OAuth client
+  in Google Cloud project "My First Project", `crypto-ascent-361004`). Pete
+  chose to keep both for now. Switching means a progress hand-over plus
+  redirect from `quiz.peteowen.dev`, and moving `APP_ORIGIN`
+  (`src/lib/syncConfig.js`), share links and `og:image` (`index.html`).
+  Done when: Pete decides.
 - OPEN **Leaderboards: first real use** (Pete, 2026-11-26). Clock on every
   game (#96, #97) and boards, friends and groups (#98, #99) are live, not yet
   used with two real accounts. Done when: Pete adds a friend from a second
