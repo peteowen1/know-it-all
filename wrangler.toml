@@ -4,9 +4,13 @@ name = "know-it-all"
 main = "worker/index.js"
 compatibility_date = "2026-09-01"
 
-# Serves the site at quiz.peteowen.dev; Cloudflare creates the DNS record and
-# certificate itself, because peteowen.dev is already on this account.
-routes = [{ pattern = "quiz.peteowen.dev", custom_domain = true }]
+# Serves the site at know-it-all.fyi and quiz.peteowen.dev; Cloudflare creates
+# the DNS records and certificates itself, because both zones are on this
+# account. The deploy token needs Workers Routes: Edit and DNS: Edit on both.
+routes = [
+  { pattern = "know-it-all.fyi", custom_domain = true },
+  { pattern = "quiz.peteowen.dev", custom_domain = true },
+]
 
 [assets]
 directory = "./dist"

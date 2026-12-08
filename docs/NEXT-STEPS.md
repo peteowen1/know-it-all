@@ -8,10 +8,13 @@ or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
 
 ## Needs Pete
 
-- OPEN **Buy `know-it-all.fyi`** (2026-12-06): picked at Cloudflare Registrar,
-  $5.20 a year. Done when: Pete has paid. Then a session adds it to `routes` in
-  `wrangler.toml` beside `quiz.peteowen.dev`. (Link previews already shipped in
-  #100, 2026-12-07.)
+- OPEN **`know-it-all.fyi` as a second address** (bought 2026-12-08). Added to
+  `routes` in `wrangler.toml` beside `quiz.peteowen.dev`; the "Edit Cloudflare
+  Workers" token now covers both zones. Done when: the site loads at
+  https://know-it-all.fyi and Google sign-in works there (needs
+  `https://know-it-all.fyi` in the OAuth client's Authorised JavaScript
+  origins). Pete chose both addresses for now; making .fyi the main one
+  (hand-over plus redirect, share links, `og:image`) is a later decision.
 - OPEN **Leaderboards: first real use** (Pete, 2026-11-26). Clock on every
   game (#96, #97) and boards, friends and groups (#98, #99) are live, not yet
   used with two real accounts. Done when: Pete adds a friend from a second
