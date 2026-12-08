@@ -8,24 +8,18 @@ or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
 
 ## Needs Pete
 
-- OPEN **Buy `know-it-all.fyi`** (2026-12-06): picked at Cloudflare Registrar,
-  $5.20 a year. Done when: Pete has paid. Then a session adds it to `routes` in
-  `wrangler.toml` beside `quiz.peteowen.dev` and ships it with the link
-  previews below.
+- OPEN **`know-it-all.fyi` as a second address** (bought 2026-12-08). Added to
+  `routes` in `wrangler.toml` beside `quiz.peteowen.dev`; the "Edit Cloudflare
+  Workers" token now covers both zones. Done when: the site loads at
+  https://know-it-all.fyi and Google sign-in works there (needs
+  `https://know-it-all.fyi` in the OAuth client's Authorised JavaScript
+  origins). Pete chose both addresses for now; making .fyi the main one
+  (hand-over plus redirect, share links, `og:image`) is a later decision.
 - OPEN **Leaderboards: first real use** (Pete, 2026-11-26). Clock on every
   game (#96, #97) and boards, friends and groups (#98, #99) are live, not yet
   used with two real accounts. Done when: Pete adds a friend from a second
   account. Then group member removal and the weekend quiz timer. Plan:
   `docs/plans/LEADERBOARDS.md`.
-
-## In flight
-
-- OPEN **Link previews and a sync guard, on `dev`, not shipped** (2026-12-06):
-  a picture for pasted links (`public/og-image.png`, drawn by
-  `scripts/build-og-image.mjs`) and a guard so a server key the app no longer
-  syncs is never sent as a deletion. Done when: reviewed and merged in one PR
-  with the domain change. Each screen still shares one preview; a title per
-  screen would need the Worker to rewrite the page.
 
 ## Build
 
