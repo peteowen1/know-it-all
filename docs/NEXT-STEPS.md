@@ -13,7 +13,8 @@ or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
   Workers" token now covers both zones. Done when: the site loads at
   https://know-it-all.fyi and Google sign-in works there (needs
   `https://know-it-all.fyi` in the OAuth client's Authorised JavaScript
-  origins). Pete chose both addresses for now; making .fyi the main one
+  origins; the client lives in Google Cloud project "My First Project",
+  `crypto-ascent-361004`). Pete chose both addresses for now; making .fyi the main one
   (hand-over plus redirect, share links, `og:image`) is a later decision.
 - OPEN **Leaderboards: first real use** (Pete, 2026-11-26). Clock on every
   game (#96, #97) and boards, friends and groups (#98, #99) are live, not yet
