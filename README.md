@@ -1,54 +1,91 @@
 # Know-It-All
 
-Trivia training, live at https://quiz.peteowen.dev (formerly Saturday Quiz
-Trainer; the old https://peteowen1.github.io/know-it-all/ address hands progress
-over and redirects). The home screen lists every game, played or planned:
+Trivia training, live at https://know-it-all.fyi and https://quiz.peteowen.dev
+(the same site at two addresses). The old
+https://peteowen1.github.io/know-it-all/ address hands progress over and
+redirects.
 
-- **Weekend quiz**: 4,753 general-knowledge questions across ten categories,
-  each with an explanation and a memory hook, plus the Saturday paper, the
-  Daily five, Fill the list, a revision vault and flashcard decks.
-- **Geography**: flags (normal or look-alike wrong answers), capitals, and
-  population higher-or-lower.
-- **Pop culture**: famous first names, and chart toppers, films (box office and
-  Best Picture) and TV (Emmys and Globes) by year or decade.
-- **Words**: Word play (vocabulary).
-- **Lab**: Four by four (Connections-style), Timeline, Name the year,
-  Obscure-est, Missing link, Clue ladder, Twin flags and Scramble.
+What is queued and what was last reviewed: `docs/NEXT-STEPS.md`.
+
+## The games
+
+The home screen lists every game. The list lives in `src/games/registry.js`;
+this copy is from 2026-12-12.
+
+- **The weekend paper**: the Saturday paper, Weekend quiz (4,753
+  general-knowledge questions in ten categories, each with an explanation and
+  a memory hook), Daily five, Fill the list, Revision vault, Flashcard decks.
+- **Geography**: Flags, Capitals, Higher or lower.
+- **Pop culture**: Famous first names, Chart toppers by year, Films by year,
+  TV by year.
+- **Words**: Word play.
+- **The lab**: Four by four, Timeline, Name the year, Obscure-est, Missing
+  link, Odd one out, Fame lines, Find it on the map, Box office, Who's older?,
+  Who am I, Clue ladder, Twin flags, Scramble.
 
 Every screen has its own address (`/clue-ladder`, `/daily-five`; the list is in
 `src/lib/route.js`), one level deep because the build loads its files by
 relative path. An earlier day's daily round adds `?day=`, for example
-`/four-by-four?day=2026-10-17` (`src/lib/day.js`); each daily game's setup
-screen lists the last week.
-
-Each data set is rebuilt by a script in `scripts/` (`npm run data:*`) from
-Wikipedia, Wikidata or the World Bank, so nothing time-sensitive is typed by hand.
-The game list lives in `src/games/registry.js`.
-
-Runs in the browser. Signed out, progress stays on the device. Signed in with
-Google, it syncs across devices through a Cloudflare Worker and D1 database
-(`worker/`, deployed with the site by `.github/workflows/deploy.yml`); design and
-decisions in `PLAN-sync.md`. For the API locally, run `npx wrangler dev`
-alongside `npm run dev`.
+`/four-by-four?day=2026-10-17` (`src/lib/day.js`).
 
 ## Quick start
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
+npx wrangler dev   # the API on :8787, in a second terminal (optional)
 ```
 
-Other scripts:
+Signed out, the app needs only `npm run dev`. The API (sync, leaderboards)
+needs `npx wrangler dev` beside it and a `.dev.vars` file holding
+`DEV_ORIGINS` (the local addresses allowed to call it). Google sign-in does
+not run on a local server.
 
 | Command | What it does |
 |---|---|
-| `npm run validate` | Checks the question bank. Fails on template filler, duplicate stems, recycled distractors, thin categories. |
-| `npm run build` | Validates, then builds to `dist/`. |
-| `npm run build:only` | Builds without validating (CI runs the two steps separately). |
+| `npm run check` | Validate, test and lint: everything CI checks before it builds. |
+| `npm run validate` | Rebuilds the generated files in `src/data` and checks the question bank. Fails on template filler, duplicate stems, recycled distractors, thin categories. |
+| `npm test` | Every `scripts/test-*.mjs` file, side by side. About 35 seconds. |
+| `npm run test:worker` | Only the Worker's API tests, against a throwaway local database. |
 | `npm run lint` | oxlint. |
+| `npm run build:only` | Builds to `dist/` without the checks. |
+| `npm run build` | Validate, test, then build. |
 | `npm run preview` | Serves the built `dist/` locally. |
+| `npm run data:*` | Rebuilds one data set (see "Data"). |
 
-## Question data
+## How it is put together
+
+- **The app** (`src/`): React 19 and Vite, no router or state library.
+  `src/App.jsx` holds the shared state; each game is a folder under
+  `src/games/` with its screen and a pure logic file the tests import.
+- **Progress** is kept in `localStorage` under `sqt_v4_*`
+  (`src/lib/storage.js`). Values are shape-checked on read.
+- **Sync and leaderboards** (`worker/`): one Cloudflare Worker serves the
+  built app and `/api/*`, with a D1 database. Signed in with Google, progress
+  syncs across devices (`src/lib/sync.js`, `src/lib/syncCore.js`). Design and
+  decisions: `docs/plans/PLAN-sync.md` and `docs/plans/LEADERBOARDS.md`.
+- **Offline**: `public/sw.js` caches what has been opened, and the site can be
+  installed to a phone home screen (`public/manifest.webmanifest`).
+
+Three things that are easy to get wrong:
+
+- **Days are local calendar days** (`src/lib/dates.js`). Never
+  `toISOString()`: it is UTC and would roll the day over mid-morning in
+  Australia.
+- **A question's correct answer is stored as text, never as an index.**
+  Option order is decided when the round is built (`src/lib/quizBuilder.js`),
+  seeded on the question id and the quiz seed.
+- **The build uses relative paths** (`base: './'` in `vite.config.js`), so
+  screen addresses stay one level deep.
+
+## Data
+
+Each data set is rebuilt by a script in `scripts/` (`npm run data:*`) from
+Wikipedia, Wikidata or the World Bank, so nothing time-sensitive is typed by
+hand. Raw responses are saved to `data-raw/` (not in git). Standing notes on
+each data set, its known gaps and how to rebuild it: `docs/DATA-NOTES.md`.
+
+### Questions
 
 One JSON file per category under `src/data/questions/`. Each entry:
 
@@ -60,77 +97,40 @@ One JSON file per category under `src/data/questions/`. Each entry:
   "question": "Who served as Australia's first Prime Minister?",
   "answer": "Edmund Barton",
   "distractors": ["Alfred Deakin", "Chris Watson", "George Reid"],
-  "explanation": "Barton led the first federal ministry from 1 January 1901 and quit politics in 1903 to become a founding justice of the High Court…",
+  "explanation": "Barton led the first federal ministry from 1 January 1901...",
   "hook": "Barton was first into the Lodge and first onto the High Court bench."
 }
 ```
 
-**The correct answer is stored as text, never as an index.** The previous version
-of this project stored `answer: 0` for all 999 questions and never shuffled the
-options, so the correct answer was always option A. Storing the answer as a
-string makes that class of bug impossible to express: option order is decided at
-render time by `src/lib/quizBuilder.js`.
-
 `explanation` must teach something beyond the answer. `hook` is a memory aid
-shown *after* answering. Neither may restate the question — `npm run validate`
-enforces both, along with a blocklist of template phrases.
+shown after answering. Neither may restate the question.
 
-### Adding questions
+To add questions:
 
 1. Append to the relevant file in `src/data/questions/`.
-2. Run `npm run validate`. Fix whatever it reports.
-3. Category counts must stay at 100+, and each difficulty tier at 15%+ of the bank.
+2. Run `npm run validate` and fix whatever it reports.
+3. Commit the files it regenerates in `src/data` with the questions. CI fails
+   if they are out of date.
 
-## How the engine works
-
-- **`src/lib/rng.js`** — FNV-1a hash plus mulberry32, and a real Fisher-Yates
-  shuffle.
-- **`src/lib/quizBuilder.js`** — builds a round. Option order is seeded on
-  `(question id, quiz seed)` so it stays fixed for the length of the quiz but
-  differs next time. Two hard constraints — no repeated id, no repeated stem
-  within a round — plus a soft preference for questions absent from the last
-  ~350 seen, which yields once the unseen pool runs dry.
-- **`src/lib/dates.js`** — local calendar days. Streaks and the daily quiz must
-  not use `toISOString()`: it is UTC, which would roll the day over at 10-11am
-  in Australia rather than at midnight.
-- **`src/data/questionBank.js`** — loads and indexes the ten JSON files.
-
-Everything persists to `localStorage` under a versioned key prefix (`sqt_v4_*`).
-Bumping the version changes the prefix, so entries written by an older schema are
-orphaned — never read again — rather than parsed into a shape the current code
-does not expect. They are not deleted; only the Reset button does that. Values
-are shape-checked on read, because `JSON.parse` succeeding does not mean the
-result is the type the caller expects.
-
-## Country data
-
-`npm run data:countries` rebuilds `src/data/countries.json` from
-[mledoze/countries](https://github.com/mledoze/countries) (names, capitals,
-regions) and World Bank `SP.POP.TOTL` (population). It prints coverage and fails
-if the join breaks. Raw responses are saved to `data-raw/` (gitignored). Extra
-accepted capitals (La Paz, Mbabane...) are in `ACCEPT_ALSO` in the script.
-
-Flags are SVGs from the `flag-icons` package, because Windows does not draw
-flag emoji.
-
-Per-game progress (`sqt_v4_games`) lives in `src/lib/gameStats.js` and travels
-in the progress code alongside the weekend-quiz stats.
+Category counts must stay at 100 or more, and each difficulty tier at 15% or
+more of the bank.
 
 ## Deploying
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which validates,
-lints, builds and publishes `dist/` to GitHub Pages. `vite.config.js` sets
-`base: './'` so the build works from a project subpath.
+Merging to `main` runs `.github/workflows/deploy.yml`:
 
-To set it up on a fresh repo:
+1. **build**: install, validate, check the generated data is committed, test,
+   lint, build. Pull requests run this job only.
+2. **cloudflare**: applies any new database migrations
+   (`worker/migrations/`), then deploys the Worker with the `dist/` the build
+   job made. This is the live site.
+3. **deploy**: publishes the same build to GitHub Pages, which only hands old
+   visitors' progress over and redirects them.
 
-```bash
-gh repo create <name> --public --source=. --push
-# then: Settings → Pages → Source: GitHub Actions
-```
-
-The site is installable to a phone home screen (`public/manifest.webmanifest`)
-and works offline after the first visit (`public/sw.js`).
+The repository needs two secrets: `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`. What the token must be allowed to do on the two domains is
+noted in `wrangler.toml`. There is no local
+deploy: the token on this machine cannot reach the database.
 
 ## Branch convention
 

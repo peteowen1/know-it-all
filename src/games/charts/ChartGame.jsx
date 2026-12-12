@@ -84,7 +84,7 @@ export default function ChartGame({ domain, stats, times = {}, answerMode, onAns
       });
       // The settings a time is compared within (see docs/plans/LEADERBOARDS.md).
       const board = `${domain.id}:${chartKey}:quiz:${whole ? 'all' : activeDecade}:${answerMode}`;
-      setRound({ id, board, clock: newClock(), chartKey, type: 'quiz', label: `${chart.label} · ${whole ? 'all years' : label}`, questions, index: 0, answers: [], revealed: false, picked: null });
+      setRound({ id, board, mode: answerMode, clock: newClock(), chartKey, type: 'quiz', label: `${chart.label} · ${whole ? 'all years' : label}`, questions, index: 0, answers: [], revealed: false, picked: null });
       return;
     }
     const single = from === to;
@@ -98,6 +98,9 @@ export default function ChartGame({ domain, stats, times = {}, answerMode, onAns
     setRound({
       id,
       board,
+      // Kept with the round: the setting is shared with other games, and a
+      // change there must not change this round (the board above names it).
+      mode: answerMode,
       clock: newClock(),
       chartKey,
       type: 'board',
@@ -184,7 +187,7 @@ export default function ChartGame({ domain, stats, times = {}, answerMode, onAns
         round={round}
         setRound={setRound}
         times={times}
-        reveal={answerMode === 'reveal'}
+        reveal={(round.mode || answerMode) === 'reveal'}
         onAnswer={(key, correct) => onAnswer(domain.id, itemKey(key), correct)}
         onFinish={(score, total, time) => onRoundComplete(domain.id, { score, total, answers: [], ...(time ? { time } : {}) })}
         onAgain={start}
@@ -207,7 +210,7 @@ export default function ChartGame({ domain, stats, times = {}, answerMode, onAns
       setRound={setRound}
       mostMissed={mostMissed}
       times={times}
-      easy={answerMode === 'choice'}
+      easy={(round.mode || answerMode) === 'choice'}
       onFinish={(r) =>
         onRoundComplete(domain.id, {
           score: r.found.length,

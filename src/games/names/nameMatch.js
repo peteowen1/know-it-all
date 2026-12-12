@@ -6,7 +6,21 @@
 // spaces: "Kjær" must match "Kjaer", "Bø" must match "Bo".
 const SPELLED = { ø: 'o', æ: 'ae', œ: 'oe', ł: 'l', đ: 'd', ð: 'd', ß: 'ss', þ: 'th', ı: 'i' };
 
+// Results are kept: Odd one out checks every candidate against about 500
+// categories, which made this function 27 of the 35 seconds its tests took.
+// The cache is emptied when full, so typed guesses cannot grow it forever.
+const cleaned = new Map();
 export function normalise(s) {
+  let out = cleaned.get(s);
+  if (out === undefined) {
+    if (cleaned.size >= 50000) cleaned.clear();
+    out = clean(s);
+    cleaned.set(s, out);
+  }
+  return out;
+}
+
+function clean(s) {
   return s
     .toLowerCase()
     .replace(/[øæœłđðßþı]/g, (ch) => SPELLED[ch])

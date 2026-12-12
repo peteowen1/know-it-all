@@ -27,7 +27,7 @@ top-up.
 by hand from Wikipedia's weekly Top 25 Report, saved raw in
 `data-raw/famous/top25/`). 45 have none and show the month only. A reason is
 dropped when the person's peak month moves, so after `npm run data:famous` and
-`npm run data:curves`, run `node scripts/fetch-top25.mjs` and write lines for
+`npm run data:curves`, run `npm run data:top25` and write lines for
 the new peaks. Tried and dropped: Portal:Current events explained 6 of 21 pilot
 peaks (no film or TV releases); the Top 25 Report explained 18.
 
@@ -46,9 +46,8 @@ Kill 'Em All (fired months before it); about 15 of the 243 award picks are
 weaker (Gene Kelly: Invitation to the Dance, not Singin' in the Rain); Wikidata
 ties Sally Field's Oscars to no film, so she gets Brothers & Sisters. Raw data
 is `data-raw/famous/works-v2`, `bands/`, `awards/` and `leads/`. New top-15
-people: `npm run data:famous`, then `node scripts/fetch-famous-works.mjs`,
-`fetch-famous-bands.mjs`, `fetch-famous-awards.mjs` and
-`fetch-famous-leads.mjs`, then `npm run data:famous` again.
+people: `npm run data:famous`, then `npm run data:famous:extras` (the four
+`scripts/fetch-famous-*.mjs` files), then `npm run data:famous` again.
 
 ## Download sizes
 
