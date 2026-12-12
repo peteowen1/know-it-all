@@ -36,11 +36,6 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## Speed and upkeep (review sections 2 and 5)
 
-- OPEN **Check the first deploy after the upkeep PR**: the `cloudflare` job
-  now deploys the `dist/` the build job made (`.github/workflows/deploy.yml`)
-  and never runs on a pull request, so its first run is the merge. Done
-  when: that run is green and the live site loads. `npm test` now takes 32 s
-  (was 153 s), all nine files side by side, timed 2026-12-12.
 - OPEN **Fetch ahead (S3, Pete's call), then a small file for Famous first
   names (S4)**: after the home screen is idle, fetch the bank and today's daily
   games; build a names slice without `views`, `monthsInTop`, `known`
