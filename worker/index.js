@@ -30,10 +30,13 @@ const WRITES_KEEP_MS = 60 * 24 * 60 * 60 * 1000;
 const WRITES_KEEP_PER_KEY = 20;
 const HANDOFF_MINUTES = 15;
 // The hand-over takes parcels from anyone (see handoffCreate), so it is kept
-// small: a parcel well above a real player's progress is refused, and so is
-// a new one while this many are waiting to be collected.
+// small: a parcel well above a real player's progress is refused, one sender
+// may have only a few waiting to be collected (a real move makes one), and
+// the total waiting is bounded so many senders together cannot fill the
+// database.
 const MAX_HANDOFF_BODY = 200 * 1024;
-const MAX_HANDOFFS_WAITING = 200;
+const MAX_HANDOFFS_PER_SENDER = 5;
+const MAX_HANDOFFS_WAITING = 500;
 const OLD_ORIGIN = `https://${OLD_HOST}`;
 
 export default {
@@ -253,18 +256,29 @@ async function syncPut(request, env, sub) {
       );
     }
   }
-  // The account's size if every write here lands. A push that leaves it no
-  // bigger always passes, so an account at the cap can still delete.
-  const held = await env.DB.prepare('SELECT key, LENGTH(value) AS n FROM kv WHERE sub = ?').bind(sub).all();
-  const before = new Map(held.results.map((r) => [r.key, r.n || 0]));
-  const after = new Map(before);
-  for (const [key, entry] of entries) after.set(key, entry.value === null ? 0 : entry.value.length);
-  const chars = (m) => [...m.values()].reduce((a, b) => a + b, 0);
-  if (after.size > Math.max(MAX_ACCOUNT_KEYS, before.size) || chars(after) > Math.max(MAX_ACCOUNT_CHARS, chars(before))) {
+  // The account's size is checked inside the same transaction as the writes
+  // (a batch is one transaction): the last statement fails when the account
+  // has ended up over a cap, which undoes every write in the batch. Checking
+  // before writing would let pushes sent at once each see room and all land.
+  // An account already over a cap (none should be) may still shrink.
+  const size = await env.DB.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(value)), 0) AS chars FROM kv WHERE sub = ?').bind(sub).first();
+  stmts.push(
+    env.DB.prepare(
+      `SELECT CASE WHEN (SELECT COUNT(*) FROM kv WHERE sub = ?1) > ?2
+         OR (SELECT COALESCE(SUM(LENGTH(value)), 0) FROM kv WHERE sub = ?1) > ?3
+       THEN abs(-9223372036854775808) END`
+    ).bind(sub, Math.max(MAX_ACCOUNT_KEYS, size.n), Math.max(MAX_ACCOUNT_CHARS, size.chars))
+  );
+  let results;
+  try {
+    results = await env.DB.batch(stmts);
+  } catch (err) {
+    // abs() of the smallest integer is SQLite's "integer overflow" error:
+    // the one way a plain statement can stop a transaction.
+    if (!/integer overflow/i.test(String(err?.message || err))) throw err;
     return json({ error: 'This account is holding too much to store more.' }, 413);
   }
-
-  const results = await env.DB.batch(stmts);
+  stmts.pop();
 
   const stored = {};
   const refused = [];
@@ -340,12 +354,14 @@ async function handoffCreate(request, env) {
   const now = Date.now();
   // Counted and stored in one statement, so parcels sent at once cannot all
   // see room under the cap.
+  const src = await sha256(`handoff:${request.headers.get('CF-Connecting-IP') || 'unknown'}`);
   const [, put] = await env.DB.batch([
     env.DB.prepare('DELETE FROM handoffs WHERE expires_at < ?').bind(now),
     env.DB.prepare(
-      `INSERT INTO handoffs (id, payload, expires_at) SELECT ?1, ?2, ?3
-       WHERE (SELECT COUNT(*) FROM handoffs WHERE expires_at >= ?4) < ?5`
-    ).bind(id, JSON.stringify(clean), now + HANDOFF_MINUTES * 60_000, now, MAX_HANDOFFS_WAITING)
+      `INSERT INTO handoffs (id, payload, expires_at, src) SELECT ?1, ?2, ?3, ?4
+       WHERE (SELECT COUNT(*) FROM handoffs WHERE expires_at >= ?5 AND src = ?4) < ?6
+         AND (SELECT COUNT(*) FROM handoffs WHERE expires_at >= ?5) < ?7`
+    ).bind(id, JSON.stringify(clean), now + HANDOFF_MINUTES * 60_000, src, now, MAX_HANDOFFS_PER_SENDER, MAX_HANDOFFS_WAITING)
   ]);
   if (!put.meta.changes) return json({ error: 'Too many hand-overs right now. Try again in a few minutes.' }, 429, cors);
   return json({ id }, 200, cors);

@@ -7,6 +7,7 @@
 
 import { coerceGameStats, mergeGameStats } from './gameStats.js';
 import { addSeen, mergeSeen } from './seen.js';
+import { daysBetween } from './dates.js';
 import { OLD_HOST } from './syncConfig.js';
 
 // Built in chunks: spreading every byte as one argument throws past ~65k
@@ -128,15 +129,24 @@ function coerceCounts(raw) {
  * holds more progress and there is no undo.
  */
 export function mergeProgress(local, incoming) {
-  // The streak belongs with the date it was last kept alive on. Taking the
-  // longer streak and the later date separately would revive a streak that
-  // died on one device with a single play on the other.
+  // The two sides are one person's days of play, so the streak is worked out
+  // from both dates. Taking the longer streak and the later date separately
+  // would revive a streak that died on one device with one play on the other.
+  //   same last day: the longer streak;
+  //   one day apart: the earlier side's streak was still alive and the later
+  //     side's play carries it on, so it is one longer (unless the later
+  //     side's own is longer still);
+  //   further apart: the earlier side's streak had lapsed; the later one stands.
   const mine = local.stats.lastPlayDate || '';
   const theirs = incoming.stats.lastPlayDate || '';
+  const [early, late] = mine > theirs ? [incoming.stats, local.stats] : [local.stats, incoming.stats];
+  const gap = mine && theirs ? daysBetween(early.lastPlayDate, late.lastPlayDate) : Infinity;
   const streak =
-    mine === theirs
-      ? Math.max(local.stats.streak || 0, incoming.stats.streak || 0)
-      : (mine > theirs ? local : incoming).stats.streak || 0;
+    gap === 0
+      ? Math.max(early.streak || 0, late.streak || 0)
+      : gap === 1
+        ? Math.max(late.streak || 0, (early.streak || 0) + 1)
+        : late.streak || 0;
   const stats = {
     ...local.stats,
     highScore: Math.max(local.stats.highScore || 0, incoming.stats.highScore || 0),

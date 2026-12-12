@@ -365,6 +365,13 @@ test('merge takes the streak from the side that played last', () => {
   assert.equal(streakOf(side(2, '2026-03-01'), side(40, '2026-01-01')), 2, 'either way round');
   assert.equal(streakOf(side(5, '2026-03-01'), side(7, '2026-03-01')), 7, 'same day: the longer one');
   assert.equal(streakOf(side(5, '2026-03-01'), { stats: {}, vault: [], recentIds: [] }), 5, 'nothing on the other side');
+  assert.equal(streakOf({ stats: {}, vault: [], recentIds: [] }, side(5, '2026-03-01')), 5);
+  // A live 40 on the laptop, then the first play on a new phone the next day.
+  assert.equal(streakOf(side(40, '2026-03-04'), side(1, '2026-03-05')), 41, 'the next day carries a live streak on');
+  assert.equal(streakOf(side(1, '2026-03-05'), side(40, '2026-03-04')), 41);
+  assert.equal(streakOf(side(40, '2026-02-28'), side(1, '2026-03-01')), 41, 'across a month end');
+  assert.equal(streakOf(side(3, '2026-03-04'), side(9, '2026-03-05')), 9, 'the later side already counts those days');
+  assert.equal(streakOf(side(40, '2026-03-03'), side(1, '2026-03-05')), 1, 'a missed day ends it');
 });
 
 test('seen: one bit a question, counted, merged, and never forgetting', () => {

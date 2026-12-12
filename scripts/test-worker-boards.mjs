@@ -30,7 +30,7 @@ const test = async (name, fn) => {
 
 try {
   // Migrations, as wrangler applies them. Comments go first: they hold semicolons.
-  for (const f of ['0001_init.sql', '0002_kv_writes.sql', '0003_boards.sql', '0004_one_daily_result.sql']) {
+  for (const f of ['0001_init.sql', '0002_kv_writes.sql', '0003_boards.sql', '0004_one_daily_result.sql', '0005_handoff_source.sql']) {
     const text = readFileSync(new URL(`worker/migrations/${f}`, ROOT), 'utf8').replace(/--.*$/gm, '');
     for (const q of text.split(';').map((x) => x.trim()).filter(Boolean)) await env.DB.prepare(q).run();
   }
@@ -266,6 +266,10 @@ try {
     assert.equal((await put('bob', many(300, 300))).status, 200);
     assert.equal((await put('bob', many(600, 1))).status, 413, 'key 601');
     assert.equal((await put('bob', { junk_0: 'y', junk_1: null })).status, 200, 'rewriting and deleting still work at the cap');
+    // Pushes sent at once cannot each see room and all land.
+    const burst = await Promise.all([0, 1, 2, 3].map((i) => put('cat', many(i * 250, 250))));
+    assert.deepEqual(burst.map((r) => r.status).sort(), [200, 200, 413, 413]);
+    assert.equal(await count('kv', 'cat'), 500, 'a refused push stores none of its keys');
     const big = 'x'.repeat(450 * 1024);
     for (let i = 0; i < 9; i++) assert.equal((await put('dan', { [`big_${i}`]: big })).status, 200, `big ${i}`);
     assert.equal((await put('dan', { big_9: big })).status, 413, 'past 4 MB');
@@ -280,23 +284,28 @@ try {
     assert.equal((await get('bob')).headers.get('Set-Cookie'), null, 'and only once');
   });
 
-  await test('hand-over: small parcels only, and only so many waiting', async () => {
-    const hand = (snapshot, origin = 'https://peteowen1.github.io') =>
-      worker.fetch(new Request('https://quiz.test/api/handoff', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ snapshot }) }), env, {});
-    assert.equal((await hand({ [key('stats')]: '{}' }, 'https://elsewhere.test')).status, 403);
-    const ok = await hand({ [key('stats')]: '{"streak":2}' });
+  await test('hand-over: small parcels, a few per sender, and only so many waiting', async () => {
+    const hand = (snapshot, { origin = 'https://peteowen1.github.io', ip = '203.0.113.1' } = {}) =>
+      worker.fetch(new Request('https://quiz.test/api/handoff', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify({ snapshot }) }), env, {});
+    const small = { [key('stats')]: '{"streak":2}' };
+    assert.equal((await hand(small, { origin: 'https://elsewhere.test' })).status, 403);
+    const ok = await hand(small);
     assert.equal(ok.status, 200);
     const { id } = await ok.json();
-    const taken = await call(null, 'POST', `handoff/${id}`);
-    assert.deepEqual(taken.body.snapshot, { [key('stats')]: '{"streak":2}' });
+    assert.deepEqual((await call(null, 'POST', `handoff/${id}`)).body.snapshot, small);
     assert.equal((await hand({ [key('stats')]: 'x'.repeat(201 * 1024) })).status, 400, 'a parcel over 200 KB');
+    for (let i = 0; i < 4; i++) assert.equal((await hand(small)).status, 200);
+    assert.equal((await hand(small)).status, 429, 'a sixth from one sender');
+    assert.equal((await hand(small, { ip: '203.0.113.2' })).status, 200, 'which does not shut anyone else out');
+    const stored = await env.DB.prepare('SELECT src FROM handoffs LIMIT 1').first();
+    assert.match(stored.src, /^[a-f0-9]{64}$/, 'the sender is kept as a hash, not an address');
     await env.DB.prepare(
-      `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 199)
-       INSERT INTO handoffs (id, payload, expires_at) SELECT 'filler-' || i, '{}', ?1 FROM n`
+      `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 494)
+       INSERT INTO handoffs (id, payload, expires_at, src) SELECT 'filler-' || i, '{}', ?1, 'other-' || i FROM n`
     ).bind(Date.now() + 60_000).run();
-    assert.equal((await hand({ [key('stats')]: '{}' })).status, 429, '200 already waiting');
+    assert.equal((await hand(small, { ip: '203.0.113.3' })).status, 429, '500 already waiting');
     await env.DB.prepare('UPDATE handoffs SET expires_at = 1').run();
-    assert.equal((await hand({ [key('stats')]: '{}' })).status, 200, 'expired parcels make room');
+    assert.equal((await hand(small)).status, 200, 'expired parcels make room');
   });
 } finally {
   await dispose();

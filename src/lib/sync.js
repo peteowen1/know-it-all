@@ -483,6 +483,19 @@ export async function deleteAccount() {
   setStatus('signed-out');
 }
 
+/**
+ * For the crash screen's "clear this device": stop this page syncing, without
+ * saving anything. The page still holds the account's email and agreed copy in
+ * memory, and reloading hides it, which sends a last push (see startSync): with
+ * storage just cleared, that push would save the sync record back and send
+ * every key to the account as a deletion.
+ */
+export function stopSyncHere() {
+  clearTimeout(pushTimer);
+  meta = blankMeta();
+  status = 'signed-out';
+}
+
 // ------------------------------------------------------------------ lifecycle
 
 /**

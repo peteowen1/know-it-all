@@ -1,5 +1,6 @@
 import React from 'react';
 import { clearThisDevice } from '../lib/storage.js';
+import { stopSyncHere } from '../lib/sync.js';
 
 // Browsers word a failed dynamic import differently: Chrome "Failed to fetch
 // dynamically imported module", Safari "Importing a module script failed",
@@ -33,10 +34,12 @@ export default class ErrorBoundary extends React.Component {
     console.error('Unrecoverable render error:', error, info?.componentStack);
   }
 
-  // This device only. The sync record goes with the progress: left behind,
-  // the next sync would send every cleared key to the account as a deletion
-  // and wipe it on every device.
+  // This device only. The sync record goes with the progress, in storage and
+  // in this page's memory: left behind, the next sync would send every
+  // cleared key to the account as a deletion and wipe it on every device.
   handleReset = () => {
+    // First, or the push this page sends as it unloads would undo the clear.
+    stopSyncHere();
     try {
       clearThisDevice();
     } catch {
