@@ -9,6 +9,7 @@ import { loadLive, saveLive } from './lib/persist';
 import { GAMES } from './games/registry';
 import { HowProvider } from './games/shared/HowItWorks';
 import { getStored, setStored, clearAllStored } from './lib/storage.js';
+import { addSeen, coerceSeen, countSeen } from './lib/seen.js';
 import BANK_STATS from './data/bankStats.json';
 import { localDateKey, previousDateKey } from './lib/dates';
 import { advanceStreak } from './lib/streak';
@@ -163,6 +164,10 @@ export default function App() {
 
   const [stats, setStats] = useState(() => ({ ...EMPTY_STATS, ...getStored('stats', {}, isObject) }));
   const [recentIds, setRecentIds] = useState(() => getStored('recent', [], isArray));
+  // Every question ever asked (src/lib/seen.js); the recent list above forgets
+  // after RECENT_MEMORY. Starts from the recent list on a device that
+  // predates it.
+  const [seen, setSeen] = useState(() => addSeen(coerceSeen(getStored('seen', {}, isObject)), getStored('recent', [], isArray)));
   // Vault entries carry only an id plus scheduling state — never question text.
   // Everything displayed is resolved from the live bank, so correcting a
   // question corrects it retrospectively everywhere it has been saved.
@@ -271,6 +276,7 @@ export default function App() {
 
   useEffect(() => setStored('stats', stats), [stats]);
   useEffect(() => setStored('recent', recentIds), [recentIds]);
+  useEffect(() => setStored('seen', seen), [seen]);
   useEffect(() => setStored('missed', vault), [vault]);
   useEffect(() => setStored('setup', setup), [setup]);
   useEffect(() => setStored('games', gameStats), [gameStats]);
@@ -298,18 +304,24 @@ export default function App() {
 
   // A daily round passes its `day`; a replay of that day's round (today's
   // again, or an earlier day's) does not count a second time.
-  const handleGameRound = useCallback((gameId, { day, ...result }) => {
+  //
+  // A run left part-way (Higher or lower, Who's older, Box office, a list)
+  // reports what it has so far with `partial`, and every report after the
+  // first with `resumed`. It is one play however often it is left, and it
+  // goes to the leaderboards once, when it ends: the server stores a round
+  // id once, so a part-way post would shut the finished run out.
+  const handleGameRound = useCallback((gameId, { day, partial = false, resumed = false, ...result }) => {
     if (day && !firstFinish(gameId, day)) return;
     const { time, ...rest } = result;
     const date = localDateKey();
-    setGameStats((prev) => recordRound(prev, gameId, { ...rest, date }));
+    setGameStats((prev) => recordRound(prev, gameId, { ...rest, date, newPlay: !resumed }));
     // Timed games pass `time` (src/lib/roundClock.js finishClock). After the
     // replay check above, so replaying a daily round cannot post a better time.
     // `time.board` names the settings it was played on (a Scramble mode and
     // region); a best time only compares within one board.
     if (time) setGameTimes((prev) => recordTime(prev, time.board || gameId, { score: rest.score, total: rest.total, activeMs: time.activeMs, wallMs: time.wallMs, date }));
     // Signed in, the round also goes to the leaderboards (src/lib/boards.js).
-    if (time) postResult({ time: { ...time, board: time.board || gameId }, day: day || null, score: rest.score, total: rest.total ?? null });
+    if (time && !partial) postResult({ time: { ...time, board: time.board || gameId }, day: day || null, score: rest.score, total: rest.total ?? null });
   }, []);
 
   // A streak is broken the moment you miss a day, so it has to be checked on
@@ -409,6 +421,7 @@ export default function App() {
     const { score, total, answers, questionIds } = result;
 
     setRecentIds((prev) => [...questionIds, ...prev.filter((id) => !questionIds.includes(id))].slice(0, RECENT_MEMORY));
+    setSeen((prev) => addSeen(prev, questionIds));
     if (day && !firstFinish('daily', day)) return;
 
     setStats((prev) => {
@@ -443,15 +456,14 @@ export default function App() {
     });
   }, []);
 
+  // Reset reloads the page rather than emptying this component's state: the
+  // open game would otherwise carry on from memory and save the next answer
+  // back, and a remount runs the games' save-on-leave after the clear. A
+  // reload runs none of that. Signed in, the sync on the way back up sends
+  // the cleared keys to the account as deletions.
   const resetEverything = () => {
     clearAllStored();
-    setStats({ ...EMPTY_STATS });
-    setRecentIds([]);
-    setVault([]);
-    setGameStats({});
-    setGameTimes({});
-    setSavedRounds({});
-    setWeeklyScores({});
+    window.location.reload();
   };
 
   /** Replace local state wholesale after a progress import. */
@@ -459,6 +471,7 @@ export default function App() {
     setStats({ ...EMPTY_STATS, ...merged.stats });
     setVault(normaliseVault(merged.vault));
     setRecentIds(merged.recentIds);
+    setSeen((prev) => merged.seen || prev);
     setGameStats(merged.games || {});
   }, []);
 
@@ -631,9 +644,9 @@ export default function App() {
         stats={statsWithAccuracy}
         bankStats={BANK_STATS}
         vaultSummary={summary}
-        seenCount={recentIds.length}
+        seenCount={Math.min(countSeen(seen), BANK_STATS.total)}
         totalBank={BANK_STATS.total}
-        profile={{ stats, vault, recentIds, games: gameStats }}
+        profile={{ stats, vault, recentIds, seen, games: gameStats }}
         onImport={applyImported}
       />
     )

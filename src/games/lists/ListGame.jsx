@@ -94,6 +94,9 @@ export default function ListGame({ stats, times = {}, answerMode, onAnswerModeCh
             .map((r, i) => ({ i, key: `${round.listKey}:${r.name}:${r.from}`, correct: Boolean(done[i]) }))
             .filter((a) => !skip[a.i] && (!partial || a.correct))
             .map(({ key, correct }) => ({ key, correct })),
+          // One play however often the board is left and picked up again.
+          partial,
+          resumed: skip.some(Boolean),
           ...(time ? { time } : {})
         })
       }

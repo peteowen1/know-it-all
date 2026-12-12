@@ -1,4 +1,6 @@
 import React from 'react';
+import { clearThisDevice } from '../lib/storage.js';
+import { stopSyncHere } from '../lib/sync.js';
 
 // Browsers word a failed dynamic import differently: Chrome "Failed to fetch
 // dynamically imported module", Safari "Importing a module script failed",
@@ -27,19 +29,25 @@ export default class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    // Nothing is sent anywhere — this app has no backend. Logging is so the
-    // failure is discoverable in the console rather than being a blank screen.
+    // Nothing is reported anywhere. Logging is so the failure is discoverable
+    // in the console rather than being a blank screen.
     console.error('Unrecoverable render error:', error, info?.componentStack);
   }
 
+  // This device only. The sync record goes with the progress, in storage and
+  // in this page's memory: left behind, the next sync would send every
+  // cleared key to the account as a deletion and wipe it on every device.
   handleReset = () => {
+    // First, or the push this page sends as it unloads would undo the clear.
+    stopSyncHere();
     try {
-      Object.keys(localStorage)
-        .filter((k) => k.startsWith('sqt_') || k.startsWith('gw_'))
-        .forEach((k) => localStorage.removeItem(k));
+      clearThisDevice();
     } catch {
       // If storage is unreadable there is nothing to clear; reload anyway.
     }
+    // The page reloads signed out; end the server session too. Not awaited:
+    // keepalive lets it finish during the reload.
+    fetch('/api/auth/signout', { method: 'POST', credentials: 'same-origin', keepalive: true }).catch(() => {});
     window.location.reload();
   };
 
@@ -70,15 +78,16 @@ export default class ErrorBoundary extends React.Component {
         <div className="card empty-state">
           <h2>Something broke</h2>
           <p>
-            The app hit an error it could not recover from. Your saved progress is the most
-            likely cause, and clearing it will almost certainly fix this.
+            The app hit an error it could not recover from. The progress saved on this device
+            is the most likely cause, and clearing it will almost certainly fix this. If you are
+            signed in, this signs you out here and your account keeps its copy.
           </p>
           <p className="empty-sub">
             <code>{String(this.state.error?.message || this.state.error)}</code>
           </p>
           <div className="actions-bar centered">
             <button className="btn btn-primary" onClick={this.handleReset}>
-              Clear saved progress and reload
+              Clear this device and reload
             </button>
           </div>
         </div>

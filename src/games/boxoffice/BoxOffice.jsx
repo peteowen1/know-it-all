@@ -28,7 +28,8 @@ export default function BoxOffice({ stats, times = {}, onRoundComplete, onExit }
   const rand = useRef(makeRng(Date.now() >>> 0));
 
   // A run left part-way is recorded on the way out; `recordedRun` (saved with
-  // the run) stops a reopened run being recorded twice.
+  // the run) stops a reopened run being recorded twice, and marks every
+  // later record of it as the same play (App.jsx handleGameRound).
   const alreadyRecorded = state?.recordedRun ?? 0;
   const unsaved = useRef(state && !state.verdict?.match(/wrong|done/) && state.run > alreadyRecorded ? { run: state.run, total: state.total } : null);
   const save = useRef(onRoundComplete);
@@ -41,7 +42,7 @@ export default function BoxOffice({ stats, times = {}, onRoundComplete, onExit }
     if (!u || !s || u.run <= (s.recordedRun ?? 0)) return;
     const c = validClock(s.clock);
     const time = c ? { ...finishClock(c), board: boardOf(s) } : null;
-    save.current(STAT_ID, { score: u.run, total: u.total, answers: [], run: u.run, ...(time ? { time } : {}) });
+    save.current(STAT_ID, { score: u.run, total: u.total, answers: [], run: u.run, partial: true, resumed: (s.recordedRun ?? 0) > 0, ...(time ? { time } : {}) });
     saveLive('box_office', { ...s, recordedRun: u.run });
   }, []);
 
@@ -86,7 +87,7 @@ export default function BoxOffice({ stats, times = {}, onRoundComplete, onExit }
       unsaved.current = { run: nextRun, total: total + 1 };
     } else {
       unsaved.current = null;
-      onRoundComplete(STAT_ID, { score: run, total: total + 1, answers: [], run, ...(time ? { time } : {}) });
+      onRoundComplete(STAT_ID, { score: run, total: total + 1, answers: [], run, resumed: alreadyRecorded > 0, ...(time ? { time } : {}) });
     }
   };
 
@@ -95,7 +96,7 @@ export default function BoxOffice({ stats, times = {}, onRoundComplete, onExit }
     if (!next) {
       unsaved.current = null;
       const time = clock ? { ...finishClock(clock), board: boardOf(state) } : null;
-      onRoundComplete(STAT_ID, { score: run, total, answers: [], run, ...(time ? { time } : {}) });
+      onRoundComplete(STAT_ID, { score: run, total, answers: [], run, resumed: alreadyRecorded > 0, ...(time ? { time } : {}) });
       setState({ ...state, verdict: 'done', recordedRun: run, ...(time ? { time } : {}) });
       return;
     }

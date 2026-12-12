@@ -103,6 +103,21 @@ async function sendWaiting() {
   if (settled.size) writeOutbox(readOutbox().filter((r) => !settled.has(r.roundId)));
 }
 
+/** Forget `account`'s rounds still waiting to be posted. */
+export function dropWaitingRounds(account) {
+  writeOutbox(readOutbox().filter((r) => r.account !== account));
+}
+
+/**
+ * Remove me from the leaderboards: nickname, results, friends and groups, on
+ * the server. Synced progress is untouched. Rounds finished afterwards are
+ * posted again, under a fresh profile.
+ */
+export async function leaveBoards() {
+  await api('profile', { method: 'DELETE' });
+  dropWaitingRounds(getEmail());
+}
+
 // When each round of this visit was last sent, so its board waits for it.
 const posted = new Map();
 export const roundPosted = (roundId) => posted.get(roundId) ?? Promise.resolve();
@@ -150,7 +165,8 @@ export const createGroup = (name) => api('invites', { method: 'POST', body: { na
 export const previewInvite = (code) => api(`invites/${encodeURIComponent(code)}`);
 export const joinInvite = (code) => api(`invites/${encodeURIComponent(code)}/join`, { method: 'POST' });
 export const leaveInvite = (code) => api(`invites/${encodeURIComponent(code)}`, { method: 'DELETE' });
-export const removeFriend = (code) => api(`friends/${encodeURIComponent(code)}`, { method: 'DELETE' });
+/** `id` is the friend's handle from getInvites (not their code). */
+export const removeFriend = (id) => api(`friends/${encodeURIComponent(id)}`, { method: 'DELETE' });
 
 /** "ABCD2345" -> "ABCD-2345", easier to read aloud; and back. */
 export const showCode = (code) => (code && code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : code || '');

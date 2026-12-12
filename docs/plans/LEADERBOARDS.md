@@ -13,12 +13,18 @@ leaderboard and compete with friends". His answers:
 ## Rules this work never breaks
 
 1. A replay never posts a better time: times pass through `handleGameRound`
-   after the `firstFinish` gate, and the server keys results by round id.
+   after the `firstFinish` gate, and the server keeps one result per round id
+   and, for a daily round, one per person, board and day (the first finish;
+   migration `0004`, 2026-12-12). The server rule is what holds after a Reset
+   or on a second device, where the `firstFinish` mark is gone.
 2. No save on a clock tick. The clock lives in the round's saved state and is
    saved only on an answer, on hide and on finish (a saved round is a synced
    key; a write a second would push every 1.5 s).
 3. Nothing about a person leaves the device unless they chose to post it, and
-   Reset or delete-my-data clears it on the server too.
+   they can take it back: "Remove me from the leaderboards" clears nickname,
+   results, friends and groups; "Delete my account" clears those, the synced
+   progress, the sessions and the account row. Reset clears progress only
+   (Pete, 2026-12-12).
 
 ## Phase 1: the clock (shipped: #96, #97, 2026-11-26)
 
@@ -35,7 +41,9 @@ leaderboard and compete with friends". His answers:
 - On every game except the weekend quiz and Daily five (they show their own
   timer; not yet joined to best times) and Word play's adaptive test (a
   level, not a score). A chart or list board left part-way records no time;
-  a streak game left mid-run records its run so far, with its time.
+  a streak game left mid-run records its run so far, with its time, on the
+  device only: it is posted to the boards once, when the run ends
+  (2026-12-12; a part-way post used to shut the finished run out).
 - Not yet played in a browser by a session: Chrome could not reach the local
   server on 2026-11-26. Pete played Scramble and Clue ladder and said it looks good.
 
@@ -52,9 +60,9 @@ leaderboard and compete with friends". His answers:
 - **Friends:** a link is a code in a URL; a group is a code with a name. One
   `invites` table covers all three. Joining needs a tap from the signed-in
   person, never just opening the link.
-- **Public boards:** the server stamps start and finish, so the round must
-  start online. The score is still whatever the app reports; the server
-  cannot check it. Opt-in: **ask Pete when Phase 3 starts.**
+- **Public boards:** planned with the server stamping start and finish; as
+  built, the app reports both times and the score and the server cannot
+  check them (it only refuses a score above the maximum). Opt-in: **ask Pete when Phase 3 starts.**
 - **Privacy:** the footer's "nothing else is collected" must change; delete
   my data clears nickname, results and memberships; every board read has a
   limit.

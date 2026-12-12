@@ -105,7 +105,9 @@ export async function profilePut(env, sub, body) {
 
 /**
  * Post a finished round. The same round id is stored once; posting it again
- * changes nothing. `date` is the player's local date when they finished (for
+ * changes nothing. A daily round is stored once per person, board and day:
+ * the first finish counts, and a replay changes nothing (the unique index in
+ * migration 0004). `date` is the player's local date when they finished (for
  * the week and lateness); it must be within two days of the server's.
  */
 export async function resultPost(env, sub, body) {
@@ -118,7 +120,7 @@ export async function resultPost(env, sub, body) {
   const played = dayNumber(date);
   if (!(Math.abs(played - today) <= 2)) return { status: 400, error: 'Bad date.' };
   if (day !== null && !(dayNumber(day) <= played)) return { status: 400, error: 'A daily round cannot be from the future.' };
-  if (!isInt(score, 0, 100000) || (total !== null && !isInt(total, 0, 100000))) return { status: 400, error: 'Bad score.' };
+  if (!isInt(score, 0, 100000) || (total !== null && !isInt(total, score, 100000))) return { status: 400, error: 'Bad score.' };
   if (!isInt(activeMs, 0, 24 * 3600_000) || !isInt(wallMs, activeMs, 30 * DAY_MS)) return { status: 400, error: 'Bad time.' };
 
   const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM results WHERE sub = ? AND created_at > ?')
@@ -147,7 +149,8 @@ async function inGroup(env, sub, code) {
 
 /**
  * A board: each person's best result (more points, then less time), best
- * first, up to 50. `period` is `day:YYYY-MM-DD`, `week:YYYY-MM-DD` (a Monday)
+ * first, up to 50. A daily round has one result per person and day, so on a
+ * day's board "best" is simply that one. `period` is `day:YYYY-MM-DD`, `week:YYYY-MM-DD` (a Monday)
  * or `all`. `scope` is `friends` (you and your friends), `group:CODE`, `public`
  * (people who opted in; ranked by time that never pauses) or `me`.
  */
@@ -213,6 +216,22 @@ export async function boardGet(env, sub, params) {
 
 // ------------------------------------------------------------------ invites
 
+/** Everyone `sub` is friends with, whoever joined whom. */
+const FRIENDS_SQL = `SELECT m.sub AS other FROM invites i JOIN members m ON m.code = i.code WHERE i.kind = 'friend' AND i.owner = ?1
+  UNION SELECT i.owner AS other FROM invites i JOIN members m ON m.code = i.code WHERE i.kind = 'friend' AND m.sub = ?1`;
+
+const HANDLE = /^[a-f0-9]{20}$/;
+
+/**
+ * The name one person removes a friend by. It means something only to that
+ * person: a friend's own code would let anyone on their list pass it on, and
+ * the account id never leaves the server.
+ */
+async function friendHandle(sub, other) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`friend:${sub}:${other}`));
+  return [...new Uint8Array(d)].slice(0, 10).map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
 /** Your groups (owned or joined) and your friends' nicknames. */
 export async function invitesGet(env, sub) {
   const groups = await env.DB.prepare(
@@ -222,19 +241,14 @@ export async function invitesGet(env, sub) {
      ORDER BY i.created_at LIMIT ${MAX_MEMBERSHIPS}`
   ).bind(sub).all();
   const friends = await env.DB.prepare(
-    `SELECT COALESCE(p.nickname, 'Player') AS nickname,
-       (SELECT code FROM invites WHERE owner = f.other AND kind = 'friend') AS code
-     FROM (
-       SELECT m.sub AS other FROM invites i JOIN members m ON m.code = i.code WHERE i.kind = 'friend' AND i.owner = ?1
-       UNION SELECT i.owner AS other FROM invites i JOIN members m ON m.code = i.code WHERE i.kind = 'friend' AND m.sub = ?1
-     ) f LEFT JOIN profiles p ON p.sub = f.other ORDER BY nickname LIMIT ${MAX_MEMBERSHIPS}`
+    `SELECT f.other, COALESCE(p.nickname, 'Player') AS nickname
+     FROM (${FRIENDS_SQL}) f LEFT JOIN profiles p ON p.sub = f.other ORDER BY nickname LIMIT ${MAX_MEMBERSHIPS}`
   ).bind(sub).all();
   return {
     body: {
       friendCode: await friendCode(env, sub),
       groups: groups.results.map((g) => ({ code: g.code, name: g.name, owned: Boolean(g.owned), people: g.people })),
-      // Each friend's own code: the handle for removing them.
-      friends: friends.results.map((f) => ({ nickname: f.nickname, code: f.code }))
+      friends: await Promise.all(friends.results.map(async (f) => ({ nickname: f.nickname, id: await friendHandle(sub, f.other) })))
     }
   };
 }
@@ -314,25 +328,24 @@ export async function inviteLeave(env, sub, code) {
 }
 
 /**
- * Unfriend: `code` is the friend's own friend code. Ends it both ways, whoever
- * joined whom, and stops them rejoining through your code (or your groups:
- * the block is on you, not on one code). Acts only on an actual friend, and
- * answers the same either way, so it cannot be used to test guessed codes or
- * to block strangers.
+ * Unfriend: `handle` is the friend's `id` from invitesGet. Ends it both ways,
+ * whoever joined whom, and stops them rejoining through your code (or your
+ * groups: the block is on you, not on one code). Acts only on an actual
+ * friend, and answers the same either way, so it cannot be used to block
+ * strangers.
  */
-export async function friendRemove(env, sub, code) {
-  if (!CODE.test(code)) return { body: { ok: true } };
-  const other = await env.DB.prepare(
-    `SELECT i.owner FROM invites i WHERE i.code = ?1 AND i.kind = 'friend' AND i.owner != ?2 AND (
-       EXISTS (SELECT 1 FROM members m WHERE m.code = i.code AND m.sub = ?2)
-       OR EXISTS (SELECT 1 FROM members m JOIN invites mine ON mine.code = m.code WHERE mine.owner = ?2 AND mine.kind = 'friend' AND m.sub = i.owner))`
-  ).bind(code, sub).first();
+export async function friendRemove(env, sub, handle) {
+  if (!HANDLE.test(handle)) return { body: { ok: true } };
+  const { results } = await env.DB.prepare(FRIENDS_SQL).bind(sub).all();
+  let other = null;
+  for (const f of results) if ((await friendHandle(sub, f.other)) === handle) other = f.other;
   if (!other) return { body: { ok: true } };
-  // Either they joined my code, or I joined theirs.
+  const leave = "DELETE FROM members WHERE sub = ? AND code = (SELECT code FROM invites WHERE owner = ? AND kind = 'friend')";
   await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO blocks (owner, blocked) VALUES (?, ?)').bind(sub, other.owner),
-    env.DB.prepare("DELETE FROM members WHERE code = ? AND sub = ? AND code IN (SELECT code FROM invites WHERE kind = 'friend')").bind(code, sub),
-    env.DB.prepare("DELETE FROM members WHERE code = (SELECT code FROM invites WHERE owner = ? AND kind = 'friend') AND sub IN (SELECT owner FROM invites WHERE code = ? AND kind = 'friend')").bind(sub, code)
+    env.DB.prepare('INSERT OR IGNORE INTO blocks (owner, blocked) VALUES (?, ?)').bind(sub, other),
+    // Either they joined my code, or I joined theirs.
+    env.DB.prepare(leave).bind(sub, other),
+    env.DB.prepare(leave).bind(other, sub)
   ]);
   return { body: { ok: true } };
 }
@@ -357,7 +370,10 @@ export async function friendCodeReset(env, sub) {
   throw new Error('Could not make a friend code.');
 }
 
-/** Everything about this person on the boards: run with Reset and delete-my-data. */
+/**
+ * Everything about this person on the boards, as statements for one batch:
+ * run by "Remove me from the leaderboards" and by deleting the account.
+ */
 export function deleteBoardData(env, sub) {
   return [
     env.DB.prepare('DELETE FROM results WHERE sub = ?').bind(sub),
@@ -366,8 +382,8 @@ export function deleteBoardData(env, sub) {
     env.DB.prepare('DELETE FROM invites WHERE owner = ?').bind(sub),
     env.DB.prepare('DELETE FROM profiles WHERE sub = ?').bind(sub),
     // Only blocks this person made: a block someone put on them is that
-    // person's, and must outlast a Reset. invite_tries is left too: it holds
-    // only times, clears itself after a day, and clearing it on Reset would
+    // person's, and must outlast this. invite_tries is left too: it holds
+    // only times, clears itself after a day, and clearing it here would
     // undo the cap on guessing codes.
     env.DB.prepare('DELETE FROM blocks WHERE owner = ?').bind(sub)
   ];

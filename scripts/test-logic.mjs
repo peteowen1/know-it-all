@@ -22,6 +22,7 @@ import { localDateKey, previousDateKey, addDaysToKey, daysBetween, saturdayKey }
 import { countryPool, pickDistractors, buildGeoRound, nextChallenger, formatPopulation, countryInText } from '../src/games/geo/geoPool.js';
 import { recordItems, recordRound, itemWeights, weakestItems, mergeGameStats, coerceGameStats } from '../src/lib/gameStats.js';
 import { makeRng } from '../src/lib/rng.js';
+import { addSeen, countSeen, mergeSeen, coerceSeen } from '../src/lib/seen.js';
 import { rowMatches } from '../src/games/lists/listMatch.js';
 import { buildRound, sameYear, scoreOrder } from '../src/games/timeline/timelineLogic.js';
 import { buildYearRounds, yearPoints, roundPoints, earnsRetry, guessedYearFact } from '../src/games/nameyear/nameYearLogic.js';
@@ -248,6 +249,7 @@ test('merge is additive on totals and keeps the best score', () => {
   assert.equal(m.stats.totalAnswered, 150);
   assert.equal(m.stats.highScore, 24);
   assert.equal(m.stats.lastPlayDate, '2026-01-09', 'keeps the later play date');
+  assert.equal(m.stats.streak, 1, 'and the streak that goes with it: the laptop streak died on the 6th');
   assert.equal(m.stats.categoryStats.science.total, 30);
   const q1 = m.vault.find((e) => e.id === 'q1');
   assert.equal(q1.box, 1, 'clash keeps the LOWER box');
@@ -356,6 +358,50 @@ test('formatPopulation', () => {
   assert.equal(formatPopulation(12025), '12,025');
 });
 
+test('merge takes the streak from the side that played last', () => {
+  const side = (streak, lastPlayDate) => ({ stats: { streak, lastPlayDate }, vault: [], recentIds: [] });
+  const streakOf = (a, b) => mergeProgress(a, b).stats.streak;
+  assert.equal(streakOf(side(40, '2026-01-01'), side(2, '2026-03-01')), 2, 'a dead 40 is not revived by a later play elsewhere');
+  assert.equal(streakOf(side(2, '2026-03-01'), side(40, '2026-01-01')), 2, 'either way round');
+  assert.equal(streakOf(side(5, '2026-03-01'), side(7, '2026-03-01')), 7, 'same day: the longer one');
+  assert.equal(streakOf(side(5, '2026-03-01'), { stats: {}, vault: [], recentIds: [] }), 5, 'nothing on the other side');
+  assert.equal(streakOf({ stats: {}, vault: [], recentIds: [] }, side(5, '2026-03-01')), 5);
+  // A live 40 on the laptop, then the first play on a new phone the next day.
+  assert.equal(streakOf(side(40, '2026-03-04'), side(1, '2026-03-05')), 41, 'the next day carries a live streak on');
+  assert.equal(streakOf(side(1, '2026-03-05'), side(40, '2026-03-04')), 41);
+  assert.equal(streakOf(side(40, '2026-02-28'), side(1, '2026-03-01')), 41, 'across a month end');
+  assert.equal(streakOf(side(3, '2026-03-04'), side(9, '2026-03-05')), 9, 'the later side already counts those days');
+  assert.equal(streakOf(side(40, '2026-03-03'), side(1, '2026-03-05')), 1, 'a missed day ends it');
+});
+
+test('seen: one bit a question, counted, merged, and never forgetting', () => {
+  let s = addSeen({}, ['sci_1', 'sci_138', 'art_9', 'not an id', 'sci_99999999']);
+  assert.equal(countSeen(s), 3);
+  assert.equal(addSeen(s, ['sci_1', 'art_9']), s, 'nothing new: the same object, so nothing is saved');
+  s = addSeen(s, ['sci_1', 'sci_2']);
+  assert.equal(countSeen(s), 4);
+  const other = addSeen({}, ['sci_2', 'myth_470', 'art_600']);
+  const both = mergeSeen(s, other);
+  assert.equal(countSeen(both), 6);
+  assert.equal(countSeen(mergeSeen(both, s)), 6, 'merging again adds nothing');
+  assert.equal(countSeen(mergeSeen(undefined, s)), 4);
+  // A whole bank: every id counted once, in about 1 KB.
+  const ids = ['art', 'aus', 'fd', 'geo', 'lang', 'myth', 'pop', 'sci', 'spt', 'wl'].flatMap((p) => Array.from({ length: 480 }, (_, i) => `${p}_${i + 1}`));
+  const all = addSeen({}, ids);
+  assert.equal(countSeen(all), 4800);
+  assert.ok(JSON.stringify(all).length < 1200, `stored size ${JSON.stringify(all).length}`);
+  assert.deepEqual(coerceSeen({ sci: s.sci, Bad: 'x', art: 7, myth: '!!!' }), { sci: s.sci });
+  assert.deepEqual(coerceSeen(null), {});
+});
+
+test('merge carries the seen set, and a progress code adds its recent questions to it', () => {
+  const mine = { stats: {}, vault: [], recentIds: ['sci_1'], seen: addSeen({}, ['sci_1', 'sci_2']) };
+  const code = { stats: {}, vault: [], recentIds: ['sci_2', 'geo_5'] };
+  assert.equal(countSeen(mergeProgress(mine, code).seen), 3);
+  const theirs = { ...code, seen: addSeen({}, ['wl_3']) };
+  assert.equal(countSeen(mergeProgress(mine, theirs).seen), 4);
+});
+
 // ------------------------------------------------------------- game stats
 test('recordRound accumulates plays, bests and per-item counts', () => {
   let g = recordRound({}, 'flags', { score: 3, total: 4, answers: [{ key: 'AU', correct: true }, { key: 'TD', correct: false }] });
@@ -363,6 +409,12 @@ test('recordRound accumulates plays, bests and per-item counts', () => {
   assert.equal(g.flags.plays, 2);
   assert.equal(g.flags.bestPct, 75);
   assert.deepEqual(g.flags.items.TD, { seen: 2, correct: 0 });
+});
+test('recordRound: a run left part-way and picked up again is one play', () => {
+  let g = recordRound({}, 'box-office', { score: 3, total: 3, run: 3 });
+  g = recordRound(g, 'box-office', { score: 5, total: 5, run: 5, newPlay: false });
+  g = recordRound(g, 'box-office', { score: 6, total: 7, run: 6, newPlay: false });
+  assert.deepEqual([g['box-office'].plays, g['box-office'].bestRun], [1, 6]);
 });
 test('itemWeights: always-missed > unseen > always-right, none zero', () => {
   const g = { flags: { items: { TD: { seen: 3, correct: 0 }, AU: { seen: 3, correct: 3 } } } };
@@ -1826,6 +1878,18 @@ test('sync: a clash on best times keeps the better per game', () => {
   assert.ok(out.h);
   const first = mergeSnapshots({ [k]: mine }, { [k]: theirs });
   assert.equal(JSON.parse(first[k]).g.activeMs, 7000);
+});
+
+test('sync: two devices that each saw new questions keep both sets', () => {
+  const k = 'sqt_v4_seen';
+  const raw = (ids) => JSON.stringify(addSeen({}, ids));
+  // A clash on a later sync: this device added sci_2, the other added geo_5.
+  const w = resolveConflicts({ [k]: raw(['sci_1', 'sci_2']) }, { [k]: raw(['sci_1']) }, { [k]: { value: raw(['sci_1', 'geo_5']), updatedAt: 2 } });
+  assert.equal(countSeen(JSON.parse(w[k])), 3);
+  // First sign-in: this browser's history and the account's are both kept.
+  const stats = JSON.stringify({ totalAnswered: 5 });
+  const first = mergeSnapshots({ sqt_v4_stats: stats, [k]: raw(['sci_1']) }, { sqt_v4_stats: stats, [k]: raw(['wl_3']) });
+  assert.equal(countSeen(JSON.parse(first[k])), 2);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

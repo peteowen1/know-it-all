@@ -20,10 +20,23 @@ const SESSION_DAYS = 180;
 const DAY_MS = 86_400_000;
 const MAX_BODY = 512 * 1024;
 const MAX_KEYS = 300;
+// What one account may hold. The app writes about 50 keys, and one push is
+// already capped at MAX_BODY, so real play sits far below both; without them
+// a signed-in script could fill the database a key at a time.
+const MAX_ACCOUNT_KEYS = 600;
+const MAX_ACCOUNT_CHARS = 4 * 1024 * 1024;
 // How long the write history behind lost-reply detection is kept.
 const WRITES_KEEP_MS = 60 * 24 * 60 * 60 * 1000;
 const WRITES_KEEP_PER_KEY = 20;
 const HANDOFF_MINUTES = 15;
+// The hand-over takes parcels from anyone (see handoffCreate), so it is kept
+// small: a parcel well above a real player's progress is refused, one sender
+// may have only a few waiting to be collected (a real move makes one), and
+// the total waiting is bounded so many senders together cannot fill the
+// database.
+const MAX_HANDOFF_BODY = 200 * 1024;
+const MAX_HANDOFFS_PER_SENDER = 5;
+const MAX_HANDOFFS_WAITING = 500;
 const OLD_ORIGIN = `https://${OLD_HOST}`;
 
 export default {
@@ -57,7 +70,19 @@ async function route(request, env, url) {
   if (pathname === '/api/auth/signout' && method === 'POST') return signOut(request, env);
   if (pathname.startsWith('/api/handoff/') && method === 'POST') return handoffTake(env, pathname.slice(13));
 
-  const sub = await sessionUser(request, env);
+  const session = await sessionUser(request, env);
+  const res = await signedInRoute(request, env, url, session?.sub || null);
+  // The cookie's own lifetime moves on with the session's, or the browser
+  // would drop it 180 days after sign-in however often the person plays.
+  if (session?.renewed && !res.headers.has('Set-Cookie')) {
+    res.headers.set('Set-Cookie', cookie(session.token, SESSION_DAYS * 86_400));
+  }
+  return res;
+}
+
+async function signedInRoute(request, env, url, sub) {
+  const { pathname } = url;
+  const method = request.method;
   if (pathname === '/api/me' && method === 'GET') {
     if (!sub) return json({ signedIn: false });
     const user = await env.DB.prepare('SELECT email FROM users WHERE sub = ?').bind(sub).first();
@@ -67,15 +92,20 @@ async function route(request, env, url) {
     if (!sub) return json({ error: 'Signed out.' }, 401);
     if (method === 'GET') return syncGet(env, sub);
     if (method === 'PUT') return syncPut(request, env, sub);
-    if (method === 'DELETE') {
-      // Reset deletes the leaderboard side too: nickname, results, friends, groups.
-      await env.DB.batch([
-        env.DB.prepare('DELETE FROM kv WHERE sub = ?').bind(sub),
-        env.DB.prepare('DELETE FROM kv_writes WHERE sub = ?').bind(sub),
-        ...deleteBoardData(env, sub)
-      ]);
-      return json({ ok: true });
-    }
+  }
+  if (pathname === '/api/account' && method === 'DELETE') {
+    if (!sub) return json({ error: 'Signed out.' }, 401);
+    // Delete my account: synced progress, the leaderboard side, every session
+    // (so every device is signed out) and the account row with the email.
+    // A block someone else put on this person stays (worker/boards.js).
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM kv WHERE sub = ?').bind(sub),
+      env.DB.prepare('DELETE FROM kv_writes WHERE sub = ?').bind(sub),
+      ...deleteBoardData(env, sub),
+      env.DB.prepare('DELETE FROM sessions WHERE sub = ?').bind(sub),
+      env.DB.prepare('DELETE FROM users WHERE sub = ?').bind(sub)
+    ]);
+    return json({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });
   }
   if (/^\/api\/(profile|results|boards|invites|friends)(\/|$)/.test(pathname)) {
     if (!sub) return json({ error: 'Signed out.' }, 401);
@@ -90,6 +120,12 @@ async function boardsRoute(request, env, url, sub) {
   const method = request.method;
   if (pathname === '/api/profile' && method === 'GET') return { body: await profileGet(env, sub) };
   if (pathname === '/api/profile' && method === 'PUT') return profilePut(env, sub, await readJson(request));
+  if (pathname === '/api/profile' && method === 'DELETE') {
+    // Remove me from the leaderboards: nickname, results, friends, groups.
+    // Synced progress is untouched.
+    await env.DB.batch(deleteBoardData(env, sub));
+    return { body: { ok: true } };
+  }
   if (pathname === '/api/profile/friend-code' && method === 'POST') return friendCodeReset(env, sub);
   if (pathname === '/api/results' && method === 'POST') return resultPost(env, sub, await readJson(request));
   if (pathname === '/api/boards' && method === 'GET') return boardGet(env, sub, url.searchParams);
@@ -99,7 +135,7 @@ async function boardsRoute(request, env, url, sub) {
   if (invite && !invite[2] && method === 'GET') return invitePreview(env, sub, invite[1]);
   if (invite && invite[2] && method === 'POST') return inviteJoin(env, sub, invite[1]);
   if (invite && !invite[2] && method === 'DELETE') return inviteLeave(env, sub, invite[1]);
-  const friend = pathname.match(/^\/api\/friends\/([A-Z0-9]+)$/);
+  const friend = pathname.match(/^\/api\/friends\/([a-f0-9]+)$/);
   if (friend && method === 'DELETE') return friendRemove(env, sub, friend[1]);
   return { status: 404, error: 'Not found.' };
 }
@@ -148,11 +184,12 @@ async function sessionUser(request, env) {
   if (!row || row.expires_at < Date.now()) return null;
   // Sliding expiry: anyone who plays at least every six months never gets
   // logged out. Refreshed only when half-used, so most requests skip the write.
-  if (row.expires_at - Date.now() < (SESSION_DAYS / 2) * DAY_MS) {
+  const renewed = row.expires_at - Date.now() < (SESSION_DAYS / 2) * DAY_MS;
+  if (renewed) {
     await env.DB.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?')
       .bind(Date.now() + SESSION_DAYS * DAY_MS, hash).run();
   }
-  return row.sub;
+  return { sub: row.sub, token, renewed };
 }
 
 // ------------------------------------------------------------------ sync
@@ -219,7 +256,29 @@ async function syncPut(request, env, sub) {
       );
     }
   }
-  const results = await env.DB.batch(stmts);
+  // The account's size is checked inside the same transaction as the writes
+  // (a batch is one transaction): the last statement fails when the account
+  // has ended up over a cap, which undoes every write in the batch. Checking
+  // before writing would let pushes sent at once each see room and all land.
+  // An account already over a cap (none should be) may still shrink.
+  const size = await env.DB.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(value)), 0) AS chars FROM kv WHERE sub = ?').bind(sub).first();
+  stmts.push(
+    env.DB.prepare(
+      `SELECT CASE WHEN (SELECT COUNT(*) FROM kv WHERE sub = ?1) > ?2
+         OR (SELECT COALESCE(SUM(LENGTH(value)), 0) FROM kv WHERE sub = ?1) > ?3
+       THEN abs(-9223372036854775808) END`
+    ).bind(sub, Math.max(MAX_ACCOUNT_KEYS, size.n), Math.max(MAX_ACCOUNT_CHARS, size.chars))
+  );
+  let results;
+  try {
+    results = await env.DB.batch(stmts);
+  } catch (err) {
+    // abs() of the smallest integer is SQLite's "integer overflow" error:
+    // the one way a plain statement can stop a transaction.
+    if (!/integer overflow/i.test(String(err?.message || err))) throw err;
+    return json({ error: 'This account is holding too much to store more.' }, 413);
+  }
+  stmts.pop();
 
   const stored = {};
   const refused = [];
@@ -285,7 +344,7 @@ async function handoffCreate(request, env) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (origin !== OLD_ORIGIN) return json({ error: 'Not allowed.' }, 403);
 
-  const body = await readJson(request);
+  const body = await readJson(request, MAX_HANDOFF_BODY);
   const snapshot = body?.snapshot;
   if (!snapshot || typeof snapshot !== 'object') return json({ error: 'Nothing to hand over.' }, 400, cors);
   const clean = {};
@@ -293,11 +352,18 @@ async function handoffCreate(request, env) {
 
   const id = randomId(18);
   const now = Date.now();
-  await env.DB.batch([
+  // Counted and stored in one statement, so parcels sent at once cannot all
+  // see room under the cap.
+  const src = await sha256(`handoff:${request.headers.get('CF-Connecting-IP') || 'unknown'}`);
+  const [, put] = await env.DB.batch([
     env.DB.prepare('DELETE FROM handoffs WHERE expires_at < ?').bind(now),
-    env.DB.prepare('INSERT INTO handoffs (id, payload, expires_at) VALUES (?, ?, ?)')
-      .bind(id, JSON.stringify(clean), now + HANDOFF_MINUTES * 60_000)
+    env.DB.prepare(
+      `INSERT INTO handoffs (id, payload, expires_at, src) SELECT ?1, ?2, ?3, ?4
+       WHERE (SELECT COUNT(*) FROM handoffs WHERE expires_at >= ?5 AND src = ?4) < ?6
+         AND (SELECT COUNT(*) FROM handoffs WHERE expires_at >= ?5) < ?7`
+    ).bind(id, JSON.stringify(clean), now + HANDOFF_MINUTES * 60_000, src, now, MAX_HANDOFFS_PER_SENDER, MAX_HANDOFFS_WAITING)
   ]);
+  if (!put.meta.changes) return json({ error: 'Too many hand-overs right now. Try again in a few minutes.' }, 429, cors);
   return json({ id }, 200, cors);
 }
 
@@ -323,11 +389,11 @@ function sameOrigin(request, url, env) {
   return (env.DEV_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean).includes(origin);
 }
 
-async function readJson(request) {
+async function readJson(request, max = MAX_BODY) {
   const len = Number(request.headers.get('Content-Length') || 0);
-  if (len > MAX_BODY) return null;
+  if (len > max) return null;
   const text = await request.text();
-  if (text.length > MAX_BODY) return null;
+  if (text.length > max) return null;
   try {
     return JSON.parse(text);
   } catch {
