@@ -20,9 +20,10 @@ export function gameEntry(stats, gameId) {
  *
  * `answers` is `[{ key, correct }]`. `run` is for streak-style games
  * (higher-or-lower) where the score IS the run length; quiz-style games leave it
- * out.
+ * out. `newPlay` is false when this round was already recorded once (a run
+ * left part-way and picked up again), so it stays one play.
  */
-export function recordRound(stats, gameId, { score, total, answers = [], run = 0, date = null }) {
+export function recordRound(stats, gameId, { score, total, answers = [], run = 0, date = null, newPlay = true }) {
   const prev = gameEntry(stats, gameId);
   const items = { ...prev.items };
   for (const { key, correct } of answers) {
@@ -33,7 +34,7 @@ export function recordRound(stats, gameId, { score, total, answers = [], run = 0
   return {
     ...stats,
     [gameId]: {
-      plays: prev.plays + 1,
+      plays: prev.plays + (newPlay ? 1 : 0),
       best: Math.max(prev.best, score),
       bestPct: Math.max(prev.bestPct, pct),
       bestRun: Math.max(prev.bestRun, run),

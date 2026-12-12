@@ -54,6 +54,10 @@ jobs:
       # the progress merge fails the build rather than shipping.
       - run: npm test
 
+      # The Worker's API against a throwaway local database: leaderboards,
+      # the sync caps, the hand-over and account deletion.
+      - run: npm run test:worker
+
       - run: npm run lint
 
       - run: npm run build:only

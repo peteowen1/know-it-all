@@ -91,7 +91,8 @@ export default function HigherLower({ stats, times = {}, onRoundComplete, onExit
   // Because the run now survives the app closing, leaving can happen several
   // times in one run. `recordedRun` (saved with the run) is the length already
   // recorded, so each leave records only a run that has grown since, rather
-  // than the same run again on every reopen-and-leave.
+  // than the same run again on every reopen-and-leave. Every record after
+  // the first is marked as the same play (App.jsx handleGameRound).
   const alreadyRecorded = state?.recordedRun ?? 0;
   const unsaved = useRef(
     state && state.verdict !== 'wrong' && state.verdict !== 'done' && state.run > alreadyRecorded ? { run: state.run, answers: state.answers } : null
@@ -107,7 +108,7 @@ export default function HigherLower({ stats, times = {}, onRoundComplete, onExit
     const id = (MEASURES[s.measure] || MEASURES.population).statId;
     const c = validClock(s.clock);
     const time = c ? { ...finishClock(c), board: boardOf(s) } : null;
-    save.current(id, { score: u.run, total: u.answers.length, answers: u.answers, run: u.run, ...(time ? { time } : {}) });
+    save.current(id, { score: u.run, total: u.answers.length, answers: u.answers.slice(s.recordedRun ?? 0), run: u.run, partial: true, resumed: (s.recordedRun ?? 0) > 0, ...(time ? { time } : {}) });
     // Written directly: the component is unmounting, so no further render
     // would save a state update.
     saveLive('population', { ...s, recordedRun: u.run });
@@ -178,7 +179,7 @@ export default function HigherLower({ stats, times = {}, onRoundComplete, onExit
     } else {
       unsaved.current = null;
       // A run already recorded on an earlier leave keeps its answers out of this one.
-      onRoundComplete(m.statId, { score: run, total: nextAnswers.length, answers: nextAnswers.slice(alreadyRecorded), run, ...(time ? { time } : {}) });
+      onRoundComplete(m.statId, { score: run, total: nextAnswers.length, answers: nextAnswers.slice(alreadyRecorded), run, resumed: alreadyRecorded > 0, ...(time ? { time } : {}) });
     }
   };
 
@@ -189,7 +190,7 @@ export default function HigherLower({ stats, times = {}, onRoundComplete, onExit
       // run on the results screen and record it like any other finished run.
       unsaved.current = null;
       const time = clock ? { ...finishClock(clock), board: boardOf(state) } : null;
-      onRoundComplete(m.statId, { score: run, total: answers.length, answers: answers.slice(alreadyRecorded), run, ...(time ? { time } : {}) });
+      onRoundComplete(m.statId, { score: run, total: answers.length, answers: answers.slice(alreadyRecorded), run, resumed: alreadyRecorded > 0, ...(time ? { time } : {}) });
       setState({ ...state, verdict: 'done', recordedRun: run, ...(time ? { time } : {}) });
       return;
     }

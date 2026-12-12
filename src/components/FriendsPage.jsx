@@ -170,9 +170,9 @@ export default function FriendsPage() {
           {invites.friends.length ? (
             <ul className="friends-list">
               {invites.friends.map((f) => (
-                <li key={f.code}>
+                <li key={f.id}>
                   <span>{f.nickname}</span>
-                  <Button variant="tertiary" onClick={() => act(() => removeFriend(f.code), `Removed ${f.nickname}. They cannot add you again with your code.`)}>Remove</Button>
+                  <Button variant="tertiary" onClick={() => act(() => removeFriend(f.id), `Removed ${f.nickname}. They cannot add you again with your code.`)}>Remove</Button>
                 </li>
               ))}
             </ul>

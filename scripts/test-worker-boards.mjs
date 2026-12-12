@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Drives the real Worker (worker/index.js) against a throwaway local D1 to
 // test the leaderboard endpoints end to end: nicknames, posting results,
-// boards by period and scope, friends, groups, public opt-in and Reset.
+// boards by period and scope, friends, groups, public opt-in, leaving the
+// boards and deleting the account, plus the caps on sync and the hand-over.
 // Run with `npm run test:worker` (not part of `npm test`: it starts workerd).
 
 import assert from 'node:assert/strict';
@@ -29,7 +30,7 @@ const test = async (name, fn) => {
 
 try {
   // Migrations, as wrangler applies them. Comments go first: they hold semicolons.
-  for (const f of ['0001_init.sql', '0002_kv_writes.sql', '0003_boards.sql']) {
+  for (const f of ['0001_init.sql', '0002_kv_writes.sql', '0003_boards.sql', '0004_one_daily_result.sql']) {
     const text = readFileSync(new URL(`worker/migrations/${f}`, ROOT), 'utf8').replace(/--.*$/gm, '');
     for (const q of text.split(';').map((x) => x.trim()).filter(Boolean)) await env.DB.prepare(q).run();
   }
@@ -76,13 +77,17 @@ try {
   });
 
   await test('results: stored once per round id; bad input refused', async () => {
-    const r = await post('ann', { roundId: 'fixed-round-1' });
+    // On a board of its own, so Ann's daily on the shared board is still to come.
+    const r = await post('ann', { roundId: 'fixed-round-1', board: 'solo:daily' });
     assert.equal(r.body.stored, true);
-    assert.equal((await post('ann', { roundId: 'fixed-round-1', score: 20 })).body.stored, false, 'a second post of the same round changes nothing');
+    assert.equal((await post('ann', { roundId: 'fixed-round-1', board: 'solo:daily', score: 20 })).body.stored, false, 'a second post of the same round changes nothing');
     assert.equal((await post('ann', { roundId: 'bad id' })).status, 400);
     assert.equal((await post('ann', { date: '2001-01-01' })).status, 400, 'a date far from today');
     assert.equal((await post('ann', { activeMs: 5000, wallMs: 1000 })).status, 400, 'wall time shorter than active time');
     assert.equal((await post('ann', { score: -1 })).status, 400);
+    assert.equal((await post('ann', { day: null, score: 21, total: 20 })).status, 400, 'a score above the maximum');
+    assert.equal((await post('ann', { day: null, score: 20, total: 20 })).body.stored, true, 'full marks is fine');
+    assert.equal((await post('ann', { day: null, score: 7, total: null })).body.stored, true, 'no maximum given');
     assert.equal((await post('ann', { board: 'x'.repeat(130) })).status, 400);
     assert.equal((await post('ann', { roundId: ['abcdefghij'] })).status, 400, 'a non-string is a 400, not a 500');
   });
@@ -95,12 +100,30 @@ try {
   await test('friends board: only you until you add someone', async () => {
     const rows = (await board('bob', `period=day:${today}&scope=friends`)).body.rows;
     assert.deepEqual(rows.map((r) => r.nickname), []);
-    await post('bob', { score: 15, activeMs: 50000 });
-    await post('bob', { score: 15, activeMs: 40000 });
+    assert.equal((await post('bob', { score: 15, activeMs: 40000 })).body.stored, true);
+    // Today's round again (after a Reset, or on another device): a new round
+    // id, a better score, and it still does not count.
+    assert.equal((await post('bob', { score: 19, activeMs: 20000 })).body.stored, false, 'one result per person, board and day');
     const mine = (await board('bob', `period=day:${today}&scope=friends`)).body.rows;
-    assert.equal(mine.length, 1, 'one row per person: their best');
-    assert.equal(mine[0].ms, 40000);
-    assert.equal(mine[0].me, true);
+    assert.equal(mine.length, 1);
+    assert.deepEqual([mine[0].score, mine[0].ms, mine[0].me], [15, 40000, true], 'the first finish stands');
+    // Rounds that are not a daily keep every play; the board shows the best.
+    await post('bob', { board: 'flags', day: null, score: 3 });
+    await post('bob', { board: 'flags', day: null, score: 9 });
+    const free = (await call('bob', 'GET', 'boards?board=flags&period=all&scope=me')).body.rows;
+    assert.deepEqual(free.map((r) => r.score), [9]);
+  });
+
+  await test('migration 0004 keeps the first of any replays stored before it', async () => {
+    const sql = readFileSync(new URL('worker/migrations/0004_one_daily_result.sql', ROOT), 'utf8').replace(/--.*$/gm, '').split(';').map((x) => x.trim()).filter(Boolean);
+    await env.DB.prepare('DROP INDEX results_one_per_day').run();
+    const row = (id, score, at) => env.DB.prepare("INSERT INTO results VALUES ('dan', ?, 'old:daily', '2026-01-01', 0, '2025-12-29', ?, 20, 1000, 1000, ?)").bind(id, score, at).run();
+    await row('replay-later', 20, 2000);
+    await row('first-finish', 5, 1000);
+    for (const q of sql) await env.DB.prepare(q).run();
+    const kept = await env.DB.prepare("SELECT round_id FROM results WHERE sub = 'dan' AND board = 'old:daily'").all();
+    assert.deepEqual(kept.results.map((r) => r.round_id), ['first-finish']);
+    await env.DB.prepare("DELETE FROM results WHERE board = 'old:daily'").run();
   });
 
   await test('friends: joining a friend code links both ways; score then time', async () => {
@@ -114,7 +137,9 @@ try {
       const rows = (await board(who, `period=day:${today}&scope=friends`)).body.rows;
       assert.deepEqual(rows.map((r) => [r.nickname, r.score, r.ms]), [['Ann', 15, 30000], ['Bob', 15, 40000]], who);
     }
-    assert.deepEqual((await call('ann', 'GET', 'invites')).body.friends.map((f) => f.nickname), ['Bob']);
+    const friends = (await call('ann', 'GET', 'invites')).body.friends;
+    assert.deepEqual(friends.map((f) => f.nickname), ['Bob']);
+    assert.deepEqual(Object.keys(friends[0]).sort(), ['id', 'nickname'], 'a friend is a nickname and a handle, never their code');
     // Cat is no one's friend: sees only herself.
     assert.equal((await board('cat', `period=day:${today}&scope=friends`)).body.rows.length, 0);
   });
@@ -154,19 +179,33 @@ try {
 
   await test('unfriend works both ways, and they cannot rejoin through your code', async () => {
     const annCode = (await call('ann', 'GET', 'profile')).body.friendCode;
-    const bobCode = (await call('bob', 'GET', 'profile')).body.friendCode;
-    assert.equal((await call('ann', 'GET', 'invites')).body.friends[0].code, bobCode);
-    await call('ann', 'DELETE', `friends/${bobCode}`);
+    const bobAsAnnSeesHim = (await call('ann', 'GET', 'invites')).body.friends[0].id;
+    const annAsBobSeesHer = (await call('bob', 'GET', 'invites')).body.friends[0].id;
+    assert.match(bobAsAnnSeesHim, /^[a-f0-9]{20}$/);
+    assert.notEqual(bobAsAnnSeesHim, annAsBobSeesHer);
+    // Ann's handle for Bob means nothing in anyone else's hands.
+    assert.deepEqual((await call('cat', 'DELETE', `friends/${bobAsAnnSeesHim}`)).body, { ok: true });
+    assert.equal((await call('ann', 'GET', 'invites')).body.friends.length, 1);
+    await call('ann', 'DELETE', `friends/${bobAsAnnSeesHim}`);
+    assert.equal((await call('ann', 'GET', 'invites')).body.friends.length, 0);
     assert.equal((await call('bob', 'GET', 'invites')).body.friends.length, 0);
     assert.equal((await call('bob', 'POST', `invites/${annCode}/join`)).status, 403);
-    // Removing or leaving a code you have nothing to do with answers the same
-    // as a real one and blocks no one: no way to test guesses.
+    // Removing a handle that is no friend of yours, or leaving a code you
+    // have nothing to do with, answers the same as a real one and blocks no one.
+    assert.deepEqual((await call('bob', 'DELETE', `friends/${'0'.repeat(20)}`)).body, { ok: true });
     const catCode = (await call('cat', 'GET', 'profile')).body.friendCode;
-    for (const c of [catCode, 'ZZZZZZZZ']) {
-      assert.deepEqual((await call('bob', 'DELETE', `friends/${c}`)).body, { ok: true });
-      assert.deepEqual((await call('bob', 'DELETE', `invites/${c}`)).body, { ok: true });
-    }
+    for (const c of [catCode, 'ZZZZZZZZ']) assert.deepEqual((await call('bob', 'DELETE', `invites/${c}`)).body, { ok: true });
     assert.equal((await env.DB.prepare("SELECT COUNT(*) AS n FROM blocks WHERE owner = 'bob'").first()).n, 0);
+  });
+
+  await test('unfriend when you were the one who joined their code', async () => {
+    const danCode = (await call('dan', 'GET', 'profile')).body.friendCode;
+    await call('bob', 'POST', `invites/${danCode}/join`);
+    const dan = (await call('bob', 'GET', 'invites')).body.friends.find((f) => f.nickname === 'Dan');
+    await call('bob', 'DELETE', `friends/${dan.id}`);
+    assert.equal((await call('dan', 'GET', 'invites')).body.friends.length, 0);
+    assert.equal((await env.DB.prepare("SELECT COUNT(*) AS n FROM blocks WHERE owner = 'bob' AND blocked = 'dan'").first()).n, 1);
+    await env.DB.prepare("DELETE FROM blocks WHERE owner = 'bob'").run();
   });
 
   await test('a new friend code: the old one stops working, friends stay', async () => {
@@ -188,19 +227,76 @@ try {
     assert.ok(burst.filter((r) => r.status === 404).length <= 30, 'no more than 30 tries counted');
   });
 
-  await test('Reset deletes the leaderboard side too', async () => {
-    await call('ann', 'DELETE', 'sync');
-    for (const t of ['results', 'profiles', 'members']) {
-      const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE sub = 'ann'`).first();
-      assert.equal(r.n, 0, t);
-    }
-    assert.equal((await env.DB.prepare("SELECT COUNT(*) AS n FROM invites WHERE owner = 'ann'").first()).n, 0);
-    // Ann's block on Bob went with her; Bob's Reset would not lift a block on him.
+  const key = (name) => `sqt_v4_${name}`;
+  const put = (who, keys) => call(who, 'PUT', 'sync', { keys: Object.fromEntries(Object.entries(keys).map(([k, value]) => [key(k), { value, updatedAt: Date.now() }])) });
+  const count = async (table, who, col = 'sub') => (await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${col} = ?`).bind(who).first()).n;
+
+  await test('remove me from the leaderboards: board data goes, synced progress stays', async () => {
+    await put('ann', { stats: '{"streak":3}' });
+    assert.ok((await count('results', 'ann')) > 0);
+    assert.deepEqual((await call('ann', 'DELETE', 'profile')).body, { ok: true });
+    for (const t of ['results', 'profiles', 'members']) assert.equal(await count(t, 'ann'), 0, t);
+    assert.equal(await count('invites', 'ann', 'owner'), 0);
+    assert.equal(await count('kv', 'ann'), 1, 'progress is untouched');
+    assert.equal(await count('users', 'ann'), 1);
+    // Ann's block on Bob went with her; Bob leaving would not lift a block on him.
     await env.DB.prepare("INSERT INTO blocks VALUES ('cat', 'bob')").run();
-    await call('bob', 'DELETE', 'sync');
+    await call('bob', 'DELETE', 'profile');
     assert.equal((await env.DB.prepare("SELECT COUNT(*) AS n FROM blocks WHERE owner = 'cat' AND blocked = 'bob'").first()).n, 1);
-    await call('cat', 'DELETE', 'sync');
-    assert.equal((await call('cat', 'GET', 'invites/ZZZZZZZZ')).status, 429, 'Reset does not reset the tries cap');
+    await call('cat', 'DELETE', 'profile');
+    assert.equal((await call('cat', 'GET', 'invites/ZZZZZZZZ')).status, 429, 'leaving does not reset the tries cap');
+    assert.equal((await call('ann', 'DELETE', 'sync')).status, 404, 'the old delete-everything route is gone');
+  });
+
+  await test('delete my account: everything goes, every device is signed out', async () => {
+    await post('ann', { score: 1 });
+    await env.DB.prepare('INSERT INTO sessions VALUES (?, ?, ?, ?)').bind(await sha('tok-ann-phone'), 'ann', Date.now(), Date.now() + 1e10).run();
+    assert.equal((await call(null, 'DELETE', 'account')).status, 401);
+    const r = await worker.fetch(new Request('https://quiz.test/api/account', { method: 'DELETE', headers: { Origin: 'https://quiz.test', Cookie: 'kia_session=tok-ann' } }), env, {});
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get('Set-Cookie'), /kia_session=; .*Max-Age=0/);
+    for (const t of ['kv', 'kv_writes', 'results', 'profiles', 'members', 'sessions', 'users']) assert.equal(await count(t, 'ann'), 0, t);
+    assert.equal((await call('ann', 'GET', 'profile')).status, 401);
+    assert.equal(await count('users', 'bob'), 1, 'nobody else is touched');
+  });
+
+  await test('sync: an account cannot grow without limit', async () => {
+    const many = (from, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`junk_${from + i}`, 'x']));
+    assert.equal((await put('bob', many(0, 300))).status, 200);
+    assert.equal((await put('bob', many(300, 300))).status, 200);
+    assert.equal((await put('bob', many(600, 1))).status, 413, 'key 601');
+    assert.equal((await put('bob', { junk_0: 'y', junk_1: null })).status, 200, 'rewriting and deleting still work at the cap');
+    const big = 'x'.repeat(450 * 1024);
+    for (let i = 0; i < 9; i++) assert.equal((await put('dan', { [`big_${i}`]: big })).status, 200, `big ${i}`);
+    assert.equal((await put('dan', { big_9: big })).status, 413, 'past 4 MB');
+    assert.equal((await put('dan', { big_0: 'small' })).status, 200, 'shrinking still works at the cap');
+  });
+
+  await test('the session cookie is re-issued when the session is extended', async () => {
+    const get = (who) => worker.fetch(new Request('https://quiz.test/api/me', { headers: { Cookie: `kia_session=tok-${who}` } }), env, {});
+    assert.equal((await get('bob')).headers.get('Set-Cookie'), null, 'a fresh session is left alone');
+    await env.DB.prepare('UPDATE sessions SET expires_at = ? WHERE sub = ?').bind(Date.now() + 10 * 86_400_000, 'bob').run();
+    assert.match((await get('bob')).headers.get('Set-Cookie'), /kia_session=tok-bob; .*Max-Age=15552000/);
+    assert.equal((await get('bob')).headers.get('Set-Cookie'), null, 'and only once');
+  });
+
+  await test('hand-over: small parcels only, and only so many waiting', async () => {
+    const hand = (snapshot, origin = 'https://peteowen1.github.io') =>
+      worker.fetch(new Request('https://quiz.test/api/handoff', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ snapshot }) }), env, {});
+    assert.equal((await hand({ [key('stats')]: '{}' }, 'https://elsewhere.test')).status, 403);
+    const ok = await hand({ [key('stats')]: '{"streak":2}' });
+    assert.equal(ok.status, 200);
+    const { id } = await ok.json();
+    const taken = await call(null, 'POST', `handoff/${id}`);
+    assert.deepEqual(taken.body.snapshot, { [key('stats')]: '{"streak":2}' });
+    assert.equal((await hand({ [key('stats')]: 'x'.repeat(201 * 1024) })).status, 400, 'a parcel over 200 KB');
+    await env.DB.prepare(
+      `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 199)
+       INSERT INTO handoffs (id, payload, expires_at) SELECT 'filler-' || i, '{}', ?1 FROM n`
+    ).bind(Date.now() + 60_000).run();
+    assert.equal((await hand({ [key('stats')]: '{}' })).status, 429, '200 already waiting');
+    await env.DB.prepare('UPDATE handoffs SET expires_at = 1').run();
+    assert.equal((await hand({ [key('stats')]: '{}' })).status, 200, 'expired parcels make room');
   });
 } finally {
   await dispose();

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Cloud, CloudOff, RefreshCw, LogOut, UserRound } from 'lucide-react';
 import { GOOGLE_CLIENT_ID } from '../lib/syncConfig';
-import { subscribe, getStatus, getEmail, signInWithGoogle, signOut } from '../lib/sync';
-import { openFriends } from '../lib/boards';
+import { subscribe, getStatus, getEmail, signInWithGoogle, signOut, deleteAccount } from '../lib/sync';
+import { openFriends, leaveBoards, dropWaitingRounds } from '../lib/boards';
 
 const GIS_SRC = 'https://accounts.google.com/gsi/client';
 
@@ -34,8 +34,14 @@ const LABELS = {
 
 /**
  * The account area: one button that opens a small menu with sync status,
- * sign in / sign out, and the Reset action (a danger text button behind a
- * two-step confirm, in the menu rather than a dialog).
+ * sign in / sign out, and the actions that delete things, each a danger text
+ * button behind a two-step confirm, in the menu rather than a dialog:
+ *   - Reset progress: saved progress, on every signed-in device. Leaderboard
+ *     results stay.
+ *   - Remove me from the leaderboards (signed in): nickname, results, friends
+ *     and groups. Progress stays.
+ *   - Delete my account (signed in): both of those on the server, plus the
+ *     account itself. Progress on this device stays.
  */
 export default function AccountButton({ onReset }) {
   const status = useSyncExternalStore(subscribe, getStatus);
@@ -45,7 +51,10 @@ export default function AccountButton({ onReset }) {
   const rendered = useRef(false);
   const [error, setError] = useState(null);
   const [open, setOpen] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  // Which danger action is waiting for its second tap: a DANGER key, or null.
+  const [confirming, setConfirming] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState(null);
 
   const signedOut = status === 'signed-out';
 
@@ -83,14 +92,14 @@ export default function AccountButton({ onReset }) {
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setOpen(false);
-        setConfirming(false);
+        setConfirming(null);
         triggerRef.current?.focus();
       }
     };
     const onDown = (e) => {
       if (rootRef.current && !rootRef.current.contains(e.target)) {
         setOpen(false);
-        setConfirming(false);
+        setConfirming(null);
       }
     };
     document.addEventListener('keydown', onKey);
@@ -102,8 +111,48 @@ export default function AccountButton({ onReset }) {
   }, [open]);
 
   const { icon: StatusIcon, text: statusText } = signedOut ? { icon: UserRound, text: 'Sign in' } : LABELS[status] || LABELS.idle;
-  // Signed in, a reset syncs like any other change, so say so.
-  const where = getEmail() ? 'on every device signed in to this account' : 'on this device';
+  const danger = {
+    reset: {
+      label: 'Reset progress',
+      // Signed in, a reset syncs like any other change, so say so.
+      ask: signedOut
+        ? 'Clear all saved progress on this device? This cannot be undone.'
+        : 'Clear all saved progress on every device signed in to this account? This cannot be undone. Your leaderboard results stay.',
+      confirm: 'Clear progress',
+      // Reloads the page, so nothing after it runs.
+      run: async () => onReset()
+    },
+    boards: {
+      label: 'Remove me from the leaderboards',
+      ask: 'Remove your nickname, results, friends and groups from the leaderboards? This cannot be undone. Your progress stays, and rounds you finish from now on are posted again.',
+      confirm: 'Remove me',
+      done: 'You are off the leaderboards.',
+      run: leaveBoards
+    },
+    account: {
+      label: 'Delete my account',
+      ask: 'Delete your account? Your email, your synced progress and everything of yours on the leaderboards are removed from the server, and every device is signed out. This cannot be undone. Progress on this device stays.',
+      confirm: 'Delete account',
+      run: async () => {
+        const email = getEmail();
+        await deleteAccount();
+        dropWaitingRounds(email);
+      }
+    }
+  };
+  const asked = confirming && danger[confirming];
+  const runDanger = async () => {
+    setBusy(true);
+    setNote(null);
+    try {
+      await asked.run();
+      setNote(asked.done || null);
+    } catch (err) {
+      setNote(err.message);
+    }
+    setBusy(false);
+    setConfirming(null);
+  };
 
   return (
     <div className="account" ref={rootRef}>
@@ -115,7 +164,7 @@ export default function AccountButton({ onReset }) {
         aria-label={signedOut ? 'Account' : `Account, ${statusText.toLowerCase()}`}
         onClick={() => {
           setOpen((o) => !o);
-          setConfirming(false);
+          setConfirming(null);
         }}
       >
         <StatusIcon size={18} strokeWidth={1.75} className={status === 'syncing' ? 'spin' : undefined} aria-hidden="true" />
@@ -169,25 +218,32 @@ export default function AccountButton({ onReset }) {
         )}
 
         <div className="account-danger">
-          {confirming ? (
+          {asked ? (
             <>
-              <p>Clear all saved progress {where}? This cannot be undone.</p>
+              <p>{asked.ask}</p>
               <div className="account-danger-row">
-                <button
-                  className="btn btn-danger-text"
-                  onClick={() => {
-                    setConfirming(false);
-                    setOpen(false);
-                    onReset();
-                  }}
-                >
-                  Clear progress
-                </button>
-                <button className="btn btn-tertiary" onClick={() => setConfirming(false)}>Cancel</button>
+                <button className="btn btn-danger-text" disabled={busy} onClick={runDanger}>{asked.confirm}</button>
+                <button className="btn btn-tertiary" disabled={busy} onClick={() => setConfirming(null)}>Cancel</button>
               </div>
             </>
           ) : (
-            <button className="btn btn-danger-text" onClick={() => setConfirming(true)}>Reset progress</button>
+            <>
+              {note && <p role="status">{note}</p>}
+              {Object.entries(danger)
+                .filter(([key]) => key === 'reset' || !signedOut)
+                .map(([key, d]) => (
+                  <button
+                    key={key}
+                    className="btn btn-danger-text"
+                    onClick={() => {
+                      setNote(null);
+                      setConfirming(key);
+                    }}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+            </>
           )}
         </div>
       </div>

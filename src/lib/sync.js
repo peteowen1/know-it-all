@@ -14,9 +14,8 @@
 // is exactly the local-only app it was before.
 
 import { adoptAccount, diffSnapshot, planPull, mergeSnapshots, rebaseSnapshots, resolveConflicts, tombstoneWrites, isSyncedKey } from './syncCore.js';
-import { onDirty, SYNC_BASE_KEY as BASE_KEY, SWITCHED_FROM_KEY } from './storage.js';
+import { onDirty, SYNC_BASE_KEY as BASE_KEY, SYNC_META_KEY as META_KEY, SWITCHED_FROM_KEY } from './storage.js';
 
-const META_KEY = 'kia_sync';
 const PUSH_DELAY_MS = 1500;
 const STARTUP_WAIT_MS = 3000;
 // Browsers refuse keepalive requests with a body over 64 KB (bytes, not characters).
@@ -462,6 +461,26 @@ export async function signOut() {
     console.warn('Sign-out did not reach the server; the session will expire on its own.', err)
   );
   forgetAccount();
+}
+
+/**
+ * Delete the account on the server (synced progress, leaderboards, email)
+ * and sign out here. Progress stored on this device stays, as after a
+ * sign-out; every other device finds its session gone and signs itself out.
+ */
+export async function deleteAccount() {
+  clearTimeout(pushTimer);
+  const res = await fetch('/api/account', { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
+  if (res?.status === 401) {
+    forgetAccount();
+    throw new Error('You were signed out before the account could be deleted. Sign in and try again.');
+  }
+  if (!res?.ok) throw new Error('The account could not be deleted. Check your connection and try again.');
+  // No base copy is kept: there is no account left for it to be the base of.
+  meta = blankMeta();
+  saveMeta();
+  localStorage.removeItem(BASE_KEY);
+  setStatus('signed-out');
 }
 
 // ------------------------------------------------------------------ lifecycle

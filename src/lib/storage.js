@@ -69,6 +69,9 @@ export function removeStored(name) {
   }
 }
 
+// sync.js's record of the signed-in account: who it is, and the copy of each
+// key this device last agreed with the server.
+export const SYNC_META_KEY = 'kia_sync';
 // The last copy sync.js agreed with the account, kept after signing out.
 export const SYNC_BASE_KEY = 'kia_sync_base';
 // What was played here while signed out, kept when signing in as a different
@@ -87,4 +90,14 @@ export function clearAllStored() {
   localStorage.removeItem(SWITCHED_FROM_KEY);
   // Rounds waiting to go to the leaderboards (src/lib/boards.js OUTBOX).
   localStorage.removeItem('kia_board_outbox');
+}
+
+/**
+ * The crash screen's clear: this device only. Reset leaves the sync record in
+ * place so the cleared keys go to the account as deletions; here the record
+ * goes too, so the page reloads signed out and the account keeps its copy.
+ */
+export function clearThisDevice() {
+  clearAllStored();
+  localStorage.removeItem(SYNC_META_KEY);
 }

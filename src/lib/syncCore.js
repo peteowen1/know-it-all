@@ -88,6 +88,7 @@ const PROFILE = {
   stats: storageKey('stats'),
   vault: storageKey('missed'),
   recentIds: storageKey('recent'),
+  seen: storageKey('seen'),
   games: storageKey('games')
 };
 const WEEKLY = storageKey('weekly');
@@ -140,6 +141,7 @@ export function mergeSnapshots(local, incoming) {
     stats: parse(snap[PROFILE.stats], {}),
     vault: [].concat(parse(snap[PROFILE.vault], [])),
     recentIds: [].concat(parse(snap[PROFILE.recentIds], [])),
+    seen: parse(snap[PROFILE.seen], {}),
     games: parse(snap[PROFILE.games], {})
   });
   try {
@@ -234,6 +236,7 @@ export function rebaseSnapshots(local, server, base) {
       stats: parse(snap[PROFILE.stats], {}),
       vault: [].concat(parse(snap[PROFILE.vault], [])),
       recentIds: [].concat(parse(snap[PROFILE.recentIds], [])),
+    seen: parse(snap[PROFILE.seen], {}),
       games: parse(snap[PROFILE.games], {})
     });
     try {
@@ -274,7 +277,7 @@ const isMap = (v) => v && typeof v === 'object' && !Array.isArray(v);
  * server's current entries for the refused keys, { key: { value, updatedAt } }.
  *
  * Returns the raw strings to write locally before pushing again:
- *   - progress (stats, vault, recent, games) and the weekly scores: what was
+ *   - progress (stats, vault, recent, seen, games) and the weekly scores: what was
  *     played here since the agreed copy, added to the server's copy, so neither
  *     device's plays are lost or counted twice;
  *   - which dailies are done and counted: both sides' entries;
