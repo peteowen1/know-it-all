@@ -25,12 +25,10 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## Fix first (2026-12-12 review, section 1)
 
-- IN REVIEW **Reset, leaderboard rules and counting bugs (A1 to A10)**:
-  fixed on `dev` 2026-12-12, built to Pete's decisions (review section 7),
-  waiting on review and Pete's yes to merge. What changed, and how each is
-  checked, is in review section 8. Merging runs migration `0004`, which
-  deletes any stored replay of a daily round (keeps each person's first).
-- OPEN **Play the signed-in paths once on the live site after the merge**:
+- DONE 2026-12-12 **Reset, leaderboard rules and counting bugs (A1 to A10)**:
+  shipped in #102, deployed with migrations `0004` and `0005`. What changed
+  and how each is checked: review section 8.
+- OPEN **Play the signed-in paths once on the live site** (#102 is live):
   Reset with a second device open, "Remove me from the leaderboards",
   "Delete my account" on a throwaway Google account, and the crash screen's
   clear. Node tests cover the server and the merge rules; nobody has played
