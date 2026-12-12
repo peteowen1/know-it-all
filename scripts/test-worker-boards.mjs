@@ -3,7 +3,7 @@
 // test the leaderboard endpoints end to end: nicknames, posting results,
 // boards by period and scope, friends, groups, public opt-in, leaving the
 // boards and deleting the account, plus the caps on sync and the hand-over.
-// Run with `npm run test:worker` (not part of `npm test`: it starts workerd).
+// Runs in `npm test` with the other test files; alone: `npm run test:worker`.
 
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
