@@ -3,8 +3,8 @@
 Status as at 2026-12-12: live. The living queue. Each item is marked OPEN until
 it ships or is dropped; delete it then (decisions worth keeping go in the commit
 or PR). Started 2026-10-18. Standing notes on the data and builds (not tasks):
-`docs/DATA-NOTES.md`. Older reviews: `REVIEW-2026-10-17.md`,
-`PLAYTEST-2026-10-01.md`, `OVERNIGHT-2026-10-18.md`.
+`docs/DATA-NOTES.md`. Older reviews, all in `docs/`:
+`REVIEW-2026-10-17.md`, `PLAYTEST-2026-10-01.md`, `OVERNIGHT-2026-10-18.md`.
 Latest full review, with the evidence for every item tagged (A1, S3...) below:
 `docs/REVIEW-2026-12-12.md`.
 
@@ -33,25 +33,20 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
   "Delete my account" on a throwaway Google account, and the crash screen's
   clear. Node tests cover the server and the merge rules; nobody has played
   these signed in (Google sign-in does not run on a local server).
-- OPEN **Answer mode is read live** (`src/games/nameyear/NameTheYear.jsx:122`):
-  switching it in another game mid-round files a time under the wrong
-  board. Small; held out of the A-items PR.
 
 ## Speed and upkeep (review sections 2 and 5)
 
-- OPEN **Tests: 153 s to well under a minute (S1, S2)**: cache `normalise()`
-  (`nameMatch.js:8`, 26.7 of 35 s in `test-odd-one.mjs`), run the files
-  side by side. Done when: `npm test` is timed again and the number is here.
+- OPEN **Check the first deploy after the upkeep PR**: the `cloudflare` job
+  now deploys the `dist/` the build job made (`.github/workflows/deploy.yml`)
+  and never runs on a pull request, so its first run is the merge. Done
+  when: that run is green and the live site loads. `npm test` now takes 32 s
+  (was 153 s), all nine files side by side, timed 2026-12-12.
 - OPEN **Fetch ahead (S3, Pete's call), then a small file for Famous first
   names (S4)**: after the home screen is idle, fetch the bank and today's daily
   games; build a names slice without `views`, `monthsInTop`, `known`
   (they stay in `famous.json`, the builders read them). Then decide whether
   splitting the bank (S5) is still needed. Done when: Daily five opens with no
   wait on a second visit and works offline unopened.
-- OPEN **Housekeeping (S6, Q7)**: deploy the tested build instead of
-  rebuilding; rewrite `README.md`; fix `index.html:53` and `launch.bat`;
-  delete `scripts/patch-fourbyfour.mjs` and three dead CSS rules; npm names
-  for the scripts the docs say to run; add a `CLAUDE.md`.
 - OPEN **Registry owns a game; one `useRound` hook (Q1, Q2, Q3)**: before
   the next new game. Done when: adding a game is one registry entry plus its
   screen.

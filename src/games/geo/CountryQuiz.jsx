@@ -52,6 +52,7 @@ function serialiseRound(r) {
     picked: r.picked,
     revealed: r.revealed,
     board: r.board,
+    mode: r.mode,
     clock: r.clock,
     time: r.time
   };
@@ -167,6 +168,9 @@ export default function CountryQuiz({
       settings: { region, territories, count: Number.isFinite(shownCount) ? shownCount : 'all', direction, hard },
       // The settings a time is compared within (see docs/plans/LEADERBOARDS.md).
       board: `${kind}:${direction}:${region}:${territories ? 'territories' : 'countries'}:${Number.isFinite(shownCount) ? shownCount : 'all'}:${kind === 'flags' && hard ? 'hard' : 'normal'}:${answerMode}`,
+      // Kept with the round: the setting is shared with other games, and a
+      // change there must not change how this round is answered.
+      mode: answerMode,
       clock: newClock(),
       direction,
       region,
@@ -311,7 +315,7 @@ export default function CountryQuiz({
         correctIndex={q.correctIndex}
         picked={picked}
         answered={answered}
-        reveal={answerMode !== 'choice'}
+        reveal={(round.mode || answerMode) !== 'choice'}
         revealed={revealed}
         flags={Boolean(dir.render)}
         answerNode={dir.render ? dir.render(q.target) : dir.label(q.target)}

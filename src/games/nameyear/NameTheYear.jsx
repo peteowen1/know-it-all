@@ -35,7 +35,7 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
     if (!daily) clearDay();
     const date = daily ? day || localDateKey() : localDateKey();
     const seed = daily ? date : `${Date.now()}`;
-    setGame({ daily, date, rounds: buildYearRounds(data.events, { seed }), index: 0, guesses: [], firsts: {}, pending: null, input: '', clock: newClock() });
+    setGame({ daily, date, rounds: buildYearRounds(data.events, { seed }), index: 0, guesses: [], firsts: {}, pending: null, input: '', mode: answerMode, clock: newClock() });
   };
 
   if (!game) {
@@ -68,6 +68,10 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
   }
 
   const { rounds, index, guesses } = game;
+  // The mode the round started in: the setting is shared with other games, and
+  // changing it there must not change this round or the board its time is
+  // filed under. Rounds saved before 2026-12-12 have no mode.
+  const mode = game.mode || answerMode;
   // firsts[i] is the first guess of a round that had a second try. Games
   // saved before 2026-10-20 have no firsts.
   const firsts = game.firsts || {};
@@ -119,16 +123,15 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
     if (answered || !/^\d{4}$/.test(String(y).trim())) return;
     const g = Number(y);
     // Hard mode, first try, nowhere near: point the way and let them go again.
-    const hard = answerMode !== 'choice';
+    const hard = mode !== 'choice';
     if (hard && game.pending == null && earnsRetry(g, r.year)) {
       setGame({ ...game, pending: g, input: '' });
       return;
     }
-    // A switch to easy mode mid-retry drops the retry: a pick from four is not halved.
     const nextFirsts = hard && game.pending != null ? { ...firsts, [index]: game.pending } : firsts;
     const next = [...guesses, g];
     const last = next.length === rounds.length;
-    const time = last && clock ? { ...finishClock(clock), board: boardOf(game, answerMode) } : null;
+    const time = last && clock ? { ...finishClock(clock), board: boardOf(game, mode) } : null;
     setGame({ ...game, guesses: next, firsts: nextFirsts, pending: null, ...(time ? { time } : {}) });
     if (last) {
       const score = next.reduce((s, _, i) => s + roundPoints(next[i], rounds[i].year, nextFirsts[i] != null), 0);
@@ -150,19 +153,19 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
         ))}
       </ul>
 
-      {!answered && answerMode === 'choice' && (
+      {!answered && mode === 'choice' && (
         <OptionGrid>
           {r.options.map((y, i) => (
             <Option key={y} letter={'ABCD'[i]} onClick={() => guess(y)}>{y}</Option>
           ))}
         </OptionGrid>
       )}
-      {!answered && answerMode !== 'choice' && game.pending != null && (
+      {!answered && mode !== 'choice' && game.pending != null && (
         <p className="play-verdict" data-tone="meh" role="status">
           {r.year > game.pending ? 'Later' : 'Earlier'} than {game.pending}. One more try, for half points.
         </p>
       )}
-      {!answered && answerMode !== 'choice' && (
+      {!answered && mode !== 'choice' && (
         <form
           className="board-form"
           onSubmit={(e) => {

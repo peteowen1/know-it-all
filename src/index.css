@@ -519,13 +519,11 @@ button { cursor: pointer; }
 .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
 
 /* Tertiary: a text button. */
-.btn-tertiary,
-.btn-ghost {
+.btn-tertiary {
   background: transparent;
   color: var(--ink-2);
 }
-.btn-tertiary:hover:not(:disabled),
-.btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+.btn-tertiary:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
 
 /* Right / wrong self-mark pair: a tint and a border, never a solid fill. */
 .btn-success {
@@ -544,13 +542,11 @@ button { cursor: pointer; }
 .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--wrong) 20%, transparent); }
 
 /* Danger text button: only ever inside a confirm. */
-.btn-danger-text,
-.btn-outline-danger {
+.btn-danger-text {
   background: transparent;
   color: var(--wrong);
 }
-.btn-danger-text:hover:not(:disabled),
-.btn-outline-danger:hover:not(:disabled) { background: var(--wrong-bg); }
+.btn-danger-text:hover:not(:disabled) { background: var(--wrong-bg); }
 
 .btn-text-toggle {
   min-height: 44px;
@@ -582,8 +578,7 @@ button { cursor: pointer; }
 .icon-wrong { color: var(--wrong); margin-left: auto; }
 
 /* ---- Pill: every status tag. 24px, four variants. ---- */
-.pill,
-.score-pill {
+.pill {
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
@@ -599,8 +594,7 @@ button { cursor: pointer; }
   color: var(--ink-2);
   border: var(--border-w) var(--border-style) var(--line);
 }
-.pill-accent,
-.score-pill {
+.pill-accent {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 30%, transparent);

@@ -62,6 +62,8 @@ export default function FirstNames({ stats, times = {}, answerMode, onAnswerMode
       // The settings a time is compared within (see docs/plans/LEADERBOARDS.md).
       // `board` here is the people, so the key is `boardKey`.
       boardKey: `first-names:${chosen.first}:${era}:${timer}:${answerMode}`,
+      // Kept with the round: the setting is shared with other games.
+      mode: answerMode,
       clock: newClock(),
       first: chosen.first,
       spellings: chosen.spellings || [chosen.first],
@@ -126,7 +128,7 @@ export default function FirstNames({ stats, times = {}, answerMode, onAnswerMode
       setGame={setGame}
       stats={stats}
       times={times}
-      easy={answerMode === 'choice'}
+      easy={(game.mode || answerMode) === 'choice'}
       onFinish={(g) => {
         const boardIds = new Set(g.board.map((p) => p.id));
         const onBoard = g.found.filter((id) => boardIds.has(id)).length;

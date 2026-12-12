@@ -81,7 +81,9 @@ export default function ListGame({ stats, times = {}, answerMode, onAnswerModeCh
     <ListBoard
       key={round.id}
       round={round}
-      easy={answerMode === 'choice'}
+      // The round's own hints, not the live setting: it is shared with other
+      // games, and the board the time is filed under names the hints.
+      easy={round.hints ? round.hints === 'easy' : answerMode === 'choice'}
       times={times}
       setClock={clockSetter(setRound)}
       onFinish={(done, skip = [], partial = false, time = null) =>

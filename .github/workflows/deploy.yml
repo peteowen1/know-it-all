@@ -49,14 +49,12 @@ jobs:
       - name: Generated data is committed
         run: git diff --exit-code --stat -- src/data || (echo "::error::Run npm run validate and commit src/data" && exit 1)
 
-      # Logic tests for the scheduler and transfer modules. These import the
-      # real source files, so a regression in the spaced-repetition schedule or
-      # the progress merge fails the build rather than shipping.
+      # Every scripts/test-*.mjs file, side by side. They import the real
+      # source files, so a regression in the spaced-repetition schedule or the
+      # progress merge fails the build rather than shipping. One of them runs
+      # the Worker's API against a throwaway local database: leaderboards, the
+      # sync caps, the hand-over and account deletion.
       - run: npm test
-
-      # The Worker's API against a throwaway local database: leaderboards,
-      # the sync caps, the hand-over and account deletion.
-      - run: npm run test:worker
 
       - run: npm run lint
 
@@ -78,6 +76,16 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           path: dist
+
+      # The same files again for the cloudflare job, so the live site gets the
+      # build that was tested here and not a second one.
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
 
   deploy:
     # After Cloudflare, not alongside it: this copy redirects visitors to
@@ -106,8 +114,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # For wrangler, at the version in package-lock.json.
       - run: npm ci
-      - run: npm run build:only
+      # The build job's dist/. Fetched before the migrations, so a failed
+      # download stops the job before the database changes.
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: test -f dist/index.html
       # Migrations first: new code must never run against an older schema.
       - run: npx wrangler d1 migrations apply know-it-all --remote
         env:
