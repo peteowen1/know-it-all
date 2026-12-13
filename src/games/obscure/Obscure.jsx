@@ -7,7 +7,7 @@ import { useDaySave, daysOwn, clearDay } from '../../lib/day';
 import { gameEntry } from '../../lib/gameStats';
 import { finishClock, newClock, validClock } from '../../lib/roundClock';
 import { dailyShare } from '../../lib/share';
-import { AnswerRow, Button, GameCard, GameResults, Pill, TextInput, EarlierDays } from '../../components/ui';
+import { AnswerRow, Button, GameCard, GameResults, Pill, TextInput, EarlierDays, SubmitButton } from '../../components/ui';
 import { GameSetup, NextBar, PlayHead, Prompt } from '../shared/Play';
 import KindIcon from '../shared/KindIcon';
 import { ClockPill, RoundTime } from '../shared/RoundClock';
@@ -81,7 +81,6 @@ export default function Obscure({ stats, times = {}, onRoundComplete, onExit }) 
         celebrate={false}
         onPlayAgain={() => start(false)}
         share={game.daily ? dailyShare('Obscure-est', 'pointless', game.date) : undefined}
-        playAgainLabel="Another five"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >
@@ -142,7 +141,7 @@ export default function Obscure({ stats, times = {}, onRoundComplete, onExit }) 
             placeholder="Your answer…"
             label="Your answer"
           />
-          <Button variant="primary" type="submit" disabled={!game.input.trim()}>Answer</Button>
+          <SubmitButton disabled={!game.input.trim()} />
         </form>
       ) : (
         <>

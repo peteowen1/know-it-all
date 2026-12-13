@@ -121,7 +121,6 @@ export default function BoxOffice({ stats, times = {}, onRoundComplete, onExit }
             : 'You ran out of films to compare. That is every film in the set.'
         }
         onPlayAgain={start}
-        playAgainLabel="New run"
         onChangeSettings={() => setState(null)}
         settingsLabel="Back"
       >

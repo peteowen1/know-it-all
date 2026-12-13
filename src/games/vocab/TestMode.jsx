@@ -48,7 +48,6 @@ export default function TestMode({ test, setTest, history, recent, onSeen, onCom
         squares={answers.map((a) => a.right)}
         celebrate={right === answers.length}
         onPlayAgain={onAgain}
-        playAgainLabel="Take it again"
         onChangeSettings={onExit}
         settingsLabel="Back"
       >

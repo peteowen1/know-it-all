@@ -267,7 +267,7 @@ export default function QuizSimulator({
         squares={questions.map((q) => answerById.get(q.id)?.isCorrect === true)}
         celebrate={score === total && !restoredFinished}
         onPlayAgain={onNewQuiz}
-        playAgainLabel={NEW_ROUND_LABEL[saveAs] || 'Start new round'}
+        playAgainLabel={NEW_ROUND_LABEL[saveAs]}
         // The Daily five ticks the day it was built for (roundDate); the paper
         // passes its week, which only labels the share (its tick comes from the
         // weekly scores).
@@ -516,10 +516,11 @@ export default function QuizSimulator({
         )}
 
         {/* Next before the explanation, and sticky, so it is reachable on a
-            phone without scrolling past the whole explanation first. */}
+            phone without scrolling past the whole explanation first. Focused
+            when it appears, as in the games, so Enter moves on. */}
         {answered && (
           <div className="next-action-bar">
-            <Button variant="primary" className="next-btn" onClick={next}>
+            <Button variant="primary" className="next-btn" onClick={next} autoFocus>
               <span>{index < questions.length - 1 ? 'Next question' : 'See results'}</span>
               <ArrowRight size={18} aria-hidden="true" />
             </Button>

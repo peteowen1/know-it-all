@@ -4,7 +4,7 @@ import { useDaySave, daysOwn, clearDay } from '../../lib/day';
 import { gameEntry } from '../../lib/gameStats';
 import { finishClock, newClock, validClock } from '../../lib/roundClock';
 import { dailyShare } from '../../lib/share';
-import { AnswerRow, Button, GameCard, GameResults, Pill, TextInput, EarlierDays } from '../../components/ui';
+import { AnswerRow, Button, GameCard, GameResults, Pill, TextInput, EarlierDays, SubmitButton } from '../../components/ui';
 import RouteFallback from '../../components/RouteFallback';
 import { Ask, GameSetup, NextBar, Option, OptionGrid, PlayHead } from '../shared/Play';
 import { ClockPill, RoundTime } from '../shared/RoundClock';
@@ -129,7 +129,6 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
         celebrate={total === MAX}
         onPlayAgain={() => start(false)}
         share={game.daily ? dailyShare('Clue ladder', 'clue-ladder', game.date) : undefined}
-        playAgainLabel="Another five"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >
@@ -216,7 +215,7 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
           <Ask>Worth {ladderPoints(rung)} now. What goes in the blanks?</Ask>
           <div className="cl-guess-row">
             <TextInput label="Your answer" value={guess} onChange={(e) => setGuess(e.target.value)} placeholder="Type your answer" />
-            <Button variant="primary" type="submit" icon="Check" disabled={!guess.trim()}>Guess</Button>
+            <SubmitButton disabled={!guess.trim()} />
           </div>
           <div className="play-grade">
             <Button variant="secondary" icon="Eye" onClick={() => setGame({ ...game, rung: rung + 1 })}>

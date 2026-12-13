@@ -214,7 +214,6 @@ export default function HigherLower({ stats, times = {}, onRoundComplete, onExit
         }
         squares={answers.map((a) => a.correct)}
         onPlayAgain={start}
-        playAgainLabel="New run"
         onChangeSettings={() => setState(null)}
       >
         {state.time && <RoundTime time={state.time} best={times[boardOf(state)]} score={run} />}

@@ -216,7 +216,6 @@ function ListBoard({ round, easy, times, setClock, onFinish, onAgain, onSettings
         verdict={verdictFor(doneCount, rows.length)}
         squares={done}
         onPlayAgain={onAgain}
-        playAgainLabel="Play again"
         onChangeSettings={onSettings}
         settingsLabel="Another list"
       >

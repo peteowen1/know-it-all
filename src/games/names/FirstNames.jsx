@@ -3,7 +3,7 @@ import { Clock, Shuffle } from 'lucide-react';
 import data from '../../data/famous.json';
 import { matchGuess, pluralName } from './nameMatch';
 import { gameEntry, weakestItems } from '../../lib/gameStats';
-import { AnswerRow, Button, Chip, GameBoard, GameResults, MostMissed, SetupRow, TextInput } from '../../components/ui';
+import { AnswerRow, Button, Chip, GameBoard, GameResults, MostMissed, SetupRow, TextInput, SubmitButton } from '../../components/ui';
 import { GameSetup } from '../shared/Play';
 import { verdictFor } from '../shared/verdict';
 import { usePersistentState } from '../../lib/persist';
@@ -230,7 +230,6 @@ function Board({ game, setGame, stats, times, easy, onFinish, onAgain, onSetting
         verdict={bonus.length ? `${verdictFor(onBoardCount, board.length)} Plus ${bonus.length} bonus ${bonus.length === 1 ? 'find' : 'finds'}.` : verdictFor(onBoardCount, board.length)}
         squares={board.map((p) => foundSet.has(p.id))}
         onPlayAgain={onAgain}
-        playAgainLabel="Another name"
         onChangeSettings={onSettings}
         mostMissed={<MostMissed items={mostMissed} />}
       >
@@ -269,7 +268,7 @@ function Board({ game, setGame, stats, times, easy, onFinish, onAgain, onSetting
             placeholder="surname…"
             label={`Surname of a famous ${spellings.join(' or ')}`}
           />
-          <Button variant="primary" type="submit">Enter</Button>
+          <SubmitButton />
           <Button variant="tertiary" icon="Flag" onClick={finish} title="End and show the answers">Give up</Button>
         </form>
       }

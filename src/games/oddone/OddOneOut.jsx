@@ -73,7 +73,6 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
         celebrate={score === rounds.length}
         onPlayAgain={() => start(false)}
         share={game.daily ? dailyShare('Odd one out', 'odd-one-out', game.date) : undefined}
-        playAgainLabel="Another five"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >

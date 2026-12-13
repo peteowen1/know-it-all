@@ -104,7 +104,6 @@ export default function MatchCurve({ stats, times = {}, onRoundComplete, onExit 
         celebrate={score === TOTAL}
         onPlayAgain={() => start(false)}
         share={game.daily ? dailyShare('Fame lines', 'match-curve', game.date) : undefined}
-        playAgainLabel="Another five"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >

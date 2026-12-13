@@ -129,7 +129,6 @@ export default function WhosOlder({ stats, times = {}, onRoundComplete, onExit }
             : 'You ran out of people to compare. That is everyone in this set.'
         }
         onPlayAgain={start}
-        playAgainLabel="New run"
         onChangeSettings={() => setState(null)}
       >
         {state.time && <RoundTime time={state.time} best={times[boardOf(state)]} score={run} />}

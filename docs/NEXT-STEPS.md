@@ -48,9 +48,12 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## UX and content (review sections 3, 4 and 6)
 
-- OPEN **Quiz on a phone and keyboard (U1, U3, U4, U5)**: sticky Next bar,
-  keys 1 to 4 and Enter, a live region for right or wrong, one name per
-  action across games.
+- OPEN **Keys for the games' options, and the Vault pane unplayed**: the
+  quiz and the Vault answer to 1 to 4 and A to D since 2026-12-13
+  (`src/components/QuizOptions.jsx`); the games draw the same letters
+  (`Option` in `src/games/shared/Play.jsx`) and do not bind them. The
+  Vault's practice pane shares the quiz's code but was not played with
+  keys, and no screen reader has read the new right-or-wrong line.
 - OPEN **Content fixes (C1 to C6)**: `spt_046` and `pop_036` explanations,
   the moon counts (`sci_138` against `flashcardsExtra.js:389`), check about
   25 questions on 2026 events against live sources, `wl_068` before
