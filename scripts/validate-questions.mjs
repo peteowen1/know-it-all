@@ -13,9 +13,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { localDateKey } from '../src/lib/dates.js';
+import { reviewChecks } from './lib/factChecks.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const QDIR = join(HERE, '..', 'src', 'data', 'questions');
+const CHECKS = join(HERE, '..', 'src', 'data', 'factChecks.json');
 
 const VALID_CATEGORIES = [
   'aus_history', 'geography', 'science', 'arts_lit',
@@ -220,6 +223,22 @@ for (const d of VALID_DIFFICULTIES) {
   if (share < 0.15) fail('bank', `difficulty "${d}" is only ${(share * 100).toFixed(1)}% of the bank (need 15%+)`);
 }
 
+// ---------------------------------------------------------------- dated facts
+// A mistake in the list (bad date, id that no longer exists) fails. A check
+// that has gone stale only warns: it happens with time, not with an edit, and
+// must not stop a deploy on a date.
+let factsDue = [];
+let factCount = 0;
+try {
+  const checks = JSON.parse(readFileSync(CHECKS, 'utf8'));
+  factCount = Object.keys(checks).length;
+  const review = reviewChecks(checks, localDateKey(), new Set(all.map((q) => q.id)));
+  for (const f of review.faults) fail(`factChecks.json ${f.key}`, f.reasons.join('; '));
+  factsDue = review.due;
+} catch (e) {
+  fail('factChecks.json', `could not be read: ${e.message}`);
+}
+
 // ---------------------------------------------------------------- report
 console.log(`\nQuestion bank: ${all.length} questions across ${files.length} files`);
 console.log('  by category:  ' + VALID_CATEGORIES.map((c) => `${c}=${byCat[c] || 0}`).join('  '));
@@ -238,6 +257,12 @@ if (warnings.length) {
   console.log(`\n${warnings.length} warning(s):`);
   warnings.slice(0, 40).forEach((w) => console.log('  ! ' + w));
   if (warnings.length > 40) console.log(`  ... and ${warnings.length - 40} more`);
+}
+
+// Its own block, after the capped warning list, so it is never cut off.
+console.log(`\nDated facts: ${factCount} tracked in src/data/factChecks.json, ${factsDue.length} due for a check`);
+for (const d of factsDue) {
+  console.log(`  ! ${d.key}: ${d.reasons.join('; ')}${d.note ? ` (${d.note})` : ''}`);
 }
 
 if (errors.length) {

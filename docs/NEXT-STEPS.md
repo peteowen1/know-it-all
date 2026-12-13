@@ -54,10 +54,14 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
   (`Option` in `src/games/shared/Play.jsx`) and do not bind them. The
   Vault's practice pane shares the quiz's code but was not played with
   keys, and no screen reader has read the new right-or-wrong line.
-- OPEN **Content fixes (C1 to C6)**: `spt_046` and `pop_036` explanations,
-  the moon counts (`sci_138` against `flashcardsExtra.js:389`), check about
-  25 questions on 2026 events against live sources, `wl_068` before
-  1 January 2027. Add a `checkedOn` date the validator can warn on.
+- OPEN **Name the next UN Secretary-General in `wl_068`** (from 1 January
+  2027): none had been appointed by 13 December 2026. `npm run validate`
+  lists it as due from that day. Then move its `staleAfter` in
+  `src/data/factChecks.json`.
+- OPEN **Two explanations not settled in the 2026-12-13 fact check**:
+  `spt_049` (did Suncorp's Super Netball naming rights end after 2026) and
+  `spt_151` (player of the 2025 Women's World Cup final; "first five
+  wickets in a final"). Evidence: the C1 to C6 table in the review.
 - OPEN **Home screen length and Progress across games (U2, U6)**: 6,735 px
   tall at 390 px wide; Progress shows the quiz only.
 - OPEN **New features, in order (F1 to F6)**: report a question, install
