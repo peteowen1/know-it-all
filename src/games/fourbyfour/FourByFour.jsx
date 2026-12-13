@@ -181,7 +181,6 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
         squares={game.guesses.map((key) => new Set(key.split('|').map((t) => tiles.find((x) => x.text === t)?.group)).size === 1)}
         onPlayAgain={onAgain}
         share={game.daily ? dailyShare('Four by four', 'connections', game.date) : undefined}
-        playAgainLabel="Another puzzle"
         onChangeSettings={onSetup}
         settingsLabel="Back"
       >

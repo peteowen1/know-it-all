@@ -3,8 +3,7 @@ import { Clock } from 'lucide-react';
 import { topSongs, topArtists, buildChartQuiz, matchChartGuess, decadesOf } from './chartLogic';
 import { gameEntry, weakestItems } from '../../lib/gameStats';
 import {
-  AnswerModeToggle, AnswerRow, Button, Chip, GameBoard, GameCard, GameResults, MostMissed, Pill, SetupRow, TextInput
-} from '../../components/ui';
+  AnswerModeToggle, AnswerRow, Button, Chip, GameBoard, GameCard, GameResults, MostMissed, Pill, SetupRow, TextInput, SubmitButton } from '../../components/ui';
 import { ChoiceQuestion, GameSetup, NextBar, PlayHead, Prompt } from '../shared/Play';
 import { verdictFor } from '../shared/verdict';
 import { usePersistentState, saveLive } from '../../lib/persist';
@@ -310,7 +309,6 @@ function ChartBoard({ round, setRound, mostMissed, times, easy, onFinish, onLeav
         verdict={verdictFor(found.length, items.length)}
         squares={items.map((it) => foundSet.has(it.id))}
         onPlayAgain={onAgain}
-        playAgainLabel="Another board"
         onChangeSettings={onSettings}
         mostMissed={<MostMissed items={mostMissed} />}
       >
@@ -347,7 +345,7 @@ function ChartBoard({ round, setRound, mostMissed, times, easy, onFinish, onLeav
             placeholder={placeholder}
             label="Your answer"
           />
-          <Button variant="primary" type="submit">Enter</Button>
+          <SubmitButton />
           <Button variant="tertiary" icon="Flag" onClick={() => finish()}>Give up</Button>
         </form>
       }

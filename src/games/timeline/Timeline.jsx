@@ -104,7 +104,6 @@ export default function Timeline({ stats, times = {}, onRoundComplete, onExit })
         celebrate={correct === total}
         onPlayAgain={() => start(false)}
         share={round.daily ? dailyShare('Timeline', 'timeline', round.date) : undefined}
-        playAgainLabel="Another"
         onChangeSettings={() => setRound(null)}
       >
         {round.time && <RoundTime time={round.time} best={times[boardOf(round)]} score={correct} />}

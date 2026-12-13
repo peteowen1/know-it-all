@@ -6,7 +6,7 @@ import { useDaySave, daysOwn, clearDay } from '../../lib/day';
 import { gameEntry } from '../../lib/gameStats';
 import { finishClock, newClock, validClock } from '../../lib/roundClock';
 import { dailyShare } from '../../lib/share';
-import { AnswerRow, Button, Chip, GameCard, GameResults, Pill, SetupRow, TextInput, EarlierDays } from '../../components/ui';
+import { AnswerRow, Button, Chip, GameCard, GameResults, Pill, SetupRow, TextInput, EarlierDays, SubmitButton } from '../../components/ui';
 import { GameSetup, NextBar, Option, OptionGrid, PlayHead } from '../shared/Play';
 import KindIcon from '../shared/KindIcon';
 import { ClockPill, RoundTime } from '../shared/RoundClock';
@@ -90,7 +90,6 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
         celebrate={total === rounds.length * 10}
         onPlayAgain={() => start(false)}
         share={game.daily ? dailyShare('Name the year', 'year-guess', game.date) : undefined}
-        playAgainLabel="Another five"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >
@@ -182,7 +181,7 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
             placeholder="Year…"
             label="Your year"
           />
-          <Button variant="primary" type="submit" disabled={game.input.length !== 4}>Guess</Button>
+          <SubmitButton disabled={game.input.length !== 4} />
         </form>
       )}
 

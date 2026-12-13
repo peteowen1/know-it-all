@@ -49,6 +49,7 @@ import {
 import { finishAccepts, sharedForms } from './lib/listAccept.mjs';
 import { leftOutByRule } from './lib/famousRules.mjs';
 import { ROOT, SHIPPED, dataFile, slim, extraKeys } from './lib/output.mjs';
+import { optionForKey } from '../src/lib/optionKeys.js';
 
 const { years: MUSIC } = JSON.parse(readFileSync(new URL('../src/data/charts/music.json', import.meta.url), 'utf8'));
 const FILMS = JSON.parse(readFileSync(new URL('../src/data/charts/films.json', import.meta.url), 'utf8'));
@@ -1890,6 +1891,18 @@ test('sync: two devices that each saw new questions keep both sets', () => {
   const stats = JSON.stringify({ totalAnswered: 5 });
   const first = mergeSnapshots({ sqt_v4_stats: stats, [k]: raw(['sci_1']) }, { sqt_v4_stats: stats, [k]: raw(['wl_3']) });
   assert.equal(countSeen(JSON.parse(first[k])), 2);
+});
+
+test('quiz keys: 1 to 4 and A to D pick an option, shortcuts and held keys do not', () => {
+  const key = (k, extra = {}) => optionForKey({ key: k, ...extra }, 4);
+  assert.deepEqual(['1', '2', '3', '4'].map((k) => key(k)), [0, 1, 2, 3]);
+  assert.deepEqual(['a', 'B', 'c', 'D'].map((k) => key(k)), [0, 1, 2, 3]);
+  for (const k of ['5', '0', 'e', 'Enter', ' ', 'ArrowDown', 'F1', '']) assert.equal(key(k), -1, k);
+  // Ctrl+D bookmarks the page and Ctrl+1 changes tab: neither answers.
+  for (const mod of ['ctrlKey', 'altKey', 'metaKey', 'repeat']) assert.equal(key('d', { [mod]: true }), -1, mod);
+  // A question with fewer options has no fourth key.
+  assert.equal(optionForKey({ key: '4' }, 3), -1);
+  assert.equal(optionForKey({ key: 'c' }, 3), 2);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

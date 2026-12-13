@@ -27,7 +27,8 @@ const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
 const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // What the one primary button on the results card says, by kind of quiz.
-const NEW_ROUND_LABEL = { weekly: 'Back to the papers' };
+// Only where the button does not start the same kind of round again.
+const NEW_ROUND_LABEL = { weekly: 'Back to the papers', challenge: 'Start my own round' };
 
 // The per-second clock lives in its own component so a tick re-renders only this
 // pill, not the question card and its options. The latest value is handed up
@@ -267,7 +268,7 @@ export default function QuizSimulator({
         squares={questions.map((q) => answerById.get(q.id)?.isCorrect === true)}
         celebrate={score === total && !restoredFinished}
         onPlayAgain={onNewQuiz}
-        playAgainLabel={NEW_ROUND_LABEL[saveAs] || 'Start new round'}
+        playAgainLabel={NEW_ROUND_LABEL[saveAs]}
         // The Daily five ticks the day it was built for (roundDate); the paper
         // passes its week, which only labels the share (its tick comes from the
         // weekly scores).
@@ -516,10 +517,11 @@ export default function QuizSimulator({
         )}
 
         {/* Next before the explanation, and sticky, so it is reachable on a
-            phone without scrolling past the whole explanation first. */}
+            phone without scrolling past the whole explanation first. Focused
+            when it appears, as in the games, so Enter moves on. */}
         {answered && (
           <div className="next-action-bar">
-            <Button variant="primary" className="next-btn" onClick={next}>
+            <Button variant="primary" className="next-btn" onClick={next} autoFocus>
               <span>{index < questions.length - 1 ? 'Next question' : 'See results'}</span>
               <ArrowRight size={18} aria-hidden="true" />
             </Button>

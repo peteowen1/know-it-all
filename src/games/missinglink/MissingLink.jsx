@@ -74,7 +74,6 @@ export default function MissingLink({ stats, times = {}, onRoundComplete, onExit
         celebrate={total === rounds.length * CLUES}
         onPlayAgain={() => start(false)}
         share={game.daily ? dailyShare('Missing link', 'missing-link', game.date) : undefined}
-        playAgainLabel="Another five"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >

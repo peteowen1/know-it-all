@@ -115,7 +115,6 @@ export default function MapGame({ stats, times = {}, onAnswer, onRoundComplete, 
         verdict={score === targets.length ? 'Every one found.' : score >= targets.length * 0.7 ? 'You know your way around.' : 'The misses come back more often next time.'}
         squares={answers.map((a) => a.correct)}
         onPlayAgain={start}
-        playAgainLabel="Another ten"
         onChangeSettings={() => setRound(null)}
       >
         {round.time && <RoundTime time={round.time} best={times[boardOf(round)]} score={score} />}

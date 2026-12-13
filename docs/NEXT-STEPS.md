@@ -36,11 +36,6 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## Speed and upkeep (review sections 2 and 5)
 
-- OPEN **Check the first deploy after the upkeep PR**: the `cloudflare` job
-  now deploys the `dist/` the build job made (`.github/workflows/deploy.yml`)
-  and never runs on a pull request, so its first run is the merge. Done
-  when: that run is green and the live site loads. `npm test` now takes 32 s
-  (was 153 s), all nine files side by side, timed 2026-12-12.
 - OPEN **Fetch ahead (S3, Pete's call), then a small file for Famous first
   names (S4)**: after the home screen is idle, fetch the bank and today's daily
   games; build a names slice without `views`, `monthsInTop`, `known`
@@ -53,9 +48,12 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## UX and content (review sections 3, 4 and 6)
 
-- OPEN **Quiz on a phone and keyboard (U1, U3, U4, U5)**: sticky Next bar,
-  keys 1 to 4 and Enter, a live region for right or wrong, one name per
-  action across games.
+- OPEN **Keys for the games' options, and the Vault pane unplayed**: the
+  quiz and the Vault answer to 1 to 4 and A to D since 2026-12-13
+  (`src/components/QuizOptions.jsx`); the games draw the same letters
+  (`Option` in `src/games/shared/Play.jsx`) and do not bind them. The
+  Vault's practice pane shares the quiz's code but was not played with
+  keys, and no screen reader has read the new right-or-wrong line.
 - OPEN **Content fixes (C1 to C6)**: `spt_046` and `pop_036` explanations,
   the moon counts (`sci_138` against `flashcardsExtra.js:389`), check about
   25 questions on 2026 events against live sources, `wl_068` before

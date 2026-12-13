@@ -7,7 +7,7 @@ export { default as Pill } from './Pill';
 export { default as Card } from './Card';
 export { default as GameCard } from './GameCard';
 export { default as AnswerRow } from './AnswerRow';
-export { default as TextInput } from './TextInput';
+export { default as TextInput, SubmitButton } from './TextInput';
 export { default as GameBoard } from './GameBoard';
 export { default as GameResults } from './GameResults';
 export { default as MostMissed } from './MostMissed';

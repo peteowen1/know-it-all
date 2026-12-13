@@ -69,7 +69,6 @@ export default function TwinFlags({ stats, times = {}, onRoundComplete, onExit }
         verdict={score >= 9 ? 'Sharp eyes. Hard to fool you.' : score >= 6 ? 'Good. A few twins got you.' : 'Tricky ones. The tips below help.'}
         squares={results.map((r) => r.correct)}
         onPlayAgain={start}
-        playAgainLabel="Play again"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Back"
       >

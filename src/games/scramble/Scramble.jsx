@@ -4,7 +4,7 @@ import { REGIONS } from '../geo/geoPool';
 import { gameEntry } from '../../lib/gameStats';
 import { finishClock, newClock, validClock } from '../../lib/roundClock';
 import { usePersistentState } from '../../lib/persist';
-import { AnswerRow, Button, Chip, GameBoard, GameResults, SetupRow, TextInput } from '../../components/ui';
+import { AnswerRow, Button, Chip, GameBoard, GameResults, SetupRow, TextInput, SubmitButton } from '../../components/ui';
 import { GameSetup, NextBar } from '../shared/Play';
 import { ClockPill, RoundTime } from '../shared/RoundClock';
 import { clockSetter, useRoundClock } from '../shared/useRoundClock';
@@ -94,7 +94,6 @@ export default function Scramble({ stats, times = {}, onRoundComplete, onExit })
         squares={results.map((x) => x.points > 0)}
         celebrate={total === max}
         onPlayAgain={() => start({ mode: game.mode, region: game.region })}
-        playAgainLabel="Another ten"
         onChangeSettings={() => setGame(null)}
         settingsLabel="Change settings"
       >
@@ -194,7 +193,7 @@ export default function Scramble({ stats, times = {}, onRoundComplete, onExit })
             autoFocus
           />
           <div className="play-grade">
-            <Button type="submit" variant="primary" icon="Check" disabled={!guess.trim()}>Check</Button>
+            <SubmitButton disabled={!guess.trim()} />
             {!hinted && (
               <Button type="button" variant="secondary" icon="Lightbulb" onClick={() => setGame({ ...game, hinted: true })}>
                 Hint

@@ -2,6 +2,7 @@
 // Used by the names, list, year and missing-link games. Pass `label` for the accessible name.
 // Autocomplete, autocapitalise and spellcheck are off by default (it is an answer box, not a form).
 import React from 'react';
+import Button from './Button';
 
 export default function TextInput({ label, className = '', ref, ...rest }) {
   return (
@@ -17,4 +18,9 @@ export default function TextInput({ label, className = '', ref, ...rest }) {
       {...rest}
     />
   );
+}
+
+/** The button beside a typed answer. One word in every game: "Enter". */
+export function SubmitButton(props) {
+  return <Button variant="primary" type="submit" {...props}>Enter</Button>;
 }
