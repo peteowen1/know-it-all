@@ -58,10 +58,6 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
   2027): none had been appointed by 13 December 2026. `npm run validate`
   lists it as due from that day. Then move its `staleAfter` in
   `src/data/factChecks.json`.
-- OPEN **Two explanations not settled in the 2026-12-13 fact check**:
-  `spt_049` (did Suncorp's Super Netball naming rights end after 2026) and
-  `spt_151` (player of the 2025 Women's World Cup final; "first five
-  wickets in a final"). Evidence: the C1 to C6 table in the review.
 - OPEN **Home screen length and Progress across games (U2, U6)**: 6,735 px
   tall at 390 px wide; Progress shows the quiz only.
 - OPEN **New features, in order (F1 to F6)**: report a question, install
