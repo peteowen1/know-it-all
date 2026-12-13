@@ -15,6 +15,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localDateKey } from '../src/lib/dates.js';
 import { reviewChecks } from './lib/factChecks.mjs';
+import { FLASHCARD_DECKS } from '../src/data/flashcardsData.js';
+import { EXTRA_DECKS } from '../src/data/flashcardsExtra.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const QDIR = join(HERE, '..', 'src', 'data', 'questions');
@@ -232,7 +234,11 @@ let factCount = 0;
 try {
   const checks = JSON.parse(readFileSync(CHECKS, 'utf8'));
   factCount = Object.keys(checks).length;
-  const review = reviewChecks(checks, localDateKey(), new Set(all.map((q) => q.id)));
+  const known = new Set([
+    ...all.map((q) => q.id),
+    ...[...FLASHCARD_DECKS, ...EXTRA_DECKS].map((d) => `flashcards:${d.id}`),
+  ]);
+  const review = reviewChecks(checks, localDateKey(), known);
   for (const f of review.faults) fail(`factChecks.json ${f.key}`, f.reasons.join('; '));
   factsDue = review.due;
 } catch (e) {

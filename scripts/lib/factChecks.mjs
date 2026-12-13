@@ -14,7 +14,13 @@ import { addDaysToKey } from '../../src/lib/dates.js';
 export const RECHECK_DAYS = 183;
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const isDay = (s) => typeof s === 'string' && DAY.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+// A real day: 2026-02-31 parses (it rolls into March), so it must also read back
+// as itself.
+const isDay = (s) => {
+  if (typeof s !== 'string' || !DAY.test(s)) return false;
+  const t = Date.parse(`${s}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s;
+};
 
 /**
  * What is wrong with an entry as written, whatever the day: a mistake in the
@@ -50,17 +56,18 @@ export function staleReasons(entry, today) {
 
 /**
  * Sorts the whole list: { faults, due }, each [{ key, note, reasons }] in key
- * order. `knownIds` is the set of question ids; a key that is neither one of
- * those nor "flashcards:<deck>" is a fault, because it checks nothing.
+ * order. `knownKeys` is every key that names something real: each question id
+ * and "flashcards:<deck id>" for each deck. Any other key is a fault, because
+ * it checks nothing.
  */
-export function reviewChecks(checks, today, knownIds) {
+export function reviewChecks(checks, today, knownKeys) {
   const faults = [];
   const due = [];
   for (const key of Object.keys(checks).sort()) {
     const entry = checks[key];
     const note = entry?.note || '';
     const bad = entryFaults(entry);
-    if (!key.startsWith('flashcards:') && !knownIds.has(key)) bad.push('no question has this id');
+    if (!knownKeys.has(key)) bad.push('no question or flashcard deck has this id');
     if (bad.length) faults.push({ key, note, reasons: bad });
     const stale = staleReasons(entry, today);
     if (stale.length) due.push({ key, note, reasons: stale });
