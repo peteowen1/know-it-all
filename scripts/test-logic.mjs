@@ -47,6 +47,7 @@ import {
   loadSources, buildGroups, countryLookup, findOverlaps, indexByLabel, tileFits, countSolutions, isFair, hidingWord, HIDDEN, TRAPS, GAPS, GAP_HERRINGS, norm as fbfNorm, MAX_PUZZLES_PER_ITEM, MAX_PUZZLES_PER_LABEL
 } from './lib/fbfGroups.mjs';
 import { finishAccepts, sharedForms } from './lib/listAccept.mjs';
+import { staleReasons, entryFaults, reviewChecks, RECHECK_DAYS } from './lib/factChecks.mjs';
 import { leftOutByRule } from './lib/famousRules.mjs';
 import { ROOT, SHIPPED, dataFile, slim, extraKeys } from './lib/output.mjs';
 import { optionForKey } from '../src/lib/optionKeys.js';
@@ -1903,6 +1904,39 @@ test('quiz keys: 1 to 4 and A to D pick an option, shortcuts and held keys do no
   // A question with fewer options has no fourth key.
   assert.equal(optionForKey({ key: '4' }, 3), -1);
   assert.equal(optionForKey({ key: 'c' }, 3), 2);
+});
+
+test('dated facts: stale after six months or past the day, a bad entry is a fault', () => {
+  const ids = new Set(['wl_068', 'sci_138', 'flashcards:us_presidents']);
+  const ok = { checkedOn: '2026-12-13' };
+  assert.deepEqual(staleReasons(ok, '2026-12-13'), []);
+  // 183 days on is still fine; the day after is due.
+  assert.deepEqual(staleReasons(ok, addDaysToKey('2026-12-13', RECHECK_DAYS)), []);
+  assert.equal(staleReasons(ok, addDaysToKey('2026-12-13', RECHECK_DAYS + 1)).length, 1);
+  // staleAfter is the last good day: fine on it, due the day after.
+  const term = { checkedOn: '2026-12-13', staleAfter: '2026-12-31' };
+  assert.deepEqual(staleReasons(term, '2026-12-31'), []);
+  assert.match(staleReasons(term, '2027-01-01')[0], /2026-12-31/);
+  // Mistakes in the file are faults, and never read as "not stale".
+  assert.equal(entryFaults({ checkedOn: '13/12/2026' }).length, 1);
+  assert.equal(entryFaults({ checkedOn: '2026-13-40' }).length, 1);
+  assert.equal(entryFaults({ checkedOn: '2026-02-31' }).length, 1);
+  assert.equal(entryFaults({ checkedOn: '2026-12-13', staleAfter: 'soon' }).length, 1);
+  assert.equal(entryFaults(null).length, 1);
+  const r = reviewChecks({
+    wl_068: term, sci_138: ok, gone_001: ok, 'flashcards:us_presidents': ok, 'flashcards:typo': ok, bad: { checkedOn: 'x' },
+  }, '2027-01-01', ids);
+  assert.deepEqual(r.due.map((d) => d.key), ['wl_068']);
+  assert.deepEqual(r.faults.map((f) => f.key), ['bad', 'flashcards:typo', 'gone_001']);
+});
+
+test('dated facts: the list in the repo has no faults', () => {
+  const checks = JSON.parse(readFileSync(new URL('../src/data/factChecks.json', import.meta.url), 'utf8'));
+  const ids = new Set(Object.values(BY_CAT).flat().map((q) => q.id));
+  // Deck keys are checked by the validator, which loads the decks.
+  for (const k of Object.keys(checks)) if (k.startsWith('flashcards:')) ids.add(k);
+  assert.deepEqual(reviewChecks(checks, '2026-12-13', ids).faults, []);
+  assert.ok(Object.keys(checks).length > 0);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

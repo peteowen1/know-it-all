@@ -941,15 +941,15 @@
     "id": "wl_068",
     "category": "world_leaders",
     "difficulty": "easy",
-    "question": "Which UN Secretary-General's second term ends in December 2026?",
+    "question": "Which UN Secretary-General's second five-year term was set to end on 31 December 2026?",
     "answer": "António Guterres",
     "distractors": [
       "Ban Ki-moon",
       "Kofi Annan",
       "Boutros Boutros-Ghali"
     ],
-    "explanation": "Guterres, a former prime minister of Portugal, took office in January 2017. His successor, the 10th Secretary-General, starts on 1 January 2027, and no woman has yet held the job.",
-    "hook": "Portugal's former PM hands over on New Year's Day 2027."
+    "explanation": "Guterres, a former prime minister of Portugal, took office in January 2017 as the ninth Secretary-General. In mid-December 2026 the Security Council had still not agreed on who would follow him, and no woman has yet held the job.",
+    "hook": "Portugal's former PM led the UN for ten years from 2017."
   },
   {
     "id": "wl_069",
@@ -1130,7 +1130,7 @@
       "Seiko Noda",
       "Shigeru Ishiba"
     ],
-    "explanation": "Takaichi succeeded Shigeru Ishiba and has named Margaret Thatcher as her political hero. In February 2026 she led the Liberal Democrats to a record 316 seats at a snap election.",
+    "explanation": "Takaichi succeeded Shigeru Ishiba and has named Margaret Thatcher as her political hero. In February 2026 she led the Liberal Democratic Party to a record 316 seats at a snap election.",
     "hook": "Japan's first woman PM idolised the Iron Lady."
   },
   {

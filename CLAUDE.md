@@ -35,4 +35,7 @@ is and how it is put together: `README.md`. The work queue:
   key syncs unless it is listed in `LOCAL_ONLY` in `src/lib/syncCore.js`; a
   key two devices can both change also needs a merge rule in `PROFILE` there.
 - No docs-only pull requests: doc commits wait on `dev` for the next fix.
+- A question or flashcard whose fact can go out of date (a record, a
+  "current" holder, a count) gets an entry in `src/data/factChecks.json`
+  with the day it was checked. `npm run validate` lists the ones due.
 - Markdown takes no em dashes.
