@@ -1,10 +1,11 @@
 // Play: the screen pieces every game shares and the ui kit does not cover: the setup shell,
 // the play-screen header, the option row (quiz answers), the Next bar and the self-mark pair.
 // Used by every file under src/games/. Styles are in src/games.css (play-*, setup-*).
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Check, X, ArrowRight } from 'lucide-react';
 import { GameCard, Button } from '../../components/ui';
 import { HowButton, HowPanel } from './HowItWorks';
+import { optionForKey, typingIn } from '../../lib/optionKeys';
 
 /** The setup screen shell: title, "All games", a record line, the controls, a footnote. */
 export function GameSetup({ title, section, record, note, onExit, className = '', children }) {
@@ -73,9 +74,27 @@ export function Option({ letter, state = 'idle', pressable = false, className = 
   );
 }
 
-export const OptionGrid = ({ flags = false, children }) => (
-  <div className="play-options" data-flags={flags ? 'true' : undefined}>{children}</div>
-);
+/**
+ * The grid of options. A key press picks the option showing that letter (A to H, or 1 to 8),
+ * the same as clicking it, so a disabled option and a multi-pick toggle behave as they do
+ * for the mouse. Options with no letter (flag tiles) take no keys.
+ */
+export function OptionGrid({ flags = false, children }) {
+  const grid = useRef(null);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.defaultPrevented || typingIn(e.target) || !grid.current) return;
+      const lettered = [...grid.current.querySelectorAll('.play-option')].filter((b) => b.querySelector('.play-option-key'));
+      const btn = lettered[optionForKey(e, lettered.length)];
+      if (!btn || btn.disabled) return;
+      e.preventDefault();
+      btn.click();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+  return <div ref={grid} className="play-options" data-flags={flags ? 'true' : undefined}>{children}</div>;
+}
 
 const LETTERS = 'ABCDEFGH';
 
