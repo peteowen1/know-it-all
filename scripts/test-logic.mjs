@@ -1904,6 +1904,11 @@ test('quiz keys: 1 to 4 and A to D pick an option, shortcuts and held keys do no
   // A question with fewer options has no fourth key.
   assert.equal(optionForKey({ key: '4' }, 3), -1);
   assert.equal(optionForKey({ key: 'c' }, 3), 2);
+  // The word game shows up to eight options, A to H.
+  assert.equal(optionForKey({ key: 'h' }, 8), 7);
+  assert.equal(optionForKey({ key: '8' }, 8), 7);
+  assert.equal(optionForKey({ key: 'e' }, 4), -1);
+  assert.equal(optionForKey({ key: '9' }, 8), -1);
 });
 
 test('dated facts: stale after six months or past the day, a bad entry is a fault', () => {

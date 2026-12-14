@@ -48,12 +48,15 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## UX and content (review sections 3, 4 and 6)
 
-- OPEN **Keys for the games' options, and the Vault pane unplayed**: the
-  quiz and the Vault answer to 1 to 4 and A to D since 2026-12-13
-  (`src/components/QuizOptions.jsx`); the games draw the same letters
-  (`Option` in `src/games/shared/Play.jsx`) and do not bind them. The
-  Vault's practice pane shares the quiz's code but was not played with
-  keys, and no screen reader has read the new right-or-wrong line.
+- OPEN **Answer keys not yet tried everywhere**: the quiz and the Vault
+  answer to 1 to 4 and A to D (`src/components/QuizOptions.jsx`), and since
+  2026-12-14 so does every game that shows lettered options (`OptionGrid`
+  in `src/games/shared/Play.jsx`, A to H in Word play). Played with keys on
+  a local server: Odd one out, Word play, Twin flags (no letters, so no
+  keys). Not played with keys: the other games, and the Vault's practice
+  pane. No screen reader has read the quiz's right-or-wrong line, and the
+  games have no such line. Word play's Check button still needs the mouse
+  or Tab.
 - OPEN **Name the next UN Secretary-General in `wl_068`** (from 1 January
   2027): none had been appointed by 13 December 2026. `npm run validate`
   lists it as due from that day. Then move its `staleAfter` in

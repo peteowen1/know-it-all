@@ -6,9 +6,7 @@
 // hidden live region, so a screen reader hears right or wrong.
 import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
-import { optionForKey } from '../lib/optionKeys';
-
-const typingIn = (el) => Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)));
+import { optionForKey, typingIn } from '../lib/optionKeys';
 
 export default function QuizOptions({ options, correctIndex, selected, answered, eliminated = [], onSelect }) {
   // The listener is added once; it reads the latest question through this ref.
