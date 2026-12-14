@@ -959,6 +959,30 @@ button { cursor: pointer; }
   font-variant-numeric: tabular-nums;
 }
 
+/* Hub on a phone: one row per game, so 28 games fit in about four screens and
+   not eight. A row shows the record, or the blurb for a game with no record. */
+@media (max-width: 519px) {
+  .game-hub { gap: var(--s-6); }
+  .hub-section-head { margin-bottom: var(--s-3); }
+  .hub-section-head p { display: none; }
+  .hub-grid { gap: var(--s-2); }
+  .hub-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: var(--s-3);
+    row-gap: 2px;
+    align-items: center;
+    min-height: 0;
+    padding: var(--s-3);
+    --tilt: 0deg;
+  }
+  .hub-icon { grid-row: 1 / span 2; margin: 0; }
+  .hub-title, .hub-blurb, .hub-record { grid-column: 2; }
+  .hub-blurb { -webkit-line-clamp: 1; line-clamp: 1; }
+  .hub-card[data-played] .hub-blurb { display: none; }
+  .hub-record { margin: 0; }
+}
+
 /* ---- Small shared bits ---- */
 .most-missed-list { list-style: none; }
 .setup-caption { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--ink-3); }

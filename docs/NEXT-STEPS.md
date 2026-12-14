@@ -61,8 +61,11 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
   2027): none had been appointed by 13 December 2026. `npm run validate`
   lists it as due from that day. Then move its `staleAfter` in
   `src/data/factChecks.json`.
-- OPEN **Home screen length and Progress across games (U2, U6)**: 6,735 px
-  tall at 390 px wide; Progress shows the quiz only.
+- OPEN **Progress across games (U6)**: Progress shows the quiz only. Needs
+  a dated play log in `gameStats` first (F6). The other half of this item,
+  the home screen's length (U2), was done on 2026-12-14: on a phone each
+  game is one row, and the page went from 6,345 px to 3,127 px at 390 px
+  wide. Still open from U2: no pinned, recent or "continue" row.
 - OPEN **New features, in order (F1 to F6)**: report a question, install
   prompt and reminder, Australian-only and unseen-only filters, revision for
   game misses, challenge link for daily games.
