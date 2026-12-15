@@ -12,7 +12,8 @@ const TODAY_TABS = ['daily', 'weekly', 'connections', 'clue-ladder', 'odd-one-ou
 /**
  * The home screen: every game, grouped by section. Each section sets its own
  * accent; each card shows a one-line record, formatted by the game's own
- * `recordFormat` in games/registry.js.
+ * `recordFormat` in games/registry.js. On a phone a card is one row: the
+ * record if there is one, the blurb if not (index.css, "Hub on a phone").
  */
 export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weeklyScores }) {
   const ctx = { quizStats, vaultDue, weeklyScore: weeklyScores?.[saturdayKey()], gameStats };
@@ -56,7 +57,7 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
             {GAMES.filter((g) => g.section === s.id).map((g) => {
               const record = g.recordFormat(gameEntry(gameStats, g.id), ctx);
               return (
-                <button key={g.id} className="hub-card" onClick={() => onOpen(g.tab)}>
+                <button key={g.id} className="hub-card" data-played={record ? 'true' : undefined} onClick={() => onOpen(g.tab)}>
                   <span className="hub-icon"><GameIcon id={g.id} size={24} /></span>
                   <span className="hub-title">{g.title}</span>
                   <span className="hub-blurb">{g.blurb}</span>
