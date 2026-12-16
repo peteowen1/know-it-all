@@ -31,6 +31,9 @@ is and how it is put together: `README.md`. The work queue:
 - Anything a round is scored or timed under (answer mode, hints, timer) is
   stored in the round when it starts and read from there. The settings are
   shared between games and can change while a saved round waits.
+- A game that changes how it saves a round in progress also changes its
+  entry in `src/lib/unfinished.js`, which the home screen's Continue row
+  reads; a new game with rounds gets an entry there.
 - New `localStorage` keys go through `src/lib/storage.js`. Every `sqt_v4_*`
   key syncs unless it is listed in `LOCAL_ONLY` in `src/lib/syncCore.js`; a
   key two devices can both change also needs a merge rule in `PROFILE` there.

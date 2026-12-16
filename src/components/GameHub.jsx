@@ -1,8 +1,10 @@
 import React from 'react';
-import { Check, Flame } from 'lucide-react';
+import { ArrowRight, Check, Flame } from 'lucide-react';
 import { GAMES, SECTIONS } from '../games/registry';
 import { gameEntry } from '../lib/gameStats';
-import { saturdayKey } from '../lib/dates';
+import { localDateKey, saturdayKey } from '../lib/dates';
+import { getStored } from '../lib/storage';
+import { unfinishedRounds } from '../lib/unfinished';
 import GameIcon from './ui/GameIcon';
 import { dailyDoneToday } from '../lib/dailyDone';
 
@@ -24,9 +26,35 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   const today = TODAY_TABS.map((tab) => GAMES.find((g) => g.tab === tab)).filter(Boolean);
   const isDone = (g) => (g.tab === 'weekly' ? Boolean(weeklyScores?.[saturdayKey()]) : done.has(g.tab));
   const doneCount = today.filter(isDone).length;
+  // Rounds started and not finished (lib/unfinished.js), read when the home
+  // screen opens. Nothing to continue, no row.
+  const unfinished = unfinishedRounds((name) => getStored(name, null), { today: localDateKey(), now: Date.now() })
+    .map((u) => ({ ...u, game: GAMES.find((g) => g.tab === u.tab) }))
+    .filter((u) => u.game);
 
   return (
     <div className="game-hub">
+      {unfinished.length > 0 && (
+        <section className="today-row" aria-labelledby="continue-title">
+          <div className="today-head">
+            <h2 id="continue-title">Continue</h2>
+            <p>{unfinished.length === 1 ? '1 round unfinished' : `${unfinished.length} rounds unfinished`}</p>
+          </div>
+          <div className="today-chips">
+            {unfinished.map(({ game, progress }) => {
+              const title = game.tab === 'weekly' ? 'Saturday paper' : game.title;
+              return (
+              <button key={game.id} type="button" className="today-chip continue-chip" aria-label={`${title}, ${progress}`} onClick={() => onOpen(game.tab)}>
+                <GameIcon id={game.id} size={18} />
+                <span>{title}</span>
+                <span className="continue-progress">{progress}</span>
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
       <section className="today-row" aria-labelledby="today-title">
         <div className="today-head">
           <h2 id="today-title">Today</h2>

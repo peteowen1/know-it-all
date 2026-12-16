@@ -51,6 +51,8 @@ import { staleReasons, entryFaults, reviewChecks, RECHECK_DAYS } from './lib/fac
 import { leftOutByRule } from './lib/famousRules.mjs';
 import { ROOT, SHIPPED, dataFile, slim, extraKeys } from './lib/output.mjs';
 import { optionForKey } from '../src/lib/optionKeys.js';
+import { unfinishedRounds } from '../src/lib/unfinished.js';
+import { hashString } from '../src/lib/rng.js';
 
 const { years: MUSIC } = JSON.parse(readFileSync(new URL('../src/data/charts/music.json', import.meta.url), 'utf8'));
 const FILMS = JSON.parse(readFileSync(new URL('../src/data/charts/films.json', import.meta.url), 'utf8'));
@@ -1909,6 +1911,88 @@ test('quiz keys: 1 to 4 and A to D pick an option, shortcuts and held keys do no
   assert.equal(optionForKey({ key: '8' }, 8), 7);
   assert.equal(optionForKey({ key: 'e' }, 4), -1);
   assert.equal(optionForKey({ key: '9' }, 8), -1);
+});
+
+test('continue row: a round counts once something is answered and until it is finished', () => {
+  const at = { today: '2026-12-16', now: 1000 };
+  const list = (store) => unfinishedRounds((name) => store[name] ?? null, at);
+  const tabs = (store) => list(store).map((u) => u.tab);
+  assert.deepEqual(list({}), []);
+
+  // A game of rounds: opened, part-way, and sitting on its results screen.
+  const scramble = (n) => ({ live_scramble: { rounds: Array(10).fill({}), results: Array(n).fill({}) } });
+  assert.deepEqual(list(scramble(0)), []);
+  assert.deepEqual(list(scramble(3)), [{ tab: 'scramble', progress: '3 of 10 done' }]);
+  assert.deepEqual(list(scramble(10)), []);
+  // A hint taken on the first word is a start.
+  assert.deepEqual(tabs({ live_scramble: { rounds: Array(10).fill({}), results: [], hinted: true } }), ['scramble']);
+
+  // A daily round from yesterday is not offered; a random round never goes stale.
+  const odd = (extra) => ({ live_odd_one_out: { rounds: Array(5).fill({}), results: [{}], ...extra } });
+  assert.deepEqual(tabs(odd({ daily: true, date: '2026-12-16' })), ['odd-one-out']);
+  assert.deepEqual(tabs(odd({ daily: true, date: '2026-12-15' })), []);
+  assert.deepEqual(tabs(odd({ daily: false, date: '2026-12-15' })), ['odd-one-out']);
+
+  // A run is over on its first miss; a right answer waiting for Next is not.
+  const older = (verdict, total) => ({ live_whos_older: { run: 4, total, verdict } });
+  assert.deepEqual(list(older('right', 4)), [{ tab: 'whos-older', progress: 'Run of 4' }]);
+  assert.deepEqual(list(older('wrong', 5)), []);
+  assert.deepEqual(list(older(null, 0)), []);
+
+  // The quiz: the saved progress must belong to the saved quiz.
+  const quiz = (sim) => ({ live_quiz_quiz: { ids: ['a', 'b', 'c'], seed: 77 }, live_sim_quiz: { id: '77', count: 3, index: 1, answers: [{}], finished: false, ...sim } });
+  assert.deepEqual(list(quiz({})), [{ tab: 'quiz', progress: '1 of 3 answered' }]);
+  assert.deepEqual(list(quiz({ answers: [] })), []);
+  assert.deepEqual(list(quiz({ finished: true })), []);
+  assert.deepEqual(list(quiz({ id: '78' })), []);
+  assert.deepEqual(list(quiz({ count: 5 })), []);
+
+  // Today's five only: its id is today's seed.
+  const daily = (day) => ({ live_sim_daily: { id: String(hashString(`daily:${day}`)), count: 5, answers: [{}, {}], finished: false } });
+  assert.deepEqual(list(daily('2026-12-16')), [{ tab: 'daily', progress: '2 of 5 answered' }]);
+  assert.deepEqual(list(daily('2026-12-15')), []);
+
+  // The Saturday paper: a replay has a new run number, so old progress is not it.
+  const paper = (run) => ({ live_weekly_open: '2026-12-12', live_weekly_run: run, live_sim_weekly: { id: '2026-12-12:2', count: 25, answers: Array(7).fill({}), finished: false } });
+  assert.deepEqual(list(paper(2)), [{ tab: 'weekly', progress: '7 of 25 answered' }]);
+  assert.deepEqual(list(paper(3)), []);
+
+  // Flags and capitals share one stored object; the last answer ends the round before Next is pressed.
+  const flags = (n) => ({ rounds: { flags: { q: Array(10).fill([]), answers: Array(n).fill(true), index: Math.min(n, 9) } } });
+  assert.deepEqual(list(flags(4)), [{ tab: 'flags', progress: '4 of 10 answered' }]);
+  assert.deepEqual(list(flags(10)), []);
+  assert.deepEqual(list(flags(0)), []);
+
+  // A timed board stops counting when its clock has run out.
+  const names = (endsAt) => ({ live_first_names: { board: [{ id: 1 }, { id: 2 }, { id: 3 }], found: [1, 99], endsAt, over: false } });
+  assert.deepEqual(list(names(2000)), [{ tab: 'first-names', progress: '1 of 3 found' }]);
+  assert.deepEqual(list(names(null)), [{ tab: 'first-names', progress: '1 of 3 found' }]);
+  assert.deepEqual(list(names(500)), []);
+
+  // Fill the list: the board must belong to the saved list.
+  const lists = (board) => ({ live_lists: { id: 5, listKey: 'pms', rows: [1, 2, 3] }, live_lists_board: { id: 5, listKey: 'pms', done: [true, false, false], over: false, ...board } });
+  assert.deepEqual(list(lists({})), [{ tab: 'lists', progress: '1 of 3 found' }]);
+  assert.deepEqual(list(lists({ id: 6 })), []);
+  assert.deepEqual(list(lists({ over: true })), []);
+  assert.deepEqual(list({ live_lists_board: lists({}).live_lists_board }), []);
+
+  // Word play opens on the test when both are saved.
+  const words = { live_word_play: { rounds: Array(10).fill({}), results: [{}] }, live_word_play_test: { length: 10, rounds: Array(3).fill({}), answers: [{}, {}] } };
+  assert.deepEqual(list(words), [{ tab: 'vocab', progress: 'Test, 2 of 10 answered' }]);
+  assert.deepEqual(list({ live_word_play: words.live_word_play }), [{ tab: 'vocab', progress: '1 of 10 done' }]);
+
+  // Home-screen order, and a stored value of the wrong kind is skipped, not thrown.
+  assert.deepEqual(tabs({ ...scramble(3), ...flags(4), ...quiz({}) }), ['quiz', 'flags', 'scramble']);
+  assert.deepEqual(list({ live_scramble: 'x', rounds: [1], live_population: { verdict: null, answers: 7 }, live_sim_daily: 3, live_timeline: { order: 'abc' } }), []);
+});
+
+test('continue row: every game it can name is on the home screen', () => {
+  const store = new Proxy({}, { get: () => null });
+  assert.deepEqual(unfinishedRounds((name) => store[name], { today: '2026-12-16', now: 0 }), []);
+  const src = readFileSync(new URL('../src/lib/unfinished.js', import.meta.url), 'utf8');
+  const named = [...src.matchAll(/^  \['([a-z-]+)',/gm)].map((m) => m[1]);
+  assert.ok(named.length >= 25, String(named.length));
+  for (const tab of named) assert.ok(GAMES.some((g) => g.tab === tab), tab);
 });
 
 test('dated facts: stale after six months or past the day, a bad entry is a fault', () => {

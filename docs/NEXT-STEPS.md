@@ -65,7 +65,12 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
   a dated play log in `gameStats` first (F6). The other half of this item,
   the home screen's length (U2), was done on 2026-12-14: on a phone each
   game is one row, and the page went from 6,345 px to 3,127 px at 390 px
-  wide. Still open from U2: no pinned, recent or "continue" row.
+  wide. A Continue row for rounds started and not finished followed on
+  2026-12-16 (`src/lib/unfinished.js`); it leaves out the revision and
+  challenge rounds, an earlier day's daily round, and the flashcard decks.
+  Played on a local server: Flags, Odd one out, Who's older; the other
+  games' tests are covered by `scripts/test-logic.mjs` on made-up saved
+  rounds, not by play. Still open from U2: no pinned or recent games.
 - OPEN **New features, in order (F1 to F6)**: report a question, install
   prompt and reminder, Australian-only and unseen-only filters, revision for
   game misses, challenge link for daily games.
