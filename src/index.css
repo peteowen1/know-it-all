@@ -861,6 +861,8 @@ button { cursor: pointer; }
 .today-chip:hover { background: var(--surface-2); }
 .today-chip[data-done] { border-color: var(--correct); color: var(--ink-2); }
 .today-chip[data-done] svg:last-child { color: var(--correct); }
+/* Continue: the same strip, for rounds started and not finished. */
+.continue-progress { color: var(--ink-3); font-weight: 500; font-variant-numeric: tabular-nums; }
 
 .hub-section-head { margin-bottom: var(--s-4); }
 .hub-section-head h2 {
