@@ -134,6 +134,7 @@ const TESTS = [
     const total = arr(g.rounds).length;
     return n > 0 && n < total ? done(n, total) : null;
   }],
+  ['one-word', rounds('one_word', { begun: (g) => arr(g.tried).length > 0 })],
   ['connections', (read, { today }) => {
     const g = obj(read('live_fourbyfour'));
     if (!g || g.over || stale(g, today) || !arr(g.guesses).length) return null;

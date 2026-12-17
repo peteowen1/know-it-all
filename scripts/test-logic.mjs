@@ -1926,6 +1926,13 @@ test('continue row: a round counts once something is answered and until it is fi
   assert.deepEqual(list(scramble(10)), []);
   // A hint taken on the first word is a start.
   assert.deepEqual(tabs({ live_scramble: { rounds: Array(10).fill({}), results: [], hinted: true } }), ['scramble']);
+  // One word left: a wrong guess starts it; a daily from an earlier day does not show.
+  const oneWord = (g) => ({ live_one_word: { rounds: Array(5).fill({}), results: [], tried: [], ...g } });
+  assert.deepEqual(list(oneWord({})), []);
+  assert.deepEqual(list(oneWord({ tried: ['crane'] })), [{ tab: 'one-word', progress: '0 of 5 done' }]);
+  assert.deepEqual(list(oneWord({ results: [{}, {}] })), [{ tab: 'one-word', progress: '2 of 5 done' }]);
+  assert.deepEqual(list(oneWord({ results: Array(5).fill({}) })), []);
+  assert.deepEqual(list(oneWord({ results: [{}], daily: true, date: '2000-01-01' })), []);
 
   // A daily round from yesterday is not offered; a random round never goes stale.
   const odd = (extra) => ({ live_odd_one_out: { rounds: Array(5).fill({}), results: [{}], ...extra } });

@@ -143,5 +143,10 @@ export const HOW_IT_WORKS = {
     play: "Unscramble the letters into a country or a capital.",
     score: '2 points, or 1 if you use the hint, or 0 if you skip. A leading "The" and small typos are fine.',
     source: 'Country names and capitals from the flags data, with common other spellings accepted (Turkey, Kiev).'
+  },
+  'one-word': {
+    play: 'A clue word has each letter marked: right spot, in the word but in the wrong spot, or not in the word. A letter that comes twice in the clue is marked only as many times as the answer has it. Only one word in the list fits all five marks. Type it. A wrong word can be tried again, and a word that is not in the list does not count as a guess.',
+    score: 'A word is worth 3 points at the first try, 2 after one wrong guess, 1 after more, and 0 if you ask to be shown it: 15 in all. The round is timed. Today\'s five count once a day, however often you replay them; each random five counts.',
+    source: 'A list of about 6,500 five-letter words (the SCOWL word lists, every spelling). Answers are common words in Australian spelling, and each puzzle is checked so that exactly one word in the list fits.'
   }
 };

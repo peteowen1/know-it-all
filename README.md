@@ -18,7 +18,7 @@ this copy is from 2026-12-12.
 - **Geography**: Flags, Capitals, Higher or lower.
 - **Pop culture**: Famous first names, Chart toppers by year, Films by year,
   TV by year.
-- **Words**: Word play.
+- **Words**: Word play, One word left.
 - **The lab**: Four by four, Timeline, Name the year, Obscure-est, Missing
   link, Odd one out, Fame lines, Find it on the map, Box office, Who's older?,
   Who am I, Clue ladder, Twin flags, Scramble.

@@ -49,6 +49,25 @@ is `data-raw/famous/works-v2`, `bands/`, `awards/` and `leads/`. New top-15
 people: `npm run data:famous`, then `npm run data:famous:extras` (the four
 `scripts/fetch-famous-*.mjs` files), then `npm run data:famous` again.
 
+## One word left word lists
+
+`src/data/oneWord.json` is built by `npm run data:one-word`
+(`scripts/build-one-word.mjs`, about a minute) from the dev dependency
+`wordlist-english` (the SCOWL lists, MIT). It holds 6,510 five-letter words
+(every spelling, sizes 10 to 70) and 824 puzzles. A puzzle is an answer with up
+to three clue words; each clue, marked against the answer, leaves that answer
+as the only word of the 6,510 that fits (`scripts/test-one-word.mjs` checks
+every one). Answers are SCOWL sizes 10 and 20 in Australian spelling, without
+plurals and -ed forms, less two hand-kept lists at the top of the build
+script: `BLOCK` (not for a family puzzle, as answer or clue) and
+`NOT_ANSWERS`. Known gap: the list is smaller than a Scrabble dictionary
+(about 12,900 five-letter words), so a rare real word can be refused as "not
+in the word list"; it costs no guess. The day's five are dealt from a shuffled
+pack of the 824, so no answer repeats for 164 days. The pack is dealt by
+position in the built list, so rebuilding the file with a word added or
+removed changes every later day's five (and an earlier day's, replayed from
+the Day row). Change the word lists before launch, or accept that.
+
 ## Download sizes
 
 Three games load a small file of their own, built by
