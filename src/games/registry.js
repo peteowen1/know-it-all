@@ -115,6 +115,11 @@ export const GAMES = [
     blurb: 'Synonyms, opposites and meanings, every answer explained.',
     recordFormat: byPct
   },
+  {
+    id: 'one-word', section: 'words', tab: 'one-word', icon: 'Hash', title: 'One word left',
+    blurb: 'A marked word, and only one word fits. Five a day, timed.',
+    recordFormat: byPoints(15)
+  },
 
   // -------------------------------------------------------------------- lab
   {

@@ -54,6 +54,7 @@ const FriendsPage = lazy(() => import('./components/FriendsPage'));
 const ClueLadder = lazy(() => import('./games/clueladder/ClueLadder'));
 const TwinFlags = lazy(() => import('./games/twinflags/TwinFlags'));
 const Scramble = lazy(() => import('./games/scramble/Scramble'));
+const OneWord = lazy(() => import('./games/oneword/OneWord'));
 
 // The quiz builder pulls in the whole question bank, so it is imported when a
 // quiz is first needed rather than at startup. The promise is shared.
@@ -525,6 +526,7 @@ export default function App() {
     'clue-ladder': () => <ClueLadder {...play} />,
     'twin-flags': () => <TwinFlags {...play} />,
     scramble: () => <Scramble {...play} />,
+    'one-word': () => <OneWord {...play} />,
     vocab: () => <WordPlay {...play} onAnswer={handleGameAnswer} />,
     pointless: () => <Obscure {...play} />,
     'year-guess': () => <NameTheYear {...play} {...mode} />,

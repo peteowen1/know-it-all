@@ -80,6 +80,13 @@ Latest full review, with the evidence for every item tagged (A1, S3...) below:
 
 ## Build
 
+- OPEN **One word left: Pete to play it** (2026-12-17). Built on `dev` at
+  Pete's request: five marked clue words a day, one word fits each, timed,
+  wrong guesses counted. Played once through on a local server. Not yet
+  reviewed or merged. Open questions for Pete after a few days of play: is one
+  clue word the right difficulty, and is 3, 2, 1 points a word the right
+  scoring. Done when: Pete has played it and it is
+  merged.
 - OPEN **Map: 40 small countries left out** (2026-11-26): Find it on the
   map asks only countries at least 8 px across at 360 px wide
   (`MIN_TAP_PX` in `scripts/build-world-map.mjs`). `npm run data:map` prints
