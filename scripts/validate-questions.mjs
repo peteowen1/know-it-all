@@ -127,6 +127,31 @@ for (const q of all) {
   if (q.question && /^What is:|'\?\?|\?\?/.test(q.question)) fail(id, 'malformed template-shaped stem');
   if (q.question && words(q.question) < 5) fail(id, 'question stem is suspiciously short');
 
+  // Visual / letter-inspection MCQ traps: questions solved just by looking at
+  // the letters of the four printed options ("contains none of the letters",
+  // "ends in the letters", "each of the five vowels", "breaks the spelling
+  // rule") work spoken aloud, not as multiple choice.
+  if (
+    q.question &&
+    /\b(contains?\s+(none|no|each|all)\s+of\s+the\s+(five\s+)?(letters?|vowels?)|ends?\s+in\s+the\s+letters?|breaks?\s+the\s+spelling\s+rule|alternates?\s+consonants?\s+and\s+vowels?)\b/i.test(
+      q.question
+    )
+  ) {
+    fail(id, 'visual/letter-inspection giveaway — broken as multiple choice');
+  }
+
+  // Verbatim answer leaked inside the question stem (whole word, 4+ letters).
+  if (q.question && q.answer && Array.isArray(q.distractors)) {
+    const bareAns = q.answer.replace(/^(the|an?)\s+/i, '').trim();
+    if (bareAns.length >= 4 && !/^\d+$/.test(bareAns)) {
+      const esc = bareAns.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const reAns = new RegExp(`\\b${esc}\\b`, 'i');
+      if (reAns.test(q.question) && q.distractors.every((d) => !reAns.test(d))) {
+        fail(id, `answer "${q.answer}" appears verbatim in the question stem`);
+      }
+    }
+  }
+
   // Explanation + hook must be real writing, and must not merely restate.
   for (const [field, min] of [['explanation', MIN_EXPLANATION_WORDS], ['hook', MIN_HOOK_WORDS]]) {
     const v = q[field];

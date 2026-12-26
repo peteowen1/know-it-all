@@ -87,29 +87,29 @@
     "id": "fd_007",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "What is the main ingredient of guacamole?",
-    "answer": "Avocado",
+    "question": "Every US Super Bowl Sunday sees Americans devour tens of thousands of tonnes of guacamole — whose name comes from the Aztec Nahuatl word 'āhuacamolli', meaning what?",
+    "answer": "Avocado sauce",
     "distractors": [
-      "Tomatillo",
-      "Green peas",
-      "Green chilli"
+      "Green butter",
+      "Crushed pear",
+      "Forest paste"
     ],
-    "explanation": "The name comes from the Aztec Nahuatl word āhuacamōlli, meaning avocado sauce. Botanically, the avocado is a large berry with a single seed.",
-    "hook": "Guaca-mole is literally avocado-sauce in Nahuatl."
+    "explanation": "The same Nahuatl root 'molli' (sauce or concoction) also gives Mexican cuisine its complex spiced 'mole' sauces. Spanish conquistadors couldn't manage the Aztec pronunciation and smoothed it into 'guacamole'.",
+    "hook": "Nahuatl 'molli' (sauce) links both guacamole and rich Mexican mole."
   },
   {
     "id": "fd_008",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Hummus is made mainly from which legume?",
-    "answer": "Chickpeas",
+    "question": "In 2008 Lebanon and Israel fought a lighthearted culinary 'Hummus War', repeatedly smashing the Guinness World Record for the largest dish — what sesame paste gives classic hummus its nutty richness?",
+    "answer": "Tahini",
     "distractors": [
-      "Broad beans",
-      "Lentils",
-      "Kidney beans"
+      "Harissa",
+      "Za'atar",
+      "Labneh"
     ],
-    "explanation": "Hummus is simply the Arabic word for chickpea; the full dish name means chickpeas with tahini, a sesame paste. Broad beans are the base of Egyptian ful medames.",
-    "hook": "Hummus means chickpea, so the name gives it away."
+    "explanation": "Lebanon eventually claimed the crown in 2010 with a 10.45-tonne satellite-dish bowl of chickpea-and-tahini dip cooked by 300 chefs in Beirut. 'Hummus' itself is simply the Arabic word for chickpea.",
+    "hook": "Ground sesame paste tahini turns mashed chickpeas into hummus."
   },
   {
     "id": "fd_009",
@@ -199,15 +199,15 @@
     "id": "fd_015",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Which company makes Tim Tam biscuits?",
-    "answer": "Arnott's",
+    "question": "Arnott's food technologist Ian Norris invented the Tim Tam in 1964 after visiting Britain and deciding to beat Penguin biscuits — how did the biscuit get its name?",
+    "answer": "From the horse that won the 1958 Kentucky Derby",
     "distractors": [
-      "Cadbury",
-      "MacRobertson's",
-      "Nestlé"
+      "From the twin sons of Arnott's factory manager",
+      "From a brand of Malaysian cocoa beans used in the glaze",
+      "From the rhythmic clack of the biscuit-cutting machine"
     ],
-    "explanation": "Tim Tams launched in 1964 and were named after Tim Tam, the horse that won the 1958 Kentucky Derby, which Ross Arnott had watched. Arnott's parrot logo dates back to the company's 19th-century origins in Newcastle.",
-    "hook": "Arnott's named its biscuit after a Kentucky Derby winner."
+    "explanation": "Ross Arnott watched thoroughbred Tim Tam win the 1958 Kentucky Derby and thought the name sounded snappy enough for a new chocolate biscuit. Today Australians eat tens of millions of packets a year — many via the 'Tim Tam Slam'.",
+    "hook": "Ross Arnott named Australia's favourite biscuit after 1958 Kentucky Derby winner Tim Tam."
   },
   {
     "id": "fd_016",
@@ -227,15 +227,15 @@
     "id": "fd_017",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Miso paste is made by fermenting which bean?",
-    "answer": "Soybean",
+    "question": "Which microscopic mould — Aspergillus oryzae, officially named Japan's 'national fungus' in 2006 — drives the fermentation behind miso, soy sauce and sake?",
+    "answer": "Koji",
     "distractors": [
-      "Adzuki bean",
-      "Mung bean",
-      "Broad bean"
+      "Tempeh",
+      "Kefir",
+      "Scoby"
     ],
-    "explanation": "Miso is fermented with koji, a mould called Aspergillus oryzae. The same mould is essential to soy sauce and sake.",
-    "hook": "One mould, koji, makes miso, soy sauce and sake."
+    "explanation": "Grown on steamed rice, barley or soybeans, koji secretes enzymes that split starches into sugars and proteins into savoury umami amino acids. Without it, much of Japanese cooking would barely exist.",
+    "hook": "Japan's 'national fungus' koji powers miso, sake and soy sauce alike."
   },
   {
     "id": "fd_018",
@@ -283,15 +283,15 @@
     "id": "fd_021",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Prunes are the dried form of which fruit?",
-    "answer": "Plums",
+    "question": "In 2000 US growers successfully petitioned the FDA to let them market prunes under what friendlier, less grandma-sounding name?",
+    "answer": "Dried plums",
     "distractors": [
-      "Figs",
-      "Dates",
-      "Apricots"
+      "Sun plums",
+      "Damson figs",
+      "Ruby raisins"
     ],
-    "explanation": "Not every plum dries well; prune plums such as the French d'Agen are sweet enough to dry without fermenting around the stone. Sultanas, by contrast, are dried seedless white grapes.",
-    "hook": "Every prune was once a plum."
+    "explanation": "California's prune board found that younger shoppers associated 'prunes' strictly with nursing homes and digestion, even though prunes are simply specific high-sugar plum varieties dried without fermenting around the stone.",
+    "hook": "Marketing makeover of 2000: prunes rebranded themselves as 'dried plums'."
   },
   {
     "id": "fd_022",
@@ -325,15 +325,15 @@
     "id": "fd_024",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Which vegetable gives borscht its deep red colour?",
-    "answer": "Beetroot",
+    "question": "In 2022 UNESCO placed traditional borscht cooking on its Urgent Safeguarding heritage list, recognising the beetroot soup as a cultural hallmark of which nation?",
+    "answer": "Ukraine",
     "distractors": [
-      "Red cabbage",
-      "Red capsicum",
-      "Tomato"
+      "Poland",
+      "Belarus",
+      "Lithuania"
     ],
-    "explanation": "Borscht is eaten across Eastern Europe, and in 2022 UNESCO placed the culture of Ukrainian borscht cooking on its list of heritage in need of urgent safeguarding. It is often served with a dollop of sour cream.",
-    "hook": "Beetroot makes borscht blush."
+    "explanation": "Though enjoyed right across Eastern Europe, Ukrainian cooks campaigned for years to register their varied regional recipes — from crimson Kyiv borscht with garlic pampushky buns to green sorrel summer borscht — with UNESCO fast-tracking the listing during the 2022 invasion.",
+    "hook": "UNESCO fast-tracked Ukrainian borscht onto its heritage list in 2022."
   },
   {
     "id": "fd_025",
@@ -381,15 +381,15 @@
     "id": "fd_028",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Haggis is the national dish of which country?",
-    "answer": "Scotland",
+    "question": "Every 25 January, Scots pipe a steaming haggis to the table and recite 'Address to a Haggis' — written by which national poet, who praised it as 'Great chieftain o' the puddin'-race'?",
+    "answer": "Robert Burns",
     "distractors": [
-      "Ireland",
-      "Wales",
-      "England"
+      "Walter Scott",
+      "Robert Louis Stevenson",
+      "Hugh MacDiarmid"
     ],
-    "explanation": "Haggis is sheep's heart, liver and lungs minced with oats and suet and cooked in a stomach. It is the centrepiece of Burns Night on 25 January, when Robert Burns's Address to a Haggis is recited.",
-    "hook": "Burns Night means haggis, neeps and tatties."
+    "explanation": "Burns Supper traditions began five years after the poet's death in 1796, always featuring haggis with 'neeps and tatties' (swede turnips and mashed potatoes) plus a dram of Scotch whisky.",
+    "hook": "Burns Night toasts Robert Burns's 'great chieftain o' the puddin'-race': haggis."
   },
   {
     "id": "fd_029",
@@ -451,15 +451,15 @@
     "id": "fd_033",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Tzatziki is made from cucumber, garlic and what?",
-    "answer": "Yoghurt",
+    "question": "Which iconic Greek dip shares its Ottoman Turkish root 'cacık' with cold yoghurt-and-cucumber soups served from the Balkans to Iran?",
+    "answer": "Tzatziki",
     "distractors": [
-      "Sour cream",
-      "Feta",
-      "Mayonnaise"
+      "Taramasalata",
+      "Skordalia",
+      "Baba ganoush"
     ],
-    "explanation": "Strained Greek yoghurt keeps it thick, and the cucumber is grated and squeezed so it doesn't go watery. India's raita and Turkey's cacık are close cousins.",
-    "hook": "Greek yoghurt, grated cucumber, a lot of garlic."
+    "explanation": "Strained sheep's or goat's yoghurt gives Greek tzatziki its thick, spoonable body compared with thinner Turkish cacık or Indian raita, seasoned sharply with grated cucumber, raw garlic, olive oil and dill or mint.",
+    "hook": "Turkish 'cacık' became thick, garlicky Greek tzatziki."
   },
   {
     "id": "fd_034",
@@ -493,15 +493,15 @@
     "id": "fd_036",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Stilton cheese comes from which country?",
-    "answer": "England",
+    "question": "By strict UK protected-origin rules, Blue Stilton cheese may ONLY be made in Nottinghamshire, Leicestershire and Derbyshire — creating what ironic twist for the Cambridgeshire village of Stilton itself?",
+    "answer": "It is legally forbidden to produce authentic Stilton cheese there",
     "distractors": [
-      "Scotland",
-      "Ireland",
-      "France"
+      "Every cheesemaker in the village must age wheels in its church crypt",
+      "The village can only sell white un-veined Stilton, never blue",
+      "Villagers receive a free wheel from Nottinghamshire every Christmas"
     ],
-    "explanation": "Its name comes from a Cambridgeshire village where it was sold to coach travellers, but protected status means it can only be made in Derbyshire, Leicestershire and Nottinghamshire. So Stilton cannot legally be made in Stilton.",
-    "hook": "The one place you cannot make Stilton is Stilton."
+    "explanation": "Stilton village was simply the Great North Road coaching stop where the Bell Inn sold Leicestershire's blue cheese to travellers in the 1700s — so when protected geographic rules were drawn up, the namesake village missed out.",
+    "hook": "Stilton village only sold the cheese to stagecoach passengers, so it can't legally make it."
   },
   {
     "id": "fd_037",
@@ -549,15 +549,15 @@
     "id": "fd_040",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Which pasta shape is named after butterflies?",
-    "answer": "Farfalle",
+    "question": "Italian pasta makers have a poetic streak: while 'farfalle' means butterflies and 'orecchiette' means little ears, what cheeky Italian word translates literally as 'priest-stranglers'?",
+    "answer": "Strozzapreti",
     "distractors": [
-      "Fusilli",
-      "Orecchiette",
-      "Conchiglie"
+      "Cavatappi",
+      "Pappardelle",
+      "Bucatini"
     ],
-    "explanation": "Farfalla is Italian for butterfly; English speakers usually call them bow ties. Fusilli are spirals and conchiglie are shells.",
-    "hook": "Farfalle flutter like butterflies."
+    "explanation": "Originating in Emilia-Romagna and Tuscany, these twisted hand-rolled strips of dough inspired folklore about greedy local priests eating them so fast they choked — or anticlerical cooks venting frustration while twisting the dough.",
+    "hook": "Twisted strozzapreti pasta literally translates as 'priest-stranglers'."
   },
   {
     "id": "fd_041",
@@ -773,15 +773,15 @@
     "id": "fd_056",
     "category": "food_drink",
     "difficulty": "medium",
-    "question": "Port wine takes its name from which city?",
-    "answer": "Porto",
+    "question": "Why did 18th-century British wine merchants begin spiking Portuguese red wine from the Douro Valley with grape brandy, creating modern port?",
+    "answer": "The extra alcohol stopped the wine from spoiling during sea voyages to England",
     "distractors": [
-      "Lisbon",
-      "Funchal",
-      "Coimbra"
+      "Portuguese law taxed fortified spirits at half the rate of table wine",
+      "Brandy was added to thaw frozen barrels crossing the Bay of Biscay",
+      "Royal Navy captains demanded sweet wine to mask bitter quinine"
     ],
-    "explanation": "The grapes are grown up the Douro Valley, and the wine is fortified with grape spirit mid-fermentation to keep it sweet. It was traditionally aged in lodges at Vila Nova de Gaia, across the river from Porto.",
-    "hook": "Port is Porto's wine, fortified halfway through fermenting."
+    "explanation": "When wars with France cut England off from claret, merchants turned to Portugal and discovered that adding neutral brandy mid-fermentation killed the yeast early — locking in natural grape sweetness and making the wine indestructible at sea.",
+    "hook": "Brandy stopped Douro wine from souring at sea and accidentally invented sweet port."
   },
   {
     "id": "fd_057",
@@ -899,12 +899,12 @@
     "id": "fd_065",
     "category": "food_drink",
     "difficulty": "medium",
-    "question": "In a professional kitchen, what does mise en place mean?",
-    "answer": "Having every ingredient prepared and in place before cooking",
+    "question": "In a professional kitchen, what does the French phrase 'mise en place' require before service begins?",
+    "answer": "Chopping, measuring and organising every ingredient ahead of cooking",
     "distractors": [
-      "Arranging food on the plate for service",
-      "Slow-cooking in a sealed pot",
-      "Finishing a sauce with cold butter"
+      "Plating cold starters on chilled porcelain before guests sit down",
+      "Simmering stock overnight so sauces thicken without flour",
+      "Finishing hot pan sauces off the heat with cold diced butter"
     ],
     "explanation": "Literally putting in place, it covers chopping, measuring and setting out everything before service. Finishing a sauce with butter is monter au beurre.",
     "hook": "Everything in its place before the first order."
@@ -969,15 +969,15 @@
     "id": "fd_070",
     "category": "food_drink",
     "difficulty": "medium",
-    "question": "Botanically, which of these is a true berry?",
-    "answer": "Banana",
+    "question": "Why did almost all bananas sold in Western supermarkets switch in the 1950s and 1960s from the sweeter 'Gros Michel' variety to today's Cavendish?",
+    "answer": "A soil fungus called Panama disease wiped out Gros Michel plantations",
     "distractors": [
-      "Raspberry",
-      "Blackberry",
-      "Strawberry"
+      "Gros Michel skins bruised too easily to survive refrigerated container ships",
+      "Cavendish trees grew twice as fast in Central American hurricane zones",
+      "A US tariff on Caribbean fruit favoured Asian Cavendish imports"
     ],
-    "explanation": "A berry develops from a single ovary with seeds inside, so bananas, tomatoes, grapes and avocados qualify. Raspberries and blackberries are clusters of tiny fruits, and a strawberry's seeds are separate fruits on the outside.",
-    "hook": "Bananas are berries; strawberries aren't."
+    "explanation": "Because commercial bananas are sterile clones, Panama disease (Fusarium wilt) tore through Gros Michel farms worldwide — and food historians say artificial banana lolly flavour still tastes closer to the vanished Gros Michel than to a Cavendish.",
+    "hook": "Panama disease wiped out Gros Michel bananas, leaving us Cavendish — and retro lolly flavour."
   },
   {
     "id": "fd_071",
@@ -1753,12 +1753,12 @@
     "id": "fd_126",
     "category": "food_drink",
     "difficulty": "hard",
-    "question": "What does the Authentic Trappist Product logo on a beer guarantee?",
-    "answer": "It was brewed within a Trappist abbey under the monks' supervision",
+    "question": "What does the hexagonal 'Authentic Trappist Product' seal on a bottle of Belgian beer guarantee?",
+    "answer": "It was brewed inside a Cistercian abbey under the monks' supervision",
     "distractors": [
-      "It was brewed to a monastic recipe by a licensed commercial brewer",
-      "It was brewed in Belgium to a recipe over 500 years old",
-      "It was brewed only by monks with no lay staff"
+      "It was brewed to an abbey recipe by a licensed commercial brewer",
+      "It was brewed in Belgium to a monastic recipe over 500 years old",
+      "It was brewed without hops using only medieval gruit herbs"
     ],
     "explanation": "Lay staff may do the work as long as the monks oversee it and profits fund the abbey or charity. A beer brewed to a monastic recipe under licence can only be sold as an abbey beer.",
     "hook": "Trappist means brewed inside the abbey walls."
@@ -1991,12 +1991,12 @@
     "id": "fd_143",
     "category": "food_drink",
     "difficulty": "hard",
-    "question": "Which English cheese is chased down Cooper's Hill in Gloucestershire in the traditional cheese-rolling race?",
+    "question": "Which traditional English cheese is hurled down the steep slopes of Cooper's Hill in the Cotswolds every spring bank holiday for runners to chase?",
     "answer": "Double Gloucester",
     "distractors": [
       "Red Leicester",
       "Wensleydale",
-      "Cheshire"
+      "Shropshire Blue"
     ],
     "explanation": "A round of about 3.6 kilograms is released from the top of the very steep hill, and whoever reaches the bottom first wins it. The race is traditionally held on the spring bank holiday and goes back centuries.",
     "hook": "The cheese always wins the race: it reaches the bottom first."
@@ -2607,12 +2607,12 @@
     "id": "fd_187",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Which type of pastry sandwiches the custard in a bakery vanilla slice?",
+    "question": "Which crisp, laminated dough sandwiches the thick custard in an Australian bakery vanilla slice?",
     "answer": "Puff pastry",
     "distractors": [
-      "Shortcrust",
-      "Choux",
-      "Filo"
+      "Shortcrust pastry",
+      "Choux pastry",
+      "Filo pastry"
     ],
     "explanation": "A vanilla slice has a thick layer of set custard between two sheets of crisp, flaky pastry, usually topped with passionfruit or pink icing. Puff pastry gets its flakiness from many thin layers of butter and dough.",
     "hook": "Custard in a puffy sandwich."
@@ -3492,9 +3492,9 @@
     "question": "The Super Tuscan Sassicaia is based on which Bordeaux grape?",
     "answer": "Cabernet sauvignon",
     "distractors": [
-      "Merlot",
-      "Malbec",
-      "Petit verdot"
+      "Cabernet franc",
+      "Petit verdot",
+      "Sauvignon blanc"
     ],
     "explanation": "Marchese Mario Incisa della Rocca planted it on the Tuscan coast at Bolgheri. The wine was initially sold as a humble table wine because the grape was outside the local rules, hence the Super Tuscan label.",
     "hook": "Bordeaux grape, Tuscan coast, outside the rules."
@@ -3616,7 +3616,7 @@
     "category": "food_drink",
     "difficulty": "easy",
     "question": "Heineken, with its green bottle and red star, is a lager from which country?",
-    "answer": "The Netherlands",
+    "answer": "Netherlands",
     "distractors": [
       "Belgium",
       "Germany",
@@ -3660,9 +3660,9 @@
     "question": "XXXX Gold is a beer closely identified with which Australian state?",
     "answer": "Queensland",
     "distractors": [
-      "Victoria",
-      "Western Australia",
-      "South Australia"
+      "New South Wales",
+      "South Australia",
+      "Tasmania"
     ],
     "explanation": "It is brewed in Brisbane, and the brand is a fixture at Queensland pubs and State of Origin nights.",
     "hook": "Four Xs mark the Sunshine State's beer."
@@ -3923,12 +3923,12 @@
     "id": "fd_282",
     "category": "food_drink",
     "difficulty": "hard",
-    "question": "In a Japanese sake brewery, what is a toji?",
-    "answer": "The master brewer",
+    "question": "Inside a traditional Japanese sake kura, what is the role of the toji?",
+    "answer": "Master brewer",
     "distractors": [
-      "The rice miller",
-      "The barrel maker",
-      "The spore supplier"
+      "Rice polisher",
+      "Cedar cooper",
+      "Koji grower"
     ],
     "explanation": "The toji leads the brewing team through the winter season, controlling the koji, yeast and temperature. Traditional toji guilds came from rural regions where farmers worked in the off season.",
     "hook": "Toji runs the brewery like a captain."
@@ -3952,11 +3952,11 @@
     "category": "food_drink",
     "difficulty": "hard",
     "question": "Budweiser Budvar takes its name from which Czech town?",
-    "answer": "Ceske Budejovice",
+    "answer": "České Budějovice",
     "distractors": [
-      "Plzen",
-      "Brno",
-      "Ostrava"
+      "Karlovy Vary",
+      "Hradec Králové",
+      "Mladá Boleslav"
     ],
     "explanation": "Budweis is the German name of the town, and the Czech beer takes its name from that place. The Czech brewery and the American Budweiser had a long trademark dispute, which was settled by agreement so that each sells under its name in different markets.",
     "hook": "Budweis is the German name for the Czech town in the name of Budvar."
@@ -3965,15 +3965,15 @@
     "id": "fd_285",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Which sparkling wine is traditionally used in an Aperol Spritz, alongside Aperol and a splash of soda?",
-    "answer": "Prosecco",
+    "question": "Which classic cocktail, invented in Florence around 1919, was created when a count asked a bartender to stiffen his weak Americano by swapping soda water for gin?",
+    "answer": "The Negroni",
     "distractors": [
-      "Champagne",
-      "Cava",
-      "Cremant"
+      "The Boulevardier",
+      "The Aperol Spritz",
+      "The Bellini"
     ],
-    "explanation": "The usual recipe is three parts sparkling wine, two parts Aperol and a splash of soda, served over ice with an orange slice. Aperol is a bitter orange aperitif first made in Padua in 1919.",
-    "hook": "Three, two, one: wine, Aperol, soda."
+    "explanation": "Count Camillo Negroni regularly drank Americanos (Campari, sweet vermouth and soda) at Caffè Casoni before asking bartender Fosco Scarselli for a stronger version with gin and an orange twist instead of lemon. The equal-parts recipe quickly took the Count's name.",
+    "hook": "Swap the Americano's soda for gin and you've made Count Negroni's drink."
   },
   {
     "id": "fd_286",
@@ -4427,11 +4427,11 @@
     "id": "fd_318",
     "category": "food_drink",
     "difficulty": "easy",
-    "question": "Which drinks company makes the sports drink Powerade?",
-    "answer": "The Coca-Cola Company",
+    "question": "Which global beverage giant owns the sports drink brand Powerade?",
+    "answer": "Coca-Cola",
     "distractors": [
       "PepsiCo",
-      "Nestle",
+      "Nestlé",
       "Unilever"
     ],
     "explanation": "Powerade was launched to compete with Gatorade, which was developed at the University of Florida in 1965 and is now owned by PepsiCo. The two brands sit on opposite sides of the cola rivalry.",
@@ -4665,12 +4665,12 @@
     "id": "fd_335",
     "category": "food_drink",
     "difficulty": "hard",
-    "question": "Before it was renamed Pepsi-Cola in 1898, what was the drink called when a pharmacist in New Bern, North Carolina first mixed it in 1893?",
+    "question": "Before North Carolina pharmacist Caleb Bradham renamed his soda Pepsi-Cola in 1898, what unglamorous name did he sell it under?",
     "answer": "Brad's Drink",
     "distractors": [
-      "Carolina Cola",
-      "Pep Kola",
-      "Neuse Tonic"
+      "Carolina Tonic",
+      "New Bern Cola",
+      "Digestive Fizz"
     ],
     "explanation": "It was sold as a digestive aid, and the new name was said to come from dyspepsia and the enzyme pepsin. The pharmacist later went bankrupt, and the company was sold on in 1923.",
     "hook": "Pepsi began life named after its pharmacist."
@@ -4850,9 +4850,9 @@
     "question": "The prized DOP mozzarella of Campania, around Naples, is made from the milk of which animal?",
     "answer": "Water buffalo",
     "distractors": [
-      "Cow",
-      "Sheep",
-      "Goat"
+      "Dairy cow",
+      "Merino sheep",
+      "Alpine goat"
     ],
     "explanation": "Buffalo herds have grazed the Campanian plains for centuries, and the rich milk makes a springy, tangy curd that is eaten fresh. Mozzarella made from cow's milk is sold as fior di latte.",
     "hook": "Real Neapolitan mozzarella has a buffalo behind it."
@@ -5044,11 +5044,11 @@
     "category": "food_drink",
     "difficulty": "medium",
     "question": "Lebanese tabbouleh is a salad in which the main ingredient, by volume, is which herb?",
-    "answer": "Flat-leaf parsley",
+    "answer": "Parsley",
     "distractors": [
       "Coriander",
       "Basil",
-      "Dill"
+      "Mint"
     ],
     "explanation": "Finely chopped parsley is mixed with tomato, spring onion, mint, lemon juice and olive oil, with just a spoonful of soaked bulgur. Western versions often reverse this and make it mostly grain.",
     "hook": "Real tabbouleh is a parsley salad with a little bulgur."
@@ -5337,15 +5337,15 @@
     "id": "fd_383",
     "category": "food_drink",
     "difficulty": "medium",
-    "question": "Couscous, the North African staple, is made by rolling and steaming tiny granules of which?",
-    "answer": "Semolina",
+    "question": "Why does traditional Japanese soy sauce taste noticeably sweeter and less salty than most Chinese light soy sauces?",
+    "answer": "It is brewed with roughly equal parts roasted wheat and soybeans",
     "distractors": [
-      "Polenta",
-      "Rice flour",
-      "Potato starch"
+      "It is sweetened with rice syrup before bottling",
+      "It is fermented with dried kombu kelp instead of salt",
+      "It uses green edamame beans harvested before maturity"
     ],
-    "explanation": "Semolina is the coarse flour milled from durum wheat, the same grain used for dried pasta. The granules are traditionally steamed in a couscoussier, a pot with a perforated top sitting over the stew.",
-    "hook": "Couscous is tiny pasta granules of durum semolina."
+    "explanation": "Japanese koikuchi shoyu ferments roughly a 50-50 mix of soybeans and toasted wheat, whose starches convert into sugars and aromatic compounds during months in cedar vats. Traditional Chinese light soy sauces use mostly soybeans with little or no wheat.",
+    "hook": "Half wheat, half soy: that's why Japanese shoyu tastes rounder and sweeter."
   },
   {
     "id": "fd_384",
@@ -5620,9 +5620,9 @@
     "question": "From which continent did the potato originate?",
     "answer": "South America",
     "distractors": [
-      "Europe",
-      "Asia",
-      "Africa"
+      "North America",
+      "Central Asia",
+      "West Africa"
     ],
     "explanation": "Potatoes were first domesticated in the Andes thousands of years ago and reached Europe in the 16th century after Spanish voyages.",
     "hook": "Spuds are Andean, not Irish."
@@ -5844,9 +5844,9 @@
     "question": "In the EU, which olive oil grade must have free acidity of no more than 0.8 per cent and pass a taste panel?",
     "answer": "Extra virgin",
     "distractors": [
-      "Virgin",
-      "Pure",
-      "Light"
+      "Cold pressed",
+      "Pure refined",
+      "Pomace blend"
     ],
     "explanation": "Ordinary virgin oil is allowed up to 2 per cent. Free acidity measures fat breakdown, so a low figure signals fresh, carefully handled fruit.",
     "hook": "Lower acidity, higher grade."
@@ -5928,9 +5928,9 @@
     "question": "Before being marketed under a bird's name, kiwi fruit was sold in New Zealand as the Chinese what?",
     "answer": "Gooseberry",
     "distractors": [
-      "Lychee",
-      "Plum",
-      "Melon"
+      "Blackberry",
+      "Loganberry",
+      "Mulberry"
     ],
     "explanation": "The fruit came from China and was renamed kiwifruit in 1959 to suit export markets.",
     "hook": "Once the Chinese gooseberry."
@@ -6219,12 +6219,12 @@
     "id": "fd_447",
     "category": "food_drink",
     "difficulty": "hard",
-    "question": "Which British magazine launched the World's 50 Best Restaurants list in 2002?",
-    "answer": "Restaurant magazine",
+    "question": "Which London trade title launched the influential World's 50 Best dining list in 2002 as a cheeky one-off feature?",
+    "answer": "Restaurant",
     "distractors": [
-      "Gourmet",
       "Decanter",
-      "Time Out"
+      "Caterer",
+      "Gourmet"
     ],
     "explanation": "The ranking is voted on by a panel of chefs, restaurateurs and critics, and elBulli topped it five times. The list has since been run under the name World's 50 Best.",
     "hook": "Chefs vote, a magazine began it."

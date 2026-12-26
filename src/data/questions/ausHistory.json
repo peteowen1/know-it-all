@@ -3,15 +3,15 @@
     "id": "aus_001",
     "category": "aus_history",
     "difficulty": "easy",
-    "question": "Who served as Australia's first Prime Minister?",
-    "answer": "Edmund Barton",
+    "question": "Australia's first Prime Minister, Edmund Barton, earned the cheeky nickname 'Toby Tosspot' in the Bulletin magazine for his love of long lunches — and later left politics in 1903 to join which newly created institution?",
+    "answer": "The High Court of Australia",
     "distractors": [
-      "Alfred Deakin",
-      "Henry Parkes",
-      "George Reid"
+      "The Reserve Bank board",
+      "The University of Sydney senate",
+      "The Privy Council in London"
     ],
-    "explanation": "Barton led the first federal ministry from 1 January 1901 and left politics in 1903 to become one of the three founding justices of the High Court, where he sat until his death in 1920. Henry Parkes, the usual wrong answer, is the 'Father of Federation' but died in 1896, five years before it happened.",
-    "hook": "Parkes planted the tree; Barton picked the fruit, because Parkes died before Federation arrived."
+    "explanation": "After championing Federation through the 1890s and serving less than three years as prime minister, Barton stepped straight onto the inaugural three-judge High Court bench alongside Samuel Griffith and Richard O'Connor, serving there until his death in 1920.",
+    "hook": "'Toby Tosspot' Edmund Barton went straight from first PM to first High Court bench."
   },
   {
     "id": "aus_002",
@@ -188,9 +188,9 @@
     "question": "Which colony was founded in 1836 as a free settlement with no convict transportation?",
     "answer": "South Australia",
     "distractors": [
+      "New South Wales",
       "Victoria",
-      "Queensland",
-      "Western Australia"
+      "Tasmania"
     ],
     "explanation": "It followed Edward Gibbon Wakefield's 'systematic colonisation' plan, selling land to pay for free migrants' passages. Western Australia was also founded free, in 1829, but asked Britain for convicts in 1850 to fix a labour shortage.",
     "hook": "South Australia never took convicts; Western Australia started free and then asked for them."
@@ -353,15 +353,15 @@
     "id": "aus_026",
     "category": "aus_history",
     "difficulty": "easy",
-    "question": "What is the floral emblem of Australia?",
-    "answer": "The golden wattle",
+    "question": "Australia's green-and-gold national sporting colours — officially proclaimed in 1984 — were inspired directly by the foliage and blossoms of which native tree?",
+    "answer": "Golden wattle",
     "distractors": [
-      "The waratah",
-      "Sturt's desert pea",
-      "The kangaroo paw"
+      "Silver banksia",
+      "Waratah",
+      "Crimson bottlebrush"
     ],
-    "explanation": "Acacia pycnantha was formally proclaimed in 1988 and National Wattle Day is 1 September. The waratah is NSW's emblem, Sturt's desert pea South Australia's and the kangaroo paw Western Australia's, which is why they trip people up.",
-    "hook": "Green and gold are wattle colours: the sporting uniform is a flower."
+    "explanation": "Australian cricketers and Olympians had worn green and gold informally since the 1890s, long before Bob Hawke's government formally declared them the national colours alongside 'Advance Australia Fair' in April 1984. Golden wattle became the official floral emblem four years later.",
+    "hook": "Green leaves and yellow blossoms: golden wattle gave Australia its sporting colours."
   },
   {
     "id": "aus_027",
@@ -370,9 +370,9 @@
     "question": "Which Australian state was originally named Van Diemen's Land?",
     "answer": "Tasmania",
     "distractors": [
+      "South Australia",
       "Victoria",
-      "Western Australia",
-      "Queensland"
+      "New South Wales"
     ],
     "explanation": "Abel Tasman named it in 1642 after Anthony van Diemen, governor-general of the Dutch East Indies. The colony became Tasmania on 1 January 1856, partly to shed the convict stigma after transportation ended in 1853.",
     "hook": "It swapped the Dutch boss's name for the Dutch sailor's name."
@@ -400,7 +400,7 @@
     "distractors": [
       "Five",
       "Six",
-      "Eight"
+      "Nine"
     ],
     "explanation": "The Commonwealth Star sits under the Union Jack, and six of its points stand for the states. A seventh was added in 1908 for the territories. The five stars of the Southern Cross plus the Commonwealth Star make six on the flag in total.",
     "hook": "Six points for the states, plus a seventh for the territories."
@@ -437,15 +437,15 @@
     "id": "aus_032",
     "category": "aus_history",
     "difficulty": "easy",
-    "question": "In which year did Australia adopt decimal currency?",
-    "answer": "1966",
+    "question": "When Australia switched from pounds, shillings and pence to decimal currency on 14 February 1966, Robert Menzies initially wanted the new main unit called what — before public mockery killed the idea?",
+    "answer": "The royal",
     "distractors": [
-      "1959",
-      "1971",
-      "1963"
+      "The austral",
+      "The sovereign",
+      "The boomer"
     ],
-    "explanation": "On 14 February 1966 pounds, shillings and pence gave way to dollars and cents, at two dollars to the pound. Menzies wanted the new unit called the 'royal'; the public mocked it and 'dollar' won.",
-    "hook": "Valentine's Day 1966: the day Australia dumped the pound (and nearly got the 'royal')."
+    "explanation": "Menzies announced 'the royal' in 1963 — with subdivisions like 'florin', 'shilling' and 'crown' — triggering a wave of Australian ridicule ('a couple of royals for a pie?'). Within months Cabinet quietly bowed to public pressure and picked 'the dollar', introduced by the jingle 'Dollar Bill'.",
+    "hook": "Public mockery sank Menzies's 'royal' and gave Australia the dollar in 1966."
   },
   {
     "id": "aus_033",
@@ -806,7 +806,7 @@
     "distractors": [
       "Tasmania",
       "South Australia",
-      "New South Wales"
+      "Queensland"
     ],
     "explanation": "Victoria covers about 227,000 square kilometres, roughly the size of Great Britain and under a tenth of Western Australia. Tasmania is smaller but is an island, which is the trap in the question.",
     "hook": "Smallest on the mainland, second most people: Victoria is Australia's most crowded state."
@@ -1042,9 +1042,9 @@
     "question": "Which Australian state has only one house of parliament?",
     "answer": "Queensland",
     "distractors": [
-      "Tasmania",
-      "Western Australia",
-      "South Australia"
+      "New South Wales",
+      "Victoria",
+      "Tasmania"
     ],
     "explanation": "Labor abolished Queensland's Legislative Council in 1922 by appointing a 'suicide squad' of members pledged to vote it out of existence. The ACT and NT assemblies are also single-chamber.",
     "hook": "The upper house was stacked with members appointed to vote themselves out."
@@ -1151,11 +1151,11 @@
     "id": "aus_083",
     "category": "aus_history",
     "difficulty": "medium",
-    "question": "In which building was the first federal Parliament opened on 9 May 1901?",
-    "answer": "The Royal Exhibition Building",
+    "question": "Inside which grand Melbourne landmark did the Duke of Cornwall and York open Australia's first federal Parliament on 9 May 1901?",
+    "answer": "Royal Exhibition Building",
     "distractors": [
-      "Sydney Town Hall",
       "Melbourne Town Hall",
+      "Parliament House, Melbourne",
       "Government House, Melbourne"
     ],
     "explanation": "It was the only hall that could hold the 12,000 guests for the opening by the Duke of Cornwall and York, later George V. Tom Roberts painted the scene, known as 'The Big Picture', and the building is now UNESCO World Heritage listed.",
@@ -1238,9 +1238,9 @@
     "question": "Which state uses the Hare-Clark proportional system to elect its lower house?",
     "answer": "Tasmania",
     "distractors": [
-      "South Australia",
-      "Victoria",
-      "Western Australia"
+      "Queensland",
+      "Western Australia",
+      "Victoria"
     ],
     "explanation": "Tasmania's House of Assembly elects several members per electorate, as does the ACT Legislative Assembly, so minor parties and independents win more seats. It is named for Thomas Hare and Tasmanian attorney-general Andrew Inglis Clark.",
     "hook": "Clark was Tasmanian, so his system lives in Tasmania."
@@ -1655,12 +1655,12 @@
     "id": "aus_119",
     "category": "aus_history",
     "difficulty": "hard",
-    "question": "Which 1901 Act required the deportation of most South Sea Islanders working in Queensland?",
-    "answer": "The Pacific Island Labourers Act",
+    "question": "Which 1901 federal statute ordered the deportation of most South Sea cane-cutters working in Queensland?",
+    "answer": "Pacific Island Labourers Act",
     "distractors": [
-      "The Immigration Restriction Act",
-      "The Sugar Bounty Act",
-      "The Contract Immigrants Act"
+      "Immigration Restriction Act",
+      "Post and Telegraph Act",
+      "Contract Immigrants Act"
     ],
     "explanation": "It ended the recruitment of 'Kanakas', many kidnapped by 'blackbirders', after some 62,000 had worked the cane fields. About 7,000 were deported by 1908, and descendants of those who stayed are the Australian South Sea Islanders.",
     "hook": "Two 1901 Acts built White Australia: one kept people out, the other sent them home."
@@ -1865,15 +1865,15 @@
     "id": "aus_134",
     "category": "aus_history",
     "difficulty": "easy",
-    "question": "Which Sydney landmark, designed by Danish architect Jørn Utzon, was opened by Queen Elizabeth II in 1973?",
-    "answer": "The Sydney Opera House",
+    "question": "Which Australian prime minister promised Washington in 1966 that Australia would go 'all the way with LBJ' over the Vietnam War?",
+    "answer": "Harold Holt",
     "distractors": [
-      "The Sydney Town Hall",
-      "The Australia Square tower",
-      "The State Library of NSW"
+      "Robert Menzies",
+      "John Gorton",
+      "William McMahon"
     ],
-    "explanation": "Utzon won the 1957 design competition but resigned in 1966 after rows with the NSW government over costs, and never saw the finished building. The final bill was about $102 million against a first estimate of $7 million, much of it paid by a state lottery.",
-    "hook": "Utzon designed it, quit in 1966, and never came back to see it."
+    "explanation": "Holt used the rhyme at a White House lawn reception in June 1966 while standing beside President Lyndon B. Johnson, borrowing Johnson's own 1964 campaign slogan. Four months later Johnson became the first sitting US president to visit Australia.",
+    "hook": "Harold Holt's 1966 White House rhyme: 'All the way with LBJ'."
   },
   {
     "id": "aus_135",
@@ -2159,12 +2159,12 @@
     "id": "aus_155",
     "category": "aus_history",
     "difficulty": "hard",
-    "question": "Which 1804 uprising of Irish convicts in NSW was crushed at a place the rebels called Vinegar Hill?",
-    "answer": "The Castle Hill convict rebellion",
+    "question": "In March 1804 roughly 200 mostly Irish prisoners near Parramatta seized weapons under Philip Cunningham before being routed by the NSW Corps in which short-lived uprising?",
+    "answer": "Castle Hill rebellion",
     "distractors": [
-      "The Rum Rebellion",
-      "The Eureka Stockade",
-      "The Bathurst War"
+      "Rum Rebellion",
+      "Eureka Stockade",
+      "Bathurst War"
     ],
     "explanation": "Several hundred convicts led by Phillip Cunningham rose on 4 March 1804, echoing the Irish rebellion of 1798. Soldiers under Major George Johnston crushed them near Rouse Hill, and nine leaders were hanged.",
     "hook": "Named after the 1798 Irish battle, and lost the same way."
@@ -2286,7 +2286,7 @@
     "category": "aus_history",
     "difficulty": "easy",
     "question": "Which stretcher-bearer became a Gallipoli legend for rescuing wounded men with a donkey?",
-    "answer": "John Simpson Kirkpatrick",
+    "answer": "John Simpson",
     "distractors": [
       "Albert Jacka",
       "Billy Sing",
@@ -3265,12 +3265,12 @@
     "id": "aus_234",
     "category": "aus_history",
     "difficulty": "medium",
-    "question": "Which group of camel handlers, mostly from British India's north-west, carried freight across the outback from the 1860s?",
+    "question": "From the 1860s, which group of outback hauliers — mostly from what is now Pakistan and northern India — ran freight trains of dromedaries across arid Australia?",
     "answer": "Afghan cameleers",
     "distractors": [
       "Persian muleteers",
-      "Turkish caravan drivers",
-      "Egyptian camel traders"
+      "Turkish drovers",
+      "Syrian hawkers"
     ],
     "explanation": "Most came from what is now Pakistan and Afghanistan, and they hauled supplies to stations, mines and telegraph lines. Their camels were later let loose when trucks and railways arrived, and the descendants are the wild herds of today.",
     "hook": "Camels, cameleers and a railway nickname that still carries their name."
@@ -3450,9 +3450,9 @@
     "question": "In which state was the Welcome Stranger, the largest alluvial gold nugget ever found, unearthed in 1869?",
     "answer": "Victoria",
     "distractors": [
+      "Tasmania",
       "Western Australia",
-      "New South Wales",
-      "Queensland"
+      "South Australia"
     ],
     "explanation": "Two Cornish miners, John Deason and Richard Oates, found it at Moliagul, almost on the surface, and had to break it up with a hammer and chisel because it was too big to move whole. It weighed about 72 kilograms, with roughly 2,200 ounces of gold.",
     "hook": "Found nearly at the surface by two miners who had to smash it with a hammer."
@@ -3462,11 +3462,11 @@
     "category": "aus_history",
     "difficulty": "easy",
     "question": "Which constellation's stars appear on the Eureka flag?",
-    "answer": "The Southern Cross",
+    "answer": "Southern Cross",
     "distractors": [
-      "Orion",
       "Scorpius",
-      "Centaurus"
+      "Centaurus",
+      "Sagittarius"
     ],
     "explanation": "The flag shows five white stars arranged as the Southern Cross on a blue field, and was sewn in Ballarat in 1854. The Southern Cross was already a symbol of the colonies, and it later appeared on the Australian national flag as well.",
     "hook": "The same five stars a digger saw overhead, stitched to a flag."
@@ -4108,7 +4108,7 @@
     "question": "Which Queensland One Nation senator was ruled ineligible by the High Court in October 2017 because he held British citizenship by descent?",
     "answer": "Malcolm Roberts",
     "distractors": [
-      "Pauline Hanson",
+      "Rod Culleton",
       "Brian Burston",
       "Peter Georgiou"
     ],
@@ -4343,15 +4343,15 @@
     "id": "aus_311",
     "category": "aus_history",
     "difficulty": "medium",
-    "question": "Bob Brown first rose to national prominence campaigning to save which Tasmanian river from being dammed in 1982-83?",
-    "answer": "Franklin River",
+    "question": "In 1970 Leonard Casley declared his Western Australian wheat farm an independent 'principality' in protest over state wheat quotas, minting its own stamps and coins. What did he name it?",
+    "answer": "Hutt River",
     "distractors": [
-      "Derwent River",
-      "Tamar River",
-      "Huon River"
+      "Swan Valley",
+      "Murchison Flats",
+      "Kalgoorlie Free State"
     ],
-    "explanation": "The Franklin Dam blockades saw more than 1,000 people arrested, including Brown, and Hawke's government blocked the dam, a decision upheld by the High Court in 1983. Brown later became the first leader of the Australian Greens in 2005.",
-    "hook": "Save the Franklin: the blockade that grew the Greens."
+    "explanation": "Leonard Casley styled himself Prince Leonard of the Principality of Hutt River, north of Geraldton, issuing passports to thousands of curious tourists over fifty years. His son finally dissolved the micronation in 2020 to settle a multimillion-dollar ATO tax bill.",
+    "hook": "Prince Leonard's 50-year wheat-quota protest: the Principality of Hutt River."
   },
   {
     "id": "aus_312",
@@ -4833,12 +4833,12 @@
     "id": "aus_346",
     "category": "aus_history",
     "difficulty": "hard",
-    "question": "After the Port Arthur massacre, the Howard government paid for its national firearms buyback with a one-off rise in which levy?",
-    "answer": "The Medicare levy",
+    "question": "After the 1996 Port Arthur massacre, how did the Howard government fund Australia's national firearms buyback?",
+    "answer": "A one-off rise in the Medicare levy",
     "distractors": [
-      "The fuel excise",
-      "The wholesale sales tax",
-      "The luxury car tax"
+      "A temporary surcharge on fuel excise",
+      "A national lottery run by the states",
+      "A one-off tariff on imported cars"
     ],
     "explanation": "The 1996-97 increase of 0.2 percentage points raised several hundred million dollars to compensate owners who surrendered prohibited semi-automatic and pump-action guns. More than 600,000 firearms were handed in and destroyed.",
     "hook": "A one-off tax tweak bought back more than half a million guns."
@@ -5396,9 +5396,9 @@
     "question": "Which French town did Australian troops retake from the Germans in a night counter-attack on 24-25 April 1918, exactly three years after the Gallipoli landing?",
     "answer": "Villers-Bretonneux",
     "distractors": [
-      "Pozieres",
-      "Bullecourt",
-      "Amiens"
+      "Mont Saint-Quentin",
+      "Passchendaele",
+      "Bullecourt"
     ],
     "explanation": "The Germans had captured it using tanks, and Australian brigades surrounded it in a night attack. The town is now twinned with Robinvale in Victoria, and a school there carries the words 'Do not forget Australia'.",
     "hook": "Anzac Day 1918: the Diggers saved the road to Amiens."

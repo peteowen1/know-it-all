@@ -3,15 +3,15 @@
     "id": "wl_001",
     "category": "world_leaders",
     "difficulty": "easy",
-    "question": "Who was the first President of the United States?",
-    "answer": "George Washington",
+    "question": "George Washington famously had false teeth, yet despite the enduring playground myth they were NEVER made of wood. What unnerving combination of materials were his dentures actually built from?",
+    "answer": "Ivory, metal springs, animal teeth and real human teeth",
     "distractors": [
-      "John Adams",
-      "Thomas Jefferson",
-      "Benjamin Franklin"
+      "Carved porcelain baked in French kilns and held with silver wire",
+      "Polished whalebone fitted over vulcanised rubber gums",
+      "Hammered pewter plates lined with beeswax cushions"
     ],
-    "explanation": "Washington served two terms from 1789 to 1797 and then stepped down, setting a two-term custom that held until Franklin D. Roosevelt broke it. Franklin, often mistaken for a president, never held the office.",
-    "hook": "First in war, first in peace, and first on the list of presidents."
+    "explanation": "Preserved at Mount Vernon, Washington's painful brass-spring dentures used hippopotamus ivory, cow and horse teeth, and human teeth — including ones purchased from enslaved people at his plantation. Stained ivory probably sparked the wooden-teeth myth.",
+    "hook": "Not wood: Washington's spring-loaded dentures used ivory, metal and real teeth."
   },
   {
     "id": "wl_002",
@@ -101,15 +101,15 @@
     "id": "wl_008",
     "category": "world_leaders",
     "difficulty": "easy",
-    "question": "Who became the first African-American President of the United States in 2009?",
+    "question": "Which future US president spent four childhood years attending primary school in Jakarta, Indonesia, before moving back to Hawaii to live with his grandparents?",
     "answer": "Barack Obama",
     "distractors": [
-      "Colin Powell",
-      "Jesse Jackson",
-      "Kamala Harris"
+      "Bill Clinton",
+      "Joe Biden",
+      "Jimmy Carter"
     ],
-    "explanation": "Obama was the 44th president, serving two terms to 2017, and was born in Honolulu. He was awarded the Nobel Peace Prize in his first year in office.",
-    "hook": "The 44th president was born in the 50th state."
+    "explanation": "Living in Menteng, Jakarta from ages six to ten with his mother Ann Dunham and Indonesian stepfather Lolo Soetoro, young Barry learned conversational Indonesian and ate bakso from street carts — memories he recalled warmly during his 2010 presidential return.",
+    "hook": "Primary school in Jakarta, high school in Honolulu: Barack Obama."
   },
   {
     "id": "wl_009",
@@ -213,15 +213,15 @@
     "id": "wl_016",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "What number president was Abraham Lincoln?",
-    "answer": "16th",
+    "question": "Before entering politics, which future US president was a formidable frontier wrestler who lost only once in roughly 300 bouts and is enshrined in the National Wrestling Hall of Fame?",
+    "answer": "Abraham Lincoln",
     "distractors": [
-      "15th",
-      "17th",
-      "18th"
+      "Theodore Roosevelt",
+      "Andrew Jackson",
+      "Ulysses S. Grant"
     ],
-    "explanation": "Lincoln was the first Republican president, succeeding James Buchanan in 1861. At 193 cm (6 ft 4 in) he is also the tallest president.",
-    "hook": "Sweet sixteen: the tallest president."
+    "explanation": "At 1.93 metres tall with long, powerful arms, young Lincoln became a local legend in New Salem, Illinois after subduing tough gang leader Jack Armstrong. Years later he even helped invent a patented device for lifting riverboats over shoals.",
+    "hook": "Honest Abe won ~300 frontier wrestling matches before the White House."
   },
   {
     "id": "wl_017",
@@ -272,9 +272,9 @@
     "question": "How many US presidents have been assassinated?",
     "answer": "Four",
     "distractors": [
+      "Two",
       "Three",
-      "Five",
-      "Six"
+      "Five"
     ],
     "explanation": "Lincoln (1865), Garfield (1881), McKinley (1901) and Kennedy (1963) were killed in office. Reagan survived being shot in 1981, and Donald Trump was wounded at a rally in Butler, Pennsylvania, in 2024.",
     "hook": "Lincoln, Garfield, McKinley: three Republicans killed within 36 years, then Kennedy."
@@ -423,15 +423,15 @@
     "id": "wl_031",
     "category": "world_leaders",
     "difficulty": "easy",
-    "question": "Which English king had six wives?",
-    "answer": "Henry VIII",
+    "question": "Of Henry VIII's six wives, who was the sixth and final queen — famed in the rhyme 'divorced, beheaded, died, divorced, beheaded, survived' — who outlived him and later published books under her own name?",
+    "answer": "Catherine Parr",
     "distractors": [
-      "Henry VII",
-      "Edward VI",
-      "Richard III"
+      "Anne of Cleves",
+      "Jane Seymour",
+      "Catherine Howard"
     ],
-    "explanation": "Henry broke with Rome in 1534 largely to end his marriage to Catherine of Aragon. The fates of the six wives are remembered by the rhyme 'divorced, beheaded, died; divorced, beheaded, survived'.",
-    "hook": "Divorced, beheaded, died; divorced, beheaded, survived."
+    "explanation": "A sharp scholar and the first queen of England to publish under her own name in English, Catherine Parr reconciled Henry with his daughters Mary and Elizabeth and survived a narrow brush with an arrest warrant for heresy.",
+    "hook": "Last of the six: scholarly Catherine Parr outlived Henry VIII."
   },
   {
     "id": "wl_032",
@@ -899,15 +899,15 @@
     "id": "wl_065",
     "category": "world_leaders",
     "difficulty": "easy",
-    "question": "In which city is NATO's headquarters?",
-    "answer": "Brussels",
+    "question": "Where were NATO's headquarters originally located from 1952 until President Charles de Gaulle pulled France out of the alliance's integrated military command in 1966?",
+    "answer": "Paris",
     "distractors": [
-      "The Hague",
-      "Paris",
-      "Luxembourg"
+      "London",
+      "Geneva",
+      "Bonn"
     ],
-    "explanation": "NATO moved from Paris in 1967 after Charles de Gaulle pulled France out of its integrated military command. Brussels is also home to the main EU institutions.",
-    "hook": "De Gaulle showed NATO the door, so it moved to Brussels."
+    "explanation": "When de Gaulle ordered NATO's military infrastructure off French soil, the alliance hurriedly relocated its headquarters from Paris to Brussels in 1967 — where it remains today. France rejoined the military command in 2009.",
+    "hook": "De Gaulle showed NATO the door in 1966, shifting its HQ from Paris to Brussels."
   },
   {
     "id": "wl_066",
@@ -927,15 +927,15 @@
     "id": "wl_067",
     "category": "world_leaders",
     "difficulty": "easy",
-    "question": "Which of these countries is NOT a member of the G7?",
-    "answer": "Australia",
+    "question": "Founded as the 'Library Group' in 1973 and expanding to seven major economies in 1976, the G7 briefly became the G8 from 1997 until 2014 when which country was suspended over its annexation of Crimea?",
+    "answer": "Russia",
     "distractors": [
-      "Canada",
-      "Italy",
-      "Japan"
+      "Turkey",
+      "Brazil",
+      "South Africa"
     ],
-    "explanation": "The G7 is the US, UK, France, Germany, Italy, Japan and Canada, with the EU attending too. Australia belongs to the larger G20.",
-    "hook": "Two in North America, four in Europe, one in Asia, none in Oceania."
+    "explanation": "Russia joined the club of Western industrial democracies plus Japan after the Cold War, but the other seven leaders cancelled the 2014 Sochi summit and reverted to the G7 after Russian forces seized Crimea from Ukraine.",
+    "hook": "Russia's 2014 Crimea annexation turned the G8 right back into the G7."
   },
   {
     "id": "wl_068",
@@ -983,15 +983,15 @@
     "id": "wl_071",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "In which year was NATO founded?",
-    "answer": "1949",
+    "question": "Which iconic Cold War motto, attributed to NATO's first Secretary General Lord Ismay, bluntly summed up the alliance's 1949 purpose as keeping the Russians out, the Americans in, and which country down?",
+    "answer": "Germany",
     "distractors": [
-      "1945",
-      "1955",
-      "1957"
+      "Japan",
+      "Italy",
+      "France"
     ],
-    "explanation": "Twelve nations signed the North Atlantic Treaty in Washington on 4 April 1949. Its Article 5 mutual-defence clause has been invoked only once, after the 9/11 attacks, and the Soviet bloc answered with the Warsaw Pact in 1955.",
-    "hook": "Article 5's only use came 52 years later, after 9/11."
+    "explanation": "Just four years after World War II, Lord Ismay captured Western Europe's dual anxiety in one crisp line. Ironically, West Germany joined NATO itself in 1955 — prompting Moscow to form the rival Warsaw Pact days later.",
+    "hook": "Lord Ismay's 1949 NATO quip: Americans in, Russians out, Germans down."
   },
   {
     "id": "wl_072",
@@ -1725,15 +1725,15 @@
     "id": "wl_124",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "Who became Australia's Governor-General in July 2024?",
-    "answer": "Sam Mostyn",
+    "question": "In 1980 which country elected Vigdís Finnbogadóttir, making her the world's first democratically elected female president?",
+    "answer": "Iceland",
     "distractors": [
-      "Linda Dessau",
-      "Margaret Beazley",
-      "Frances Adamson"
+      "Finland",
+      "Ireland",
+      "Norway"
     ],
-    "explanation": "Mostyn, a businesswoman and former AFL commissioner, succeeded David Hurley. She is the second woman in the role.",
-    "hook": "A former AFL commissioner now lives at Yarralumla."
+    "explanation": "A former Reykjavík theatre director and single mother, Finnbogadóttir won a four-way contest in June 1980 and was re-elected three times, serving sixteen years. She famously said she would never have stood without Iceland's 1975 women's strike.",
+    "hook": "Iceland elected Vigdís Finnbogadóttir in 1980 — the world's first elected female president."
   },
   {
     "id": "wl_125",
@@ -2496,11 +2496,11 @@
     "category": "world_leaders",
     "difficulty": "medium",
     "question": "Alarmed by growing Japanese naval power, Alfred Deakin invited the battle fleet of which country to visit Australia in 1908?",
-    "answer": "The United States",
+    "answer": "United States",
     "distractors": [
-      "France",
+      "Great Britain",
       "Germany",
-      "Italy"
+      "France"
     ],
     "explanation": "Sixteen American battleships, the 'Great White Fleet', visited Sydney, Melbourne and Albany to enormous crowds. Deakin issued the invitation without waiting for approval from London, a bold sign of Australia's growing independence.",
     "hook": "Deakin invited the American fleet without asking London."
@@ -2537,12 +2537,12 @@
     "id": "wl_183",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "Which private industry did Ben Chifley try to nationalise in 1947, a move that fed the Coalition's 1949 victory?",
+    "question": "Which industry did Ben Chifley attempt to nationalise in 1947, triggering a fierce High Court battle that helped hand Robert Menzies victory in 1949?",
     "answer": "The private banks",
     "distractors": [
-      "Steel production",
-      "Telecommunications",
-      "Shipping lines"
+      "The steel mills",
+      "The shipping lines",
+      "The coal mines"
     ],
     "explanation": "The Banking Act 1947 would have put private banks under the Commonwealth Bank. The High Court struck it down in 1948 and the Privy Council upheld that in 1949, while Menzies campaigned against Labor's 'socialism'.",
     "hook": "Chifley wanted the banks and lost the election."
@@ -2803,15 +2803,15 @@
     "id": "wl_202",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "Which international climate treaty did Kevin Rudd ratify as his first official act after being sworn in in December 2007?",
-    "answer": "Kyoto Protocol",
+    "question": "Which world leader survived an estimated hundreds of assassination plots by the CIA, including schemes involving exploding cigars and a poisoned wetsuit?",
+    "answer": "Fidel Castro",
     "distractors": [
-      "Montreal Protocol",
-      "Copenhagen Accord",
-      "Basel Convention"
+      "Muammar Gaddafi",
+      "Patrice Lumumba",
+      "Salvador Allende"
     ],
-    "explanation": "Rudd's move reversed the Howard government's refusal to ratify, leaving the United States as the only major developed country outside the treaty.",
-    "hook": "Day one in office: sign Kyoto."
+    "explanation": "US Senate investigations in 1975 confirmed at least eight CIA plots against the Cuban leader, while Cuban intelligence head Fabián Escalante claimed more than 600 attempts in total. Castro joked that if surviving assassination were an Olympic event, he would win gold.",
+    "hook": "Exploding cigars and a toxic wetsuit: Fidel Castro outlived them all."
   },
   {
     "id": "wl_203",
@@ -2874,7 +2874,7 @@
     "category": "world_leaders",
     "difficulty": "medium",
     "question": "What was Peter Dutton's job before he entered Parliament in 2001?",
-    "answer": "Queensland police officer",
+    "answer": "Police officer",
     "distractors": [
       "Army officer",
       "Solicitor",
@@ -3227,8 +3227,8 @@
     "answer": "Rosemary Follett",
     "distractors": [
       "Kate Carnell",
-      "Trevor Kaine",
-      "Jon Stanhope"
+      "Carmen Lawrence",
+      "Joan Kirner"
     ],
     "explanation": "She led the Labor minority government that followed the first Assembly election for the territory. Carmen Lawrence later became the first state premier in 1990.",
     "hook": "Follett in the capital beat the states to the first woman at the helm."
@@ -3968,9 +3968,9 @@
     "question": "At which 1297 battle did William Wallace and Andrew Moray defeat an English army?",
     "answer": "Stirling Bridge",
     "distractors": [
-      "Falkirk",
-      "Dunbar",
-      "Flodden"
+      "Bannockburn",
+      "Flodden Field",
+      "Culloden Moor"
     ],
     "explanation": "The narrow crossing let the Scots attack the English as they filed over a few at a time. Wallace lost to Edward I at Falkirk the following year, while Moray died of wounds in late 1297.",
     "hook": "Few at a time over a narrow crossing, and the English were cut down."
@@ -4080,9 +4080,9 @@
     "question": "Which Macedonian king built an empire from Greece to India before dying aged 32 in 323 BCE?",
     "answer": "Alexander the Great",
     "distractors": [
-      "Darius III",
-      "Philip II",
-      "Pyrrhus"
+      "Cyrus the Great",
+      "Darius the Great",
+      "Philip of Macedon"
     ],
     "explanation": "Alexander conquered the Persian Empire and Egypt, founding the city of Alexandria, and never lost a major battle. He died in Babylon after a short illness, and his generals carved up the empire between them.",
     "hook": "Undefeated, yet dead at 32 in Babylon."
@@ -4273,7 +4273,7 @@
     "id": "wl_307",
     "category": "world_leaders",
     "difficulty": "hard",
-    "question": "Which founder of the Mauryan Empire, grandfather of Ashoka, overthrew the Nanda dynasty around 321 BCE?",
+    "question": "Which ancient Indian conqueror, grandfather of Ashoka, overthrew the Nanda dynasty around 321 BCE to found the empire that united most of the subcontinent?",
     "answer": "Chandragupta Maurya",
     "distractors": [
       "Bindusara",
@@ -4486,9 +4486,9 @@
     "question": "Which Ottoman sultan led the failed first siege of Vienna in 1529?",
     "answer": "Suleiman the Magnificent",
     "distractors": [
-      "Mehmed II",
-      "Selim I",
-      "Murad IV"
+      "Mehmed the Conqueror",
+      "Selim the Grim",
+      "Bayezid the Thunderbolt"
     ],
     "explanation": "Autumn rains and supply problems forced the Ottoman army to turn back before winter. Suleiman reigned from 1520 to 1566, the empire's peak, and is known in Turkish as 'the Lawgiver'.",
     "hook": "Vienna held; the Magnificent went home."
@@ -4682,9 +4682,9 @@
     "question": "Which Holy Roman Emperor drowned in an Anatolian river in 1190 while leading the Third Crusade?",
     "answer": "Frederick Barbarossa",
     "distractors": [
-      "Frederick II",
-      "Henry VI",
-      "Conrad III"
+      "Richard the Lionheart",
+      "Philip Augustus",
+      "Henry the Lion"
     ],
     "explanation": "The elderly emperor died crossing the Saleph River, and much of his army went home. Legend says he sleeps in a mountain, and the Nazis later named their 1941 invasion of the Soviet Union after him.",
     "hook": "Redbeard drowned, and legend says he only sleeps."
@@ -6278,9 +6278,9 @@
     "question": "Which disease, spread by fleas on rats, caused the Black Death that swept Europe from 1347?",
     "answer": "Bubonic plague",
     "distractors": [
-      "Smallpox",
-      "Cholera",
-      "Typhus"
+      "Yellow fever",
+      "Typhoid fever",
+      "Scarlet fever"
     ],
     "explanation": "The bacterium Yersinia pestis killed an estimated third or more of Europe's people within a few years. Plague returned in waves for centuries, and the 1665 outbreak in London was one of the last big ones.",
     "hook": "Rats carried the fleas, fleas carried the bacteria, and a third of Europe was lost."
@@ -6289,12 +6289,12 @@
     "id": "wl_451",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "Which island did China cede to Britain under the 1842 Treaty of Nanking, ending the First Opium War?",
+    "question": "Which rocky southern Chinese enclave did the Qing dynasty cede to Britain in perpetuity under the 1842 Treaty of Nanking?",
     "answer": "Hong Kong Island",
     "distractors": [
-      "Macau",
-      "Formosa",
-      "Penang"
+      "Macau Peninsula",
+      "Formosa Island",
+      "Penang Island"
     ],
     "explanation": "The war began when China tried to stop the British trade in opium from India. The treaty also opened five ports, including Shanghai, to foreign trade and paid an indemnity to Britain.",
     "hook": "Britain went to war to sell opium, and walked away with a harbour."
@@ -6359,12 +6359,12 @@
     "id": "wl_456",
     "category": "world_leaders",
     "difficulty": "medium",
-    "question": "Which English king was forced by rebel barons to seal Magna Carta at Runnymede in 1215?",
+    "question": "Which English monarch was cornered by rebel barons on the water-meadows of Runnymede in June 1215 and forced to seal Magna Carta?",
     "answer": "King John",
     "distractors": [
-      "Henry III",
-      "Richard I",
-      "Edward I"
+      "King Henry III",
+      "King Richard I",
+      "King Edward I"
     ],
     "explanation": "John, brother of Richard the Lionheart, had lost Normandy and taxed heavily. The charter promised that even the king was subject to law, though the pope annulled it within weeks and it was reissued under his son.",
     "hook": "Bad king John signed away his absolute power, then wriggled free for a time."
@@ -6504,7 +6504,7 @@
     "distractors": [
       "Wilhelm I of Germany",
       "Alexander III of Russia",
-      "Queen Victoria"
+      "Franz Joseph I of Austria"
     ],
     "explanation": "The Berlin Conference of 1884 to 1885 recognised his claim, and he ran the territory as a private enterprise. Brutal rubber collection drew an international outcry, and the Belgian state took over in 1908.",
     "hook": "A king owned a territory more than four times the size of Spain for himself."

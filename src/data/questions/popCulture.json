@@ -31,15 +31,15 @@
     "id": "pop_003",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which fictional spy is designated 007?",
-    "answer": "James Bond",
+    "question": "Ian Fleming named his suave MI6 spy James Bond after a real-life American expert in which distinctly un-glamorous field?",
+    "answer": "Ornithology",
     "distractors": [
-      "Jason Bourne",
-      "George Smiley",
-      "Harry Palmer"
+      "Numismatics",
+      "Horticulture",
+      "Cartography"
     ],
-    "explanation": "Ian Fleming borrowed the name from an American ornithologist whose field guide, Birds of the West Indies, sat on his desk at his Jamaican home, Goldeneye. The 'double-O' prefix means a licence to kill.",
-    "hook": "The world's most famous spy is named after a birdwatcher."
+    "explanation": "Looking for the dullest, plainest name imaginable while writing Casino Royale in Jamaica in 1952, Fleming spotted Birds of the West Indies on his shelf — written by Philadelphia bird expert James Bond.",
+    "hook": "007 got his 'dullest name imaginable' from bird-book author James Bond."
   },
   {
     "id": "pop_004",
@@ -101,15 +101,15 @@
     "id": "pop_008",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which musician was known as the King of Pop?",
-    "answer": "Michael Jackson",
+    "question": "Before Michael Jackson began billing himself as the 'King of Pop', which Hollywood screen legend originally coined the nickname while introducing him at a 1989 awards show?",
+    "answer": "Elizabeth Taylor",
     "distractors": [
-      "Elvis Presley",
-      "Prince",
-      "James Brown"
+      "Diana Ross",
+      "Barbra Streisand",
+      "Liza Minnelli"
     ],
-    "explanation": "Elvis Presley was the King of Rock and Roll and James Brown the Godfather of Soul. Jackson's Thriller (1982) is generally cited as the best-selling album of all time.",
-    "hook": "Elvis is the King, Jackson the King of Pop, Brown the Godfather of Soul."
+    "explanation": "Handing Jackson a Heritage Award at the Soul Train Awards in 1989, his close friend Elizabeth Taylor called him 'the true king of pop, rock and soul'. Jackson's publicists promptly trimmed it to 'King of Pop' and asked broadcasters to use it.",
+    "hook": "Close friend Elizabeth Taylor crowned Michael Jackson 'King of Pop' in 1989."
   },
   {
     "id": "pop_009",
@@ -157,15 +157,15 @@
     "id": "pop_012",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which film franchise features the character Darth Vader?",
-    "answer": "Star Wars",
+    "question": "When Star Wars filmed in 1976, British bodybuilder David Prowse wore Darth Vader's black armour on set, while which baritone actor dubbed the booming voice later?",
+    "answer": "James Earl Jones",
     "distractors": [
-      "Star Trek",
-      "Dune",
-      "Battlestar Galactica"
+      "Orson Welles",
+      "Christopher Lee",
+      "Morgan Freeman"
     ],
-    "explanation": "Bodybuilder David Prowse wore the suit and James Earl Jones supplied the voice. Prowse was given a dummy line on set, so he only learned 'I am your father' when he watched The Empire Strikes Back.",
-    "hook": "The man in the suit found out Vader's secret along with the audience."
+    "explanation": "Because Prowse spoke with a soft West Country accent — earning the set nickname 'Darth Farmer' — George Lucas hired James Earl Jones for $7,000 and an uncredited voiceover in the original 1977 release.",
+    "hook": "David Prowse wore the suit, James Earl Jones brought Darth Vader's thunder."
   },
   {
     "id": "pop_013",
@@ -255,15 +255,15 @@
     "id": "pop_019",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which singer released the album 21 in 2011?",
-    "answer": "Adele",
+    "question": "British singer Adele follows a strict personal naming rule for her studio albums — 19, 21, 25 and 30 — based on what milestone?",
+    "answer": "Her age when she began writing the songs for each record",
     "distractors": [
-      "Amy Winehouse",
-      "Duffy",
-      "Florence Welch"
+      "The number of songs recorded during each studio session",
+      "The London bus route numbers passing her childhood home",
+      "The day of the month each album was mixed"
     ],
-    "explanation": "Named for her age when she wrote it, 21 won six Grammys including Album of the Year and was the world's best-selling album in both 2011 and 2012. Her other albums are 19, 25 and 30.",
-    "hook": "Her albums are named after her age: 19, 21, 25, 30."
+    "explanation": "Each record acts as a diary snapshot of that chapter in her life: 21, written after a painful breakup, became the best-selling album of the twenty-first century worldwide.",
+    "hook": "19, 21, 25, 30: Adele titles every album by her age when writing it."
   },
   {
     "id": "pop_020",
@@ -339,29 +339,29 @@
     "id": "pop_025",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which band recorded 'Bohemian Rhapsody'?",
-    "answer": "Queen",
+    "question": "Before Queen recorded 'Bohemian Rhapsody' in 1975, record executives begged them to trim it because at nearly six minutes it was twice standard radio length — which UK DJ defied them by playing it 14 times in one weekend?",
+    "answer": "Kenny Everett",
     "distractors": [
-      "The Beatles",
-      "Fleetwood Mac",
-      "Genesis"
+      "John Peel",
+      "Terry Wogan",
+      "Tony Blackburn"
     ],
-    "explanation": "At almost six minutes with no chorus, the record company thought it far too long for radio. London DJ Kenny Everett played it anyway, and it spent nine weeks at number one in Britain in 1975.",
-    "hook": "Too long and no chorus, and it was a hit because a DJ ignored the rules."
+    "explanation": "Freddie Mercury slipped his friend Everett a copy on Capital Radio with a wink 'not to play it', and Everett aired it fourteen times in two days, triggering a phone-in frenzy that forced EMI to release the uncut single.",
+    "hook": "DJ Kenny Everett broke radio rules 14 times in a weekend to launch Bohemian Rhapsody."
   },
   {
     "id": "pop_026",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which streaming service produced the series The Crown?",
-    "answer": "Netflix",
+    "question": "Before becoming a global streaming giant, how did Netflix begin business in 1997 in Scotts Valley, California?",
+    "answer": "Mailing rental DVDs in red envelopes",
     "distractors": [
-      "Amazon Prime Video",
-      "Disney+",
-      "Apple TV+"
+      "Selling second-hand VHS tapes on eBay",
+      "Operating automated cinema ticket kiosks",
+      "Licensing cable reruns to hotel TV networks"
     ],
-    "explanation": "Peter Morgan's drama ran from 2016 to 2023 and recast its main roles every two seasons as the royals aged. Claire Foy, Olivia Colman and Imelda Staunton played the Queen, and Australian Elizabeth Debicki played Diana.",
-    "hook": "Three Queens in six seasons: Foy, Colman, Staunton."
+    "explanation": "Co-founders Marc Randolph and Reed Hastings tested whether a DVD would survive the US Postal Service by mailing a Patsy Cline CD in a greeting card envelope. It arrived intact, and their red mailers ran for 25 years until 2023.",
+    "hook": "A Patsy Cline CD mailed in an envelope launched Netflix's red DVD era."
   },
   {
     "id": "pop_027",
@@ -395,15 +395,15 @@
     "id": "pop_029",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which musical features the song 'Defying Gravity'?",
-    "answer": "Wicked",
+    "question": "The hit Broadway musical Wicked reimagines L. Frank Baum's Wizard of Oz from the point of view of the Wicked Witch of the West — what name did Gregory Maguire invent for her, playing on Baum's initials L.F.B.?",
+    "answer": "Elphaba",
     "distractors": [
-      "Hamilton",
-      "Les Misérables",
-      "Chicago"
+      "Glinda",
+      "Nessarose",
+      "Morrible"
     ],
-    "explanation": "Based on Gregory Maguire's novel, it retells The Wizard of Oz from the Wicked Witch's side and opened on Broadway in 2003. The film version was split in two: Wicked (2024) and Wicked: For Good (2025), starring Cynthia Erivo and Ariana Grande.",
-    "hook": "It is The Wizard of Oz told by the witch, who turns out not to be wicked."
+    "explanation": "Say L-F-B aloud quickly and you hear 'El-pha-ba'. Maguire's 1995 novel turned the green-skinned villain into a misunderstood activist, and Stephen Schwartz's 2003 musical made 'Defying Gravity' a theatre anthem.",
+    "hook": "Say Baum's initials L-F-B fast and you get Wicked's heroine: Elphaba."
   },
   {
     "id": "pop_030",
@@ -423,15 +423,15 @@
     "id": "pop_031",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which film features a young wizard attending Hogwarts?",
-    "answer": "Harry Potter and the Philosopher's Stone",
+    "question": "When Warner Bros adapted Harry Potter and the Philosopher's Stone for American cinemas in 2001, actors had to film key dialogue scenes twice to swap 'Philosopher's' for which US title word?",
+    "answer": "Sorcerer's",
     "distractors": [
-      "Percy Jackson and the Lightning Thief",
-      "The Chronicles of Narnia",
-      "The Golden Compass"
+      "Wizard's",
+      "Alchemist's",
+      "Magician's"
     ],
-    "explanation": "The American release was renamed Harry Potter and the Sorcerer's Stone, so scenes naming the stone were shot twice. The eight films ran from 2001 to 2011, and HBO is now adapting the books as a series.",
-    "hook": "Every 'Philosopher's Stone' line was filmed twice, once for America."
+    "explanation": "US publisher Scholastic had retitled the first novel Harry Potter and the Sorcerer's Stone, worrying American kids would find 'philosopher' too stuffy — forcing child stars to shoot alternate takes saying both words.",
+    "hook": "American editions swapped Philosopher's for Sorcerer's — forcing double film takes."
   },
   {
     "id": "pop_032",
@@ -535,15 +535,15 @@
     "id": "pop_039",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which television series features the character Walter White?",
-    "answer": "Breaking Bad",
+    "question": "In Breaking Bad, high-school chemistry teacher Walter White takes his feared cartel alias from the German Nobel laureate famous for the Uncertainty Principle. What alias does he choose?",
+    "answer": "Heisenberg",
     "distractors": [
-      "The Sopranos",
-      "The Wire",
-      "Ozark"
+      "Schrödinger",
+      "Oppenheimer",
+      "Planck"
     ],
-    "explanation": "Creator Vince Gilligan pitched it as turning Mr Chips into Scarface: a chemistry teacher becomes a drug lord. The spin-off Better Call Saul, about lawyer Saul Goodman, ran for six seasons.",
-    "hook": "The pitch in one line: Mr Chips becomes Scarface."
+    "explanation": "The choice neatly mirrors Walter's double life: like Werner Heisenberg's quantum particles, the more closely his DEA brother-in-law Hank looks at his location, the harder it is to pin down who he really is.",
+    "hook": "Quantum uncertainty in a pork-pie hat: Walter White becomes Heisenberg."
   },
   {
     "id": "pop_040",
@@ -619,15 +619,15 @@
     "id": "pop_045",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which musician wrote and performed 'Purple Rain'?",
-    "answer": "Prince",
+    "question": "In 1993, locked in a bitter contract war with Warner Bros over master recordings, Prince famously replaced his stage name with what?",
+    "answer": "An unpronounceable glyph blending male and female symbols",
     "distractors": [
-      "Jimi Hendrix",
-      "Lenny Kravitz",
-      "Rick James"
+      "The single word 'Slave' painted on his cheek",
+      "His birth name Roger Nelson",
+      "A blank black square on album sleeves"
     ],
-    "explanation": "The song and its 1984 film won Prince an Oscar for Best Original Song Score. He played most instruments on his records himself, and in 1993 he changed his name to an unpronounceable symbol during a fight with Warner Bros.",
-    "hook": "He became a symbol to escape his record contract."
+    "explanation": "Because journalists had no way to type the 'Love Symbol', Warner Bros mailed floppy disks containing a custom font to newsrooms, and broadcasters resorted to calling him 'The Artist Formerly Known as Prince' until 2000.",
+    "hook": "Newsrooms needed a floppy disk font just to print Prince's Love Symbol."
   },
   {
     "id": "pop_046",
@@ -787,15 +787,15 @@
     "id": "pop_057",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which band released 'Stairway to Heaven'?",
-    "answer": "Led Zeppelin",
+    "question": "Despite being one of classic rock's most played radio anthems of all time, Led Zeppelin's 1971 epic 'Stairway to Heaven' never topped the US or UK singles charts for what simple reason?",
+    "answer": "The band refused to release it as a commercial single",
     "distractors": [
-      "Deep Purple",
-      "Black Sabbath",
-      "The Eagles"
+      "Radio stations banned it over alleged backmasking lyrics",
+      "A copyright lawsuit froze its chart eligibility for a decade",
+      "Its eight-minute length exceeded Billboard's single cutoff"
     ],
-    "explanation": "It appeared on their untitled fourth album in 1971 and was never released as a single in Britain or America. A US jury decided in 2016 that its opening did not copy Spirit's 'Taurus', and an appeals court upheld that in 2020.",
-    "hook": "Rock radio's most famous song was never a single."
+    "explanation": "Manager Peter Grant insisted fans buy the entire untitled fourth album (Led Zeppelin IV) rather than cherry-pick singles — a gambit that helped make it one of the biggest-selling LPs in history.",
+    "hook": "No single release, massive LP sales: Led Zeppelin kept Stairway to Heaven album-only."
   },
   {
     "id": "pop_058",
@@ -955,15 +955,15 @@
     "id": "pop_069",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which animation studio produced Toy Story?",
-    "answer": "Pixar",
+    "question": "Before Toy Story made cinema history in 1995 as the first wholly computer-animated feature, which tech co-founder had bought Pixar from George Lucas for $5 million in 1986?",
+    "answer": "Steve Jobs",
     "distractors": [
-      "DreamWorks",
-      "Studio Ghibli",
-      "Illumination"
+      "Bill Gates",
+      "Paul Allen",
+      "Larry Ellison"
     ],
-    "explanation": "Toy Story (1995) was the first fully computer-animated feature. Steve Jobs bought Pixar's forerunner from George Lucas in 1986 for about ten million dollars and sold it to Disney in 2006 for about 7.4 billion.",
-    "hook": "Ten million from George Lucas, 7.4 billion from Disney."
+    "explanation": "Freshly ousted from Apple, Jobs funded Pixar's Graphics Group through nearly a decade of heavy losses before Toy Story exploded at the box office and Pixar's IPO made him a billionaire overnight.",
+    "hook": "Steve Jobs bought Pixar from George Lucas in 1986 and funded Toy Story."
   },
   {
     "id": "pop_070",
@@ -1039,15 +1039,15 @@
     "id": "pop_075",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which film franchise features the Millennium Falcon?",
-    "answer": "Star Wars",
+    "question": "Which 1994 Quentin Tarantino crime film won the Palme d'Or at Cannes and revived John Travolta's stalled career?",
+    "answer": "Pulp Fiction",
     "distractors": [
-      "Star Trek",
-      "Guardians of the Galaxy",
-      "Firefly"
+      "Reservoir Dogs",
+      "Jackie Brown",
+      "True Romance"
     ],
-    "explanation": "The original design looked too much like the Eagle from the British series Space: 1999, so it was redesigned into the familiar flying saucer shape. The first design was kept and became Princess Leia's ship, the Tantive IV.",
-    "hook": "Han Solo's ship was redesigned to avoid copying a British TV show."
+    "explanation": "Shot for roughly $8 million, Pulp Fiction intertwined three Los Angeles crime stories out of chronological order and turned a $5 milkshake and a Twist contest into cinema folklore. Travolta earned an Oscar nomination after years of box-office flops.",
+    "hook": "Pulp Fiction won Cannes in 1994 and put Travolta back on the dance floor."
   },
   {
     "id": "pop_076",
@@ -1543,15 +1543,15 @@
     "id": "pop_111",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which film introduced the character Indiana Jones?",
-    "answer": "Raiders of the Lost Ark",
+    "question": "In Raiders of the Lost Ark, Harrison Ford's famous gag of casually shooting a flashy swordsman in Cairo was improvised on set for what very un-cinematic reason?",
+    "answer": "Ford had severe dysentery and was too sick to film the planned whip fight",
     "distractors": [
-      "Indiana Jones and the Temple of Doom",
-      "Indiana Jones and the Last Crusade",
-      "Romancing the Stone"
+      "The stunt swordsman broke his ankle during the morning rehearsal",
+      "The studio ran out of blank film stock before sunset",
+      "The prop whip snapped during the first take"
     ],
-    "explanation": "In the 1981 film, a long whip-versus-sword fight was replaced by Indy simply shooting the swordsman, because Harrison Ford had dysentery. Temple of Doom (1984) is actually a prequel, set a year earlier.",
-    "hook": "The film's best gag happened because the star was too sick to fight."
+    "explanation": "Nearly the entire crew caught food poisoning in Tunisia — Spielberg avoided it by eating tinned SpaghettiOs brought from home — so Ford suggested just pulling his revolver, turning a three-day sword choreography into an all-time comedy beat.",
+    "hook": "Dysentery in Tunisia turned a three-day Indy whip fight into one quick gunshot."
   },
   {
     "id": "pop_112",
@@ -2668,7 +2668,7 @@
     "distractors": [
       "Two",
       "Four",
-      "Five"
+      "Six"
     ],
     "explanation": "He played RAF Group Captain Mandrake, President Muffley and the title character. He was also cast as bomber pilot Major Kong, but an injury kept him off the set, and Slim Pickens took over, famously riding the bomb.",
     "hook": "Sellers played three, and an injury cost him a fourth."
@@ -2677,11 +2677,11 @@
     "id": "pop_192",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which 1960 Hollywood Western was a remake of Akira Kurosawa's Seven Samurai?",
+    "question": "Which 1960 Hollywood Western transposed Akira Kurosawa's 1954 samurai masterpiece to a Mexican village threatened by bandits?",
     "answer": "The Magnificent Seven",
     "distractors": [
-      "Rio Bravo",
-      "Stagecoach",
+      "The Wild Bunch",
+      "High Noon",
       "Gunfight at the O.K. Corral"
     ],
     "explanation": "Yul Brynner led a cast that included Steve McQueen, Charles Bronson and James Coburn. The film turned Kurosawa's samurai into gunslingers in the American West.",
@@ -2806,9 +2806,9 @@
     "question": "Which Hollywood costume designer won eight Academy Awards, the most of any woman in Oscar history?",
     "answer": "Edith Head",
     "distractors": [
-      "Adrian",
       "Irene Sharaff",
-      "Orry-Kelly"
+      "Colleen Atwood",
+      "Milena Canonero"
     ],
     "explanation": "She worked at Paramount for decades and dressed stars such as Grace Kelly and Elizabeth Taylor. Her signature round glasses and severe fringe are said to be the model for Edna Mode in The Incredibles.",
     "hook": "Eight Oscars and the inspiration for Edna Mode."
@@ -4021,12 +4021,12 @@
     "id": "pop_290",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "The Logie awards, Australia's TV Week prizes, are named after which early television pioneer?",
+    "question": "Which Scottish engineer demonstrated the world's first working mechanical television system in London in 1926 — and later gave his middle name to Australia's top TV awards?",
     "answer": "John Logie Baird",
     "distractors": [
       "Philo Farnsworth",
       "Vladimir Zworykin",
-      "Paul Nipkow"
+      "Guglielmo Marconi"
     ],
     "explanation": "The awards began in 1959 and the top prize, the Gold Logie, was added the following year. The awards are named after John Logie Baird, a Scot who gave the first public demonstration of a working television system in London in 1926.",
     "hook": "The statuette honours the man who first showed television publicly."
@@ -4245,8 +4245,8 @@
     "id": "pop_306",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which production company is behind Utopia, The Late Show and Thank God You're Here?",
-    "answer": "Working Dog Productions",
+    "question": "Which Melbourne comedy outfit created Utopia, Frontline, The Castle and Thank God You're Here?",
+    "answer": "Working Dog",
     "distractors": [
       "Southern Star",
       "Grundy Television",
@@ -4655,8 +4655,8 @@
     "answer": "Connie Booth",
     "distractors": [
       "Prunella Scales",
-      "Andrew Sachs",
-      "Ballard Berkeley"
+      "Penelope Keith",
+      "Pauline Collins"
     ],
     "explanation": "Booth and Cleese were married when they wrote the show. Fawlty Towers ran for only twelve episodes in total across its two series, and the tight construction of the scripts is often credited to the care they took over each one.",
     "hook": "Twelve episodes, co-written by the woman who played the chambermaid."
@@ -4780,8 +4780,8 @@
     "question": "Which band's main songwriting partnership was Mick Jagger and Keith Richards?",
     "answer": "The Rolling Stones",
     "distractors": [
-      "The Kinks",
-      "The Who",
+      "The Small Faces",
+      "The Yardbirds",
       "The Animals"
     ],
     "explanation": "The band was founded in London in 1962 by Brian Jones, who chose the name from a Muddy Waters song, 'Rollin' Stone'. Jagger and Richards were reportedly locked in a kitchen by their manager until they wrote their first song.",
@@ -5029,12 +5029,12 @@
     "id": "pop_362",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which song was the first music video shown on MTV when the channel launched on 1 August 1981?",
+    "question": "At 12:01 am on 1 August 1981, which prophetic synth-pop hit by The Buggles became the very first clip broadcast on MTV?",
     "answer": "Video Killed the Radio Star",
     "distractors": [
       "Hungry Like the Wolf",
       "Don't You Want Me",
-      "Girls on Film"
+      "Ashes to Ashes"
     ],
     "explanation": "It was recorded by the Buggles, a duo of Trevor Horn and Geoff Downes, and released in 1979. Horn and Downes briefly joined the band Yes soon after.",
     "hook": "MTV opened by announcing its own arrival."
@@ -5256,9 +5256,9 @@
     "question": "Which song by Billie Eilish, written for the film Barbie, won the Oscar for Best Original Song at the 2024 ceremony?",
     "answer": "What Was I Made For?",
     "distractors": [
-      "Bad Guy",
-      "Lovely",
-      "Happier Than Ever"
+      "Happier Than Ever",
+      "No Time to Die",
+      "Everything I Wanted"
     ],
     "explanation": "Eilish wrote it with her brother Finneas O'Connell. It was her second Oscar, after No Time to Die in 2022.",
     "hook": "A sibling duo's second Oscar in two years."
@@ -5340,9 +5340,9 @@
     "question": "In which country was rapper Nicki Minaj born?",
     "answer": "Trinidad and Tobago",
     "distractors": [
-      "Jamaica",
-      "Barbados",
-      "Haiti"
+      "Saint Lucia",
+      "Antigua and Barbuda",
+      "Dominican Republic"
     ],
     "explanation": "She was born in Saint James, Port of Spain, and moved to Queens, New York, at the age of five. Her Caribbean heritage shaped her accent work and her early mixtape persona.",
     "hook": "Port of Spain to Queens at age five."
@@ -5393,15 +5393,15 @@
     "id": "pop_389",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which Lady Gaga song from A Star Is Born won the Oscar for Best Original Song at the 2019 ceremony?",
-    "answer": "Shallow",
+    "question": "Lady Gaga's 2018 Oscar-winning hit 'Shallow' from A Star Is Born was co-written with Mark Ronson and featured a live duet with which actor, who also directed the film?",
+    "answer": "Bradley Cooper",
     "distractors": [
-      "Always Remember Us This Way",
-      "I'll Never Love Again",
-      "Born This Way"
+      "Ryan Gosling",
+      "Jake Gyllenhaal",
+      "Hugh Jackman"
     ],
-    "explanation": "She co-wrote and performed it with Bradley Cooper. The song also won Grammys for Best Pop Duo/Group Performance and Best Song Written for Visual Media.",
-    "hook": "A duet with Bradley Cooper that went deep."
+    "explanation": "Cooper spent eighteen months taking vocal and guitar lessons to sing live on camera alongside Gaga — and their intimate, unscripted piano performance at the 2019 Oscars became one of the ceremony's most replayed moments.",
+    "hook": "Bradley Cooper directed A Star Is Born and sang 'Shallow' live with Gaga."
   },
   {
     "id": "pop_390",
@@ -5747,8 +5747,8 @@
     "answer": "Hunters & Collectors",
     "distractors": [
       "Hoodoo Gurus",
-      "Models",
-      "Icehouse"
+      "Australian Crawl",
+      "Midnight Oil"
     ],
     "explanation": "The song appeared on their 1986 album Human Frailty and became a wedding and funeral favourite. Seymour's brother Nick was the bassist in Crowded House.",
     "hook": "Their frontman's brother played bass for Crowded House."
@@ -6079,12 +6079,12 @@
     "id": "pop_438",
     "category": "pop_culture",
     "difficulty": "medium",
-    "question": "Which 2019 game from Melbourne studio House House has players honking and stealing as a mischievous waterbird in a quiet village?",
+    "question": "Which 2019 indie hit from Melbourne studio House House casts players as a relentless honking bird terrorising a sleepy English village?",
     "answer": "Untitled Goose Game",
     "distractors": [
       "Goat Simulator",
-      "Stray",
-      "Little Nightmares"
+      "Cult of the Lamb",
+      "Hollow Knight"
     ],
     "explanation": "House House is a small independent studio based in Melbourne. The game's dynamic piano soundtrack uses Debussy arrangements by Dan Golding, and the goose's honking is central to its humour.",
     "hook": "Melbourne's honking bird has a Debussy soundtrack."
@@ -6180,9 +6180,9 @@
     "question": "Which 2001 Xbox launch title from Bungie introduced armoured super-soldier Master Chief?",
     "answer": "Halo: Combat Evolved",
     "distractors": [
-      "Gears of War",
-      "Perfect Dark",
-      "Doom 3"
+      "Half-Life 2",
+      "System Shock 2",
+      "Deus Ex: Invisible War"
     ],
     "explanation": "The game began life as a Mac game, and Microsoft bought its developer, Bungie, in 2000 and moved the game to the Xbox before release. It is widely credited with making the first Xbox a success by proving console shooters could work with a controller.",
     "hook": "A Mac prototype turned into the Xbox's flagship."
@@ -6331,12 +6331,12 @@
     "id": "pop_456",
     "category": "pop_culture",
     "difficulty": "easy",
-    "question": "Which Rodgers and Hammerstein musical features the songs 'Do-Re-Mi' and 'Edelweiss'?",
+    "question": "Which 1959 Rodgers and Hammerstein stage hit introduced 'My Favorite Things', 'Do-Re-Mi' and 'Edelweiss'?",
     "answer": "The Sound of Music",
     "distractors": [
-      "Oklahoma!",
       "South Pacific",
-      "The King and I"
+      "The King and I",
+      "Carousel"
     ],
     "explanation": "It opened on Broadway in 1959, and 'Edelweiss' was the last song Oscar Hammerstein ever wrote; he died nine months later. The 1965 film with Julie Andrews won the Oscar for Best Picture.",
     "hook": "Hammerstein's final song was a flower, written for the Alps."
@@ -6527,12 +6527,12 @@
     "id": "pop_470",
     "category": "pop_culture",
     "difficulty": "hard",
-    "question": "Which musical about the painter Georges Seurat won the 1985 Pulitzer Prize for Drama?",
+    "question": "Which Stephen Sondheim show, inspired by Seurat's pointillist masterpiece of Parisians lounging on an island, won the 1985 Pulitzer Prize for Drama?",
     "answer": "Sunday in the Park with George",
     "distractors": [
+      "A Funny Thing Happened on the Way to the Forum",
       "Into the Woods",
-      "Company",
-      "Follies"
+      "Sweeney Todd"
     ],
     "explanation": "With music and lyrics by Stephen Sondheim and a book by James Lapine, it imagines the making of Seurat's pointillist painting of a Paris park. Few musicals have won the Pulitzer.",
     "hook": "A show built from dots of paint on a Paris riverbank."

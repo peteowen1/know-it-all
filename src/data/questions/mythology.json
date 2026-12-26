@@ -17,15 +17,15 @@
     "id": "myth_002",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Who was the Greek king of the gods?",
-    "answer": "Zeus",
+    "question": "In Greek myth, how did baby Zeus avoid being swallowed alive like his five older siblings by his paranoid father Cronus?",
+    "answer": "His mother Rhea tricked Cronus into swallowing a stone wrapped in swaddling clothes",
     "distractors": [
-      "Poseidon",
-      "Hades",
-      "Cronus"
+      "Hermes spirited him away in a winged bronze basket to Mount Ida",
+      "Poseidon hid him inside a giant oyster shell at the bottom of the Aegean",
+      "Prometheus disguised him as a golden eagle chick until he grew up"
     ],
-    "explanation": "Zeus overthrew his father Cronus, then drew lots with his brothers: Zeus took the sky, Poseidon the sea and Hades the underworld. His Roman equivalent is Jupiter, and his weapon is the thunderbolt, forged by the Cyclopes.",
-    "hook": "Three brothers split the world like a lottery: sky, sea, underworld. Zeus got the top floor."
+    "explanation": "Hidden in a Cretan cave where warrior Curetes clanged spears to drown out his crying, Zeus grew up, slipped Cronus an emetic potion to make him vomit up his brothers and sisters, and overthrew the Titans.",
+    "hook": "Rhea fed Cronus a swaddled rock so baby Zeus could grow up and topple the Titans."
   },
   {
     "id": "myth_003",
@@ -45,43 +45,43 @@
     "id": "myth_004",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Who was the Roman god of war?",
-    "answer": "Mars",
+    "question": "In Roman mythology, which twin brothers — founders of Rome — were said to have been fathered by the war god Mars and nursed by a she-wolf?",
+    "answer": "Romulus and Remus",
     "distractors": [
-      "Ares",
-      "Janus",
-      "Mercury"
+      "Castor and Pollux",
+      "Hengist and Horsa",
+      "Phobos and Deimos"
     ],
-    "explanation": "Mars was far more honoured in Rome than his Greek counterpart Ares was in Greece: as father of Romulus and Remus he was a divine ancestor of the city. March, the traditional start of the campaigning season, is named after him, and so is the red planet.",
-    "hook": "Ares is the Greek name, Mars the Roman: March to war."
+    "explanation": "Set adrift in a basket on the Tiber by a usurping great-uncle, the twins washed ashore at the foot of the Palatine Hill, where the she-wolf Lupa fed them. Their rivalry ended fatally when Romulus killed Remus over the height of Rome's new walls.",
+    "hook": "Mars's twin sons Romulus and Remus were nursed by the she-wolf Lupa."
   },
   {
     "id": "myth_005",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Which Norse god wields the hammer Mjölnir?",
-    "answer": "Thor",
+    "question": "In Norse myth, why is Thor's mighty hammer Mjölnir famously stuck with an awkwardly short handle?",
+    "answer": "Loki, disguised as a biting fly, stung the dwarf blacksmith's eye mid-forging",
     "distractors": [
-      "Odin",
-      "Loki",
-      "Týr"
+      "Thor snapped half the ash-wood shaft off while wrestling the World Serpent",
+      "Odin shortened it so no giant could grip it with two hands",
+      "The forge fire went out early when Frost Giants flooded Svartalfheim"
     ],
-    "explanation": "Mjölnir was forged by the dwarves Sindri and Brokkr in a contest engineered by Loki, which is why its handle is short: Loki, disguised as a fly, bit Brokkr on the eyelid mid-forging. Thor, son of Odin, also owns iron gloves and a belt of strength, and Thursday is named after him.",
-    "hook": "Thor's day is Thursday; thunder is his hammer striking."
+    "explanation": "Having bet his own head that rival dwarves couldn't out-craft the sons of Ivaldi, Loki transformed into a gadfly to disrupt Brokkr pumping the bellows — ruining the handle's length, though Odin still judged Mjölnir the gods' greatest treasure.",
+    "hook": "Loki-as-gadfly stung the dwarf at the bellows, leaving Thor's Mjölnir short-handled."
   },
   {
     "id": "myth_006",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Who was the Greek goddess of wisdom?",
-    "answer": "Athena",
+    "question": "In the myth of how Athens got its name, what practical gift did Athena conjure to beat Poseidon's salt-water spring and win the city's patronage?",
+    "answer": "The first olive tree",
     "distractors": [
-      "Hera",
-      "Artemis",
-      "Hestia"
+      "A loom of golden thread",
+      "A tame white owl",
+      "A marble aqueduct"
     ],
-    "explanation": "Athena sprang fully armed from the head of Zeus after he swallowed her pregnant mother, Metis. She was also a goddess of war strategy and crafts, her symbol was the owl, and she won Athens by giving the city the olive tree. Her Roman equivalent is Minerva.",
-    "hook": "Born from a head, so of course she is the brains; the owl is her emblem, hence the \"wise old owl\"."
+    "explanation": "Poseidon struck the Acropolis rock with his trident and produced a briny spring (or, in some versions, a warhorse), while Athena planted a fruiting olive tree offering oil, food and timber — and the Athenians wisely voted for olives.",
+    "hook": "Athena beat Poseidon's salty spring with an olive tree to win Athens."
   },
   {
     "id": "myth_007",
@@ -101,15 +101,15 @@
     "id": "myth_008",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Which Greek hero completed twelve labours?",
-    "answer": "Heracles",
+    "question": "For his fifth impossible labour, how did Heracles clean the filthy stables of King Augeas — holding thousands of cattle and uncleaned for thirty years — in a single day?",
+    "answer": "He tore open the walls and diverted two rivers straight through the yards",
     "distractors": [
-      "Perseus",
-      "Jason",
-      "Theseus"
+      "He summoned a gale from Boreas to blow the dung into the sea",
+      "He set the straw alight with fire stolen from Hephaestus's forge",
+      "He tricked Atlas into tilting the valley downhill"
     ],
-    "explanation": "Heracles performed the labours for King Eurystheus as penance after Hera drove him mad and he killed his own children. The first was the Nemean lion, whose invulnerable hide he then wore. The Romans called him Hercules.",
-    "hook": "Hera-cles means \"glory of Hera\", ironic given she hounded him all his life."
+    "explanation": "By rerouting the Alpheus and Peneus rivers, Heracles flushed the stables clean without dirtying his hands — though King Eurystheus later refused to count the labour because Heracles had asked Augeas for a tenth of the herd as pay.",
+    "hook": "No shovel needed: Heracles diverted two rivers to flush the Augean stables."
   },
   {
     "id": "myth_009",
@@ -283,15 +283,15 @@
     "id": "myth_021",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Which Greek hero killed Medusa?",
-    "answer": "Perseus",
+    "question": "How did the Greek hero Perseus behead the snake-haired Gorgon Medusa without being turned to stone by her direct gaze?",
+    "answer": "He watched her reflection in Athena's polished bronze shield",
     "distractors": [
-      "Theseus",
-      "Heracles",
-      "Bellerophon"
+      "He smeared beeswax over his eyes and followed the hissing of her snakes",
+      "He waited until a solar eclipse robbed her stare of its magic",
+      "He threw Hades's cap of darkness over her head first"
     ],
-    "explanation": "Perseus used a polished shield from Athena to avoid Medusa's petrifying gaze and beheaded her while she slept. Pegasus sprang from her neck, and Perseus later used the head to turn the sea monster to stone and rescue Andromeda. Medusa was the only mortal Gorgon.",
-    "hook": "Perseus looked in the mirror, not in the eye."
+    "explanation": "Equipped with Hermes's winged sandals, a curved sickle and Athena's mirror-bright shield, Perseus struck backwards while Medusa slept — and from her severed neck sprang the winged horse Pegasus.",
+    "hook": "Athena's mirror shield saved Perseus from Medusa's stone-cold stare."
   },
   {
     "id": "myth_022",
@@ -367,15 +367,15 @@
     "id": "myth_027",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Which civilisation built Machu Picchu?",
-    "answer": "The Inca",
+    "question": "How did the Inca Empire — which had no written alphabet — keep detailed census figures, tax records and tribute accounts across thousands of kilometres of Andes?",
+    "answer": "On knotted, colour-coded cords called quipu",
     "distractors": [
-      "The Maya",
-      "The Aztec",
-      "The Olmec"
+      "On stamped clay discs strung on llama sinew",
+      "On notched bamboo tallies sealed in wax",
+      "On painted alpaca-hide scrolls read by relay runners"
     ],
-    "explanation": "Machu Picchu was built in the Peruvian Andes around 1450 CE, probably as an estate for the emperor Pachacuti. The Spanish never found it, and it came to world attention through Hiram Bingham in 1911. The Maya and Aztecs were in Mexico and Central America, not South America.",
-    "hook": "Inca = Andes = Peru; Maya and Aztec are the Mexican pair."
+    "explanation": "Using base-10 positional knots tied along cotton or camelid-fibre strings hanging from a main cord, specialist 'quipucamayocs' tracked grain stores, armies and populations — and scholars still debate whether some quipu also encoded stories.",
+    "hook": "No alphabet, just base-10 knotted strings: the Inca quipu."
   },
   {
     "id": "myth_028",
@@ -437,15 +437,15 @@
     "id": "myth_032",
     "category": "mythology",
     "difficulty": "easy",
-    "question": "Which religion was founded by Siddhartha Gautama?",
-    "answer": "Buddhism",
+    "question": "Before attaining enlightenment as the Buddha, Siddhartha Gautama left his father's palace at age 29 after encountering 'the Four Sights' — an old man, a sick man, a corpse, and which fourth figure?",
+    "answer": "A serene wandering ascetic",
     "distractors": [
-      "Hinduism",
-      "Jainism",
-      "Sikhism"
+      "A blind beggar",
+      "A newborn child",
+      "A lotus seller"
     ],
-    "explanation": "Siddhartha was a prince from the Shakya clan, born at Lumbini in modern Nepal. He left his palace after seeing old age, sickness and death, and reached enlightenment under the Bodhi tree at Bodh Gaya. Jainism's great teacher, Mahavira, was his near contemporary.",
-    "hook": "Buddha means \"the awakened one\": he woke up under the Bodhi tree."
+    "explanation": "Sheltered from suffering all his youth, the prince was shaken by ageing, illness and death — until the calm holy man showed him a path beyond worldly attachment, inspiring his Great Departure that very night.",
+    "hook": "Old age, sickness, death — and a calm wandering ascetic sparked the Buddha's quest."
   },
   {
     "id": "myth_033",
@@ -507,15 +507,15 @@
     "id": "myth_037",
     "category": "mythology",
     "difficulty": "medium",
-    "question": "How many labours did Heracles complete?",
-    "answer": "Twelve",
+    "question": "The famous phrase 'Pandora's box' is actually a 16th-century translation slip by Dutch scholar Erasmus — what kind of vessel did Pandora really open in Hesiod's Greek original?",
+    "answer": "A large earthenware storage jar",
     "distractors": [
-      "Seven",
-      "Ten",
-      "Fifteen"
+      "A sealed bronze amphora",
+      "A carved cedar chest",
+      "A woven reed basket"
     ],
-    "explanation": "Eurystheus originally set ten labours but disallowed two: the Hydra, because Iolaus helped, and the Augean stables, because Heracles was paid. So he had to do two more, making twelve. \"Ten\" is the trap answer with a real basis.",
-    "hook": "Ten set, two disqualified, two added: twelve done."
+    "explanation": "Hesiod wrote of a 'pithos', a huge terracotta jar buried in the ground to store wine or grain, which Erasmus mistakenly rendered in Latin as 'pyxis' (a small box). Only Hope remained stuck under the rim when Pandora slammed the lid.",
+    "hook": "Erasmus turned Hesiod's big terracotta 'pithos' jar into Pandora's box."
   },
   {
     "id": "myth_038",
@@ -661,12 +661,12 @@
     "id": "myth_048",
     "category": "mythology",
     "difficulty": "medium",
-    "question": "Which Mesopotamian epic features a king's search for immortality?",
+    "question": "Which ancient Mesopotamian poem follows a grieving king of Uruk who journeys to the ends of the earth in search of immortality?",
     "answer": "The Epic of Gilgamesh",
     "distractors": [
       "The Enuma Elish",
-      "The Iliad",
-      "The Book of the Dead"
+      "The Descent of Inanna",
+      "The Atrahasis Myth"
     ],
     "explanation": "Gilgamesh, king of Uruk, goes looking for eternal life after his friend Enkidu dies. The flood survivor Utnapishtim tells him of a plant of youth, which a snake steals. Its flood story closely parallels Noah's and was recognised on a clay tablet by George Smith in 1872.",
     "hook": "Gilgamesh lost immortality to a snake, which is why snakes shed their skin and live on."
@@ -1137,12 +1137,12 @@
     "id": "myth_082",
     "category": "mythology",
     "difficulty": "hard",
-    "question": "Which collection of spells, written on papyrus and placed in New Kingdom tombs, guided the dead through the afterlife?",
+    "question": "Which collection of magic spells, painted on papyrus and tucked inside New Kingdom tombs, guided Egyptian souls past the weighing of the heart?",
     "answer": "The Book of the Dead",
     "distractors": [
       "The Pyramid Texts",
       "The Coffin Texts",
-      "The Amduat"
+      "The Book of Gates"
     ],
     "explanation": "The Egyptians called it the \"Book of Coming Forth by Day\". It developed from the Pyramid Texts, carved inside Old Kingdom royal pyramids, and the Coffin Texts, painted on Middle Kingdom coffins. Spell 125 describes the weighing of the heart.",
     "hook": "Pyramid walls, then coffins, then papyrus: the spells got more portable over time."
@@ -2272,11 +2272,11 @@
     "category": "mythology",
     "difficulty": "easy",
     "question": "Which giant snake is a creator being in many Aboriginal Australian traditions, linked to waterholes and rivers?",
-    "answer": "The Rainbow Serpent",
+    "answer": "Rainbow Serpent",
     "distractors": [
-      "The Bunyip",
-      "The Yowie",
-      "The Mimi"
+      "Wandjina spirit",
+      "Mimi spirit",
+      "Bunyip creature"
     ],
     "explanation": "Known by many names across the continent, it is called Wagyl by the Noongar of south-western Australia, who say it carved the Swan River. It can bring life-giving water or punish those who break law. The bunyip is a water monster, the yowie a hairy creature, and mimi are slender rock spirits of Arnhem Land.",
     "hook": "The rainbow is the snake's path: it arcs from waterhole to waterhole."
@@ -2316,9 +2316,9 @@
     "question": "Which Greek god was thrown from Olympus and became the divine blacksmith?",
     "answer": "Hephaestus",
     "distractors": [
-      "Ares",
-      "Apollo",
-      "Hades"
+      "Dionysus",
+      "Poseidon",
+      "Hermes"
     ],
     "explanation": "His Roman equivalent Vulcan gave his name to the island of Vulcano, and from there to the word volcano. His forge was said to lie beneath Mount Etna. He made Achilles' armour at the request of Thetis, and a net that trapped his unfaithful wife and Ares in the act.",
     "hook": "The word volcano comes from Vulcan, through the island of Vulcano."
@@ -2932,9 +2932,9 @@
     "question": "In what form did Zeus reach Danaë, whom her father had locked in a bronze chamber?",
     "answer": "A shower of gold",
     "distractors": [
-      "A swan",
-      "A bull",
-      "An eagle"
+      "A white swan",
+      "A snow-white bull",
+      "A giant eagle"
     ],
     "explanation": "Her father Acrisius had been warned that his grandson would kill him, so he imprisoned his daughter. She bore Perseus, and the pair were set adrift in a chest. Titian and Klimt both painted the scene of the golden rain.",
     "hook": "Danaë's locked room didn't stop Zeus: he came through the roof as gold."
@@ -5746,9 +5746,9 @@
     "question": "Namarrkon, a spirit in the Kakadu region painted with axes on his head, knees and elbows, controls which kind of weather?",
     "answer": "Lightning storms",
     "distractors": [
-      "Bushfires",
-      "Droughts",
-      "Tides"
+      "Dry-season fires",
+      "Monsoon floods",
+      "King tides"
     ],
     "explanation": "Namarrkon is said to split the clouds with his axes to make lightning and thunder as the wet season builds. A famous painting of him at Burrungkuy (Nourlangie Rock) is one of the best-known images in Kakadu.",
     "hook": "The man with axes on his elbows makes the thunder."
@@ -6079,12 +6079,12 @@
     "id": "myth_435",
     "category": "mythology",
     "difficulty": "medium",
-    "question": "In the medieval poem Sir Gawain and the Green Knight, what game does the Green Knight propose at King Arthur's court?",
+    "question": "In the medieval poem Sir Gawain and the Green Knight, what startling Christmas challenge does the emerald stranger issue to King Arthur's court?",
     "answer": "A beheading game",
     "distractors": [
       "A jousting duel",
       "A riddle contest",
-      "A chess match"
+      "A hunting wager"
     ],
     "explanation": "The Green Knight arrives at the New Year feast and invites anyone to strike him with his axe, on condition that the striker will receive the same blow a year later. Gawain beheads him, and the knight simply picks up his head and rides off.",
     "hook": "Strike the Green Knight now, and he'll strike back in a year."

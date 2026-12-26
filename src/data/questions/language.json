@@ -17,15 +17,15 @@
     "id": "lang_002",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of dolphins?",
-    "answer": "A pod",
+    "question": "Which everyday word for an unpaid helper or beginner originally meant a teenager who signed a contract to learn a craft for seven years?",
+    "answer": "Apprentice",
     "distractors": [
-      "A shoal",
-      "A raft",
-      "A bloat"
+      "Journeyman",
+      "Intern",
+      "Novice"
     ],
-    "explanation": "'Pod' is the standard term for dolphins and whales, both social mammals that travel in stable family groups. A raft is otters floating together and a bloat is hippos; fish get a shoal or a school.",
-    "hook": "Think of peas in a pod: a tight family group, just like a dolphin pod."
+    "explanation": "From Old French aprendre ('to learn'), medieval apprentices lived with a master craftsperson while learning a trade before becoming paid 'journeymen' — literally workers paid by the day (journée).",
+    "hook": "Apprentice comes from French 'aprendre', to learn a trade from scratch."
   },
   {
     "id": "lang_003",
@@ -45,29 +45,29 @@
     "id": "lang_004",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the fear of confined spaces called?",
-    "answer": "Claustrophobia",
+    "question": "Which common word for sudden, contagious terror takes its name from a goat-legged Greek god said to startle lone travellers in wild hills?",
+    "answer": "Panic",
     "distractors": [
-      "Agoraphobia",
-      "Acrophobia",
-      "Arachnophobia"
+      "Havoc",
+      "Frenzy",
+      "Terror"
     ],
-    "explanation": "The root is Latin claustrum, a closed place, from the same verb that gives 'cloister' and 'closet'. Agoraphobia, its usual quiz pairing, is fear of open or crowded public places, from the Greek agora, the marketplace.",
-    "hook": "A cloister is closed in, so claustrophobia is fear of being closed in."
+    "explanation": "Ancient Greeks blamed unexplained stampedes and eerie mountain noises on Pan, god of shepherds and the wild, calling that sudden alarm 'panikos'. When the Persians fled Marathon in 490 BCE, Athenians credited Pan with spooking them.",
+    "hook": "Panic comes straight from Pan, the goat-legged god who spooked travellers."
   },
   {
     "id": "lang_005",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does 'et cetera' literally mean?",
-    "answer": "And the rest",
+    "question": "The ampersand symbol (&) gets its quirky name from Victorian schoolchildren reciting the alphabet and ending with 'and, per se, and' — meaning '& by itself'. Which Latin word did the glyph originally draw?",
+    "answer": "Et",
     "distractors": [
-      "And elsewhere",
-      "And after that",
-      "And the same again"
+      "Ad",
+      "Cum",
+      "Pro"
     ],
-    "explanation": "Latin et, 'and', plus cetera, 'the other things'. It is often mispronounced 'ek-cetera', which is where the misspelling 'ect.' comes from; the abbreviation is always 'etc.'",
-    "hook": "ET cetera: it starts with 'et', the same Latin 'and' as the ampersand's '&'."
+    "explanation": "Roman scribes linked the letters E and T of Latin 'et' ('and') into a single swooping ligature — you can still spot the curled E and crossed T in italic fonts like Trebuchet or Caslon.",
+    "hook": "Look closely at an italic &: it is literally the Latin word 'et' tangled together."
   },
   {
     "id": "lang_006",
@@ -129,29 +129,29 @@
     "id": "lang_010",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the study of word origins called?",
-    "answer": "Etymology",
+    "question": "Coined in 1954 by writer Sylvia Wright after she misheard the Scottish ballad line 'laid him on the green' as a noblewoman's name, what do we call a misheard song lyric like 'excuse me while I kiss this guy'?",
+    "answer": "A mondegreen",
     "distractors": [
-      "Entomology",
-      "Ethnology",
-      "Epistemology"
+      "A spoonerism",
+      "An eggcorn",
+      "A solecism"
     ],
-    "explanation": "From Greek etymon, 'true sense', the idea being that a word's origin reveals its real meaning. Entomology, the study of insects, comes from entomon, 'cut into', because an insect's body is segmented.",
-    "hook": "Etymology is about words; entomology has 'ant' tucked in the sound for insects."
+    "explanation": "Wright confessed in Harper's Magazine that she had spent her childhood mourning the tragic 'Lady Mondegreen' from a Scottish ballad. The word stuck immediately for misheard lyrics and phrases.",
+    "hook": "'Laid him on the green' misheard as 'Lady Mondegreen' named every misheard lyric."
   },
   {
     "id": "lang_011",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of fish swimming together?",
-    "answer": "A school",
+    "question": "Which everyday word for an enthusiastic supporter began in the 1880s as newspaper slang shortening 'fanatic' for obsessive baseball crowds?",
+    "answer": "Fan",
     "distractors": [
-      "A pod",
-      "A bevy",
-      "A herd"
+      "Buff",
+      "Geek",
+      "Nerd"
     ],
-    "explanation": "This 'school' has nothing to do with education; it comes from Middle Dutch schole, a troop or crowd, and is a twin of 'shoal' from the same Germanic root. Biologists use shoal for fish that simply gather and school for fish swimming in coordination.",
-    "hook": "A school of fish and a shoal of fish are the same word that split in two, not a classroom."
+    "explanation": "Sports writers in Chicago and St Louis briefly tried 'crank' before shortening 'fanatic' to 'fan' (or 'fann') in the late 1880s. Within twenty years it had jumped from baseball bleachers to theatre, cinema and pop music.",
+    "hook": "A sports 'fan' started as 1880s newspaper slang clipping 'fanatic'."
   },
   {
     "id": "lang_012",
@@ -199,15 +199,15 @@
     "id": "lang_015",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does the prefix 'bi-' mean?",
-    "answer": "Two",
+    "question": "Why does the word 'clue' — now meaning a hint for a detective — come from the Old English word 'clew' meaning a ball of yarn?",
+    "answer": "From the Greek myth of Theseus trailing thread to escape the Minotaur's labyrinth",
     "distractors": [
-      "Half",
-      "Around",
-      "Against"
+      "From medieval weavers hiding secret guild marks inside wool skeins",
+      "From sailors tying coloured knots along sounding lines to read water depth",
+      "From courtroom clerks tying evidence bundles together with red twine"
     ],
-    "explanation": "Latin bi-, twice or two, as in bicycle and bilingual. 'Biannual' means twice a year while 'biennial' means every two years, and 'biweekly' is truly ambiguous, which is why Australians sensibly say 'fortnightly'.",
-    "hook": "A bicycle has two wheels; semi-, not bi-, is the prefix for half."
+    "explanation": "Ariadne gave Theseus a 'clew' (ball of thread) so he could unwind his way back out of Crete's maze. By the 1600s, writers were using 'clue' metaphorically for anything that leads you out of a puzzle.",
+    "hook": "A detective's clue began as Theseus's ball of yarn ('clew') in the Minotaur's maze."
   },
   {
     "id": "lang_016",
@@ -227,29 +227,29 @@
     "id": "lang_017",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does 'per se' mean?",
-    "answer": "By itself",
+    "question": "Which common word for an awkward standstill or tie in chess and negotiations originally meant the wooden lock that jammed a mill wheel — or in chess, a king trapped with no legal move?",
+    "answer": "Stalemate",
     "distractors": [
-      "Per person",
-      "As stated",
-      "Above all"
+      "Deadlock",
+      "Gridlock",
+      "Impasse"
     ],
-    "explanation": "Latin for 'through itself': something considered in isolation rather than in combination. It is often misspelled 'per say', and it hides inside 'ampersand', which comes from 'and per se and'.",
-    "hook": "'Per se' is Latin, not 'say'; the '&' was once recited as 'and per se and'."
+    "explanation": "In chess, 'stale' comes from Old French estale (a standstill or decoy), paired with 'mate' from Persian shah mat ('the king is helpless'). Outside chess it entered politics and sport for any frozen tie.",
+    "hook": "Old French 'estale' (standstill) plus Persian 'mat' gave us stalemate."
   },
   {
     "id": "lang_018",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of wolves?",
-    "answer": "A pack",
+    "question": "Which word for an all-in brawl or chaotic free-for-all takes its name from a notoriously rowdy annual fair held for six centuries on the outskirts of Dublin?",
+    "answer": "Donnybrook",
     "distractors": [
-      "A pride",
-      "A troop",
-      "A clowder"
+      "Brouhaha",
+      "Kerfuffle",
+      "Ruckus"
     ],
-    "explanation": "A pride is lions, a troop is monkeys or baboons and a clowder is cats. Wild wolf packs are usually a breeding pair and their offspring; the 'alpha wolf' idea came from studies of unrelated captive wolves, and its populariser David Mech later disowned it.",
-    "hook": "The 'alpha wolf' is just mum or dad; the pack is a family."
+    "explanation": "Chartered by King John in 1204, Donnybrook Fair became so famous for heavy drinking and stick-fighting that Dublin citizens bought out its licence in 1855 just to shut it down. The word travelled straight into Australian and American English.",
+    "hook": "Six centuries of rowdy Dublin fairs turned Donnybrook into a word for a brawl."
   },
   {
     "id": "lang_019",
@@ -269,15 +269,15 @@
     "id": "lang_020",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is a group of crows traditionally called?",
-    "answer": "A murder",
+    "question": "Which everyday word for an organised refusal to buy from or deal with someone began in 1880 when County Mayo tenants shunned an unpopular English land agent?",
+    "answer": "Boycott",
     "distractors": [
-      "A flight",
-      "A chatter",
-      "A congregation"
+      "Embargo",
+      "Ostracise",
+      "Blacklist"
     ],
-    "explanation": "These fanciful 'terms of venery' were collected in fifteenth-century lists, most famously the Book of St Albans (1486), which also gives an exaltation of larks. Many were playful inventions rather than words anyone used in the field.",
-    "hook": "Crows gather over battlefields and gallows, hence a murder."
+    "explanation": "When Captain Charles Boycott refused to cut rents for struggling Irish farmers, the local community stopped harvesting his crops, delivering his mail or serving him in shops. The Times coined 'to boycott' that very autumn.",
+    "hook": "Irish tenants froze out Captain Charles Boycott in 1880 and invented the verb."
   },
   {
     "id": "lang_021",
@@ -325,43 +325,43 @@
     "id": "lang_024",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of kangaroos?",
-    "answer": "A mob",
+    "question": "Which Australian word for a dry creek bed or stagnant pool — immortalised in 'Waltzing Matilda' — comes from the Wiradjuri language of central New South Wales?",
+    "answer": "Billabong",
     "distractors": [
-      "A pod",
-      "A colony",
-      "A drove"
+      "Corroboree",
+      "Humpy",
+      "Gunyah"
     ],
-    "explanation": "'Mob' is standard Australian usage for kangaroos, and in the bush for cattle and sheep. In Aboriginal English 'mob' also means a person's family or community, as in 'which mob are you from?'",
-    "hook": "Australians say 'mob' for kangaroos, cattle and even their own people."
+    "explanation": "In Wiradjuri, 'bila' means river and 'bang' conveys a waterhole or channel that runs only after rain, describing an oxbow bend cut off from the main stream. The word entered printed English in the 1830s.",
+    "hook": "Wiradjuri 'bila' (river) plus 'bang' gave Australian English the billabong."
   },
   {
     "id": "lang_025",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does the abbreviation 'i.e.' stand for?",
-    "answer": "Id est, that is",
+    "question": "Which everyday word for a sudden catastrophe or ruinous stroke of bad luck comes from Italian for an astrologer's warning — literally meaning an 'ill-starred' event?",
+    "answer": "Disaster",
     "distractors": [
-      "In exemplum, for example",
-      "Ita est, so it is",
-      "In effectu, in effect"
+      "Calamity",
+      "Debacle",
+      "Fiasco"
     ],
-    "explanation": "It introduces a restatement, while 'e.g.' (exempli gratia, for the sake of example) introduces examples. Mixing them up is one of the most common errors in formal writing.",
-    "hook": "i.e. = 'in essence'; e.g. = 'example given'."
+    "explanation": "Italian disastro combined dis- (bad) with astro (star, from Greek astron), reflecting Renaissance belief that misaligned planets brought ruin. 'Influenza' carries a similar astral fingerprint, from the 'influence' of the stars.",
+    "hook": "Dis- (bad) plus astro (star): a disaster is literally written in bad stars."
   },
   {
     "id": "lang_026",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the fear of spiders called?",
-    "answer": "Arachnophobia",
+    "question": "Which common word for an independent thinker who refuses to follow the herd comes from a 19th-century Texas rancher who notoriously neglected to brand his cattle?",
+    "answer": "Maverick",
     "distractors": [
-      "Ophidiophobia",
-      "Entomophobia",
-      "Myrmecophobia"
+      "Renegade",
+      "Outlier",
+      "Wildcard"
     ],
-    "explanation": "From Arachne, the weaver in Greek myth whom Athena turned into a spider. Entomophobia is fear of insects, which spiders are not; ophidiophobia is fear of snakes and myrmecophobia fear of ants.",
-    "hook": "Arachne out-wove a goddess and was turned into a spider for it."
+    "explanation": "Lawyer and landowner Samuel Maverick accepted 400 cattle to settle a debt in 1845 and barely bothered tending them, so neighbours called any unbranded calf on the range 'a maverick'. By the 1880s it described free-spirited politicians too.",
+    "hook": "Samuel Maverick's unbranded Texas calves gave us the word for a rebel."
   },
   {
     "id": "lang_027",
@@ -409,15 +409,15 @@
     "id": "lang_030",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of ants?",
-    "answer": "A colony",
+    "question": "Which everyday word for a silly, clumsy mistake or botched performance comes from Italian for a straw-wrapped wine bottle?",
+    "answer": "Fiasco",
     "distractors": [
-      "A swarm",
-      "A nest",
-      "A brood"
+      "Bungle",
+      "Debacle",
+      "Farce"
     ],
-    "explanation": "A nest is the structure rather than the group, and a brood is the young being raised. An ant colony works as a single 'superorganism', with a queen, workers and sometimes soldiers.",
-    "hook": "A colony is a society, and ants live in a society with a queen, workers and a strict division of labour."
+    "explanation": "In nineteenth-century Italian theatre, 'far fiasco' ('to make a flask') meant an opera singer or actor flopping on stage — possibly alluding to Venetian glassblowers turning a flawed goblet into a cheap round flask instead.",
+    "hook": "Italian glassblowers' straw-wrapped bottle gave theatre and English the fiasco."
   },
   {
     "id": "lang_031",
@@ -465,15 +465,15 @@
     "id": "lang_034",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does the Latin phrase 'et al.' abbreviate?",
-    "answer": "Et alii, and others",
+    "question": "Which word for a person who destroys or resists new technology takes its name from a mythical Nottinghamshire apprentice said to have smashed knitting frames in 1779?",
+    "answer": "Luddite",
     "distractors": [
-      "Et alibi, and elsewhere",
-      "Et altera, and the alternative",
-      "Et ante, and before"
+      "Saboteur",
+      "Vandal",
+      "Iconoclast"
     ],
-    "explanation": "It is used in citations for additional authors: 'et alii' for men or mixed groups, 'et aliae' for women and 'et alia' for things. Only 'al' is shortened, so the full stop goes after 'al' and never after 'et'.",
-    "hook": "'Et' is already a whole word, so only 'al.' gets the full stop."
+    "explanation": "Between 1811 and 1816 skilled English textile workers smashed mechanised looms that threatened their livelihoods, signing threatening letters as 'General Ned Ludd'. Parliament responded by making machine-breaking a capital offence.",
+    "hook": "Mythical loom-smasher Ned Ludd gave his name to modern Luddites."
   },
   {
     "id": "lang_035",
@@ -577,15 +577,15 @@
     "id": "lang_042",
     "category": "language",
     "difficulty": "hard",
-    "question": "Which word, the longest in Shakespeare's works, alternates consonants and vowels all the way through?",
-    "answer": "Honorificabilitudinitatibus",
+    "question": "In 1939 Ernest Vincent Wright published Gadsby, a 50,000-word novel that famously never once uses the letter E. What is a work written under that kind of letter ban called?",
+    "answer": "A lipogram",
     "distractors": [
-      "Antidisestablishmentarianism",
-      "Floccinaucinihilipilification",
-      "Supercalifragilisticexpialidocious"
+      "A pangram",
+      "An isogram",
+      "A tautogram"
     ],
-    "explanation": "The 27-letter word appears once, in Love's Labour's Lost, spoken by the clown Costard. It is Medieval Latin, meaning roughly 'the state of being loaded with honours', and fans of the idea that Francis Bacon wrote Shakespeare claim it hides an anagram of his name.",
-    "hook": "Hon-or-if-ic-ab... consonant, vowel, consonant, vowel, for 27 straight letters."
+    "explanation": "From the Greek for 'leaving out a letter', a lipogram deliberately omits one or more letters of the alphabet. Georges Perec pulled off the same feat in French in 1969 with La Disparition, which Gilbert Adair later translated into English as A Void, still without a single E.",
+    "hook": "A lipogram leaves a letter out — like a whole novel without the letter E."
   },
   {
     "id": "lang_043",
@@ -647,15 +647,15 @@
     "id": "lang_047",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does the Greek prefix 'hyper-' mean?",
-    "answer": "Over or above",
+    "question": "Which everyday word for biting, mocking irony comes from an ancient Greek verb literally meaning 'to tear flesh' or 'bite one's lips in rage'?",
+    "answer": "Sarcasm",
     "distractors": [
-      "Beneath or below",
-      "Around",
-      "Across or through"
+      "Satire",
+      "Cynicism",
+      "Banter"
     ],
-    "explanation": "Its counterpart hypo- means under: hyperthermia is dangerous overheating, hypothermia dangerous cooling. The Latin equivalent of hyper- is super-, and of hypo- is sub-.",
-    "hook": "A hypodermic needle goes under the skin; a hyperactive child is over the top."
+    "explanation": "Greek sarkazein shares its root 'sarx' (flesh) with 'sarcophagus' — literally a 'flesh-eating' limestone coffin. Over two millennia it softened from snarling fury to the dry deadpan remark across a dinner table.",
+    "hook": "Sarcasm and sarcophagus share the same Greek root 'sarx': flesh."
   },
   {
     "id": "lang_048",
@@ -1291,7 +1291,7 @@
     "id": "lang_093",
     "category": "language",
     "difficulty": "hard",
-    "question": "Which language, brought by the Normans, became the everyday tongue of England's aristocracy after 1066?",
+    "question": "Which Romance dialect became the everyday tongue of England's ruling nobility and law courts for nearly three centuries after 1066?",
     "answer": "Anglo-Norman French",
     "distractors": [
       "Old Norse",
@@ -1417,7 +1417,7 @@
     "id": "lang_102",
     "category": "language",
     "difficulty": "hard",
-    "question": "What is the term for negation split across two words, as in French 'ne...pas'?",
+    "question": "What do linguists call a 'not' construction split across two words on either side of a verb, as in French 'ne...pas'?",
     "answer": "Bipartite negation",
     "distractors": [
       "Negative concord",
@@ -1613,12 +1613,12 @@
     "id": "lang_116",
     "category": "language",
     "difficulty": "hard",
-    "question": "Which change in the pronunciation of long vowels, from about 1400 to 1700, left English spelling out of step with speech?",
+    "question": "Which sweeping pronunciation upheaval between 1400 and 1700 changed how English speakers said words like 'bite', 'meet' and 'house', leaving spelling frozen in the past?",
     "answer": "The Great Vowel Shift",
     "distractors": [
       "Grimm's Law",
       "Verner's Law",
-      "The High German consonant shift"
+      "The Chancery Standard"
     ],
     "explanation": "Long vowels moved up in the mouth, so 'bite' went from 'beet' to its modern sound, just as printing was fixing spellings. The linguist Otto Jespersen named it; Grimm's Law was a much earlier change in Germanic consonants.",
     "hook": "The vowels moved, the spelling stayed put."
@@ -1837,15 +1837,15 @@
     "id": "lang_132",
     "category": "language",
     "difficulty": "easy",
-    "question": "What does the Greek prefix 'poly-', as in 'polygon' and 'polyglot', mean?",
-    "answer": "Many",
+    "question": "In English, which everyday word for an open-air meal was borrowed from French 'pique-nique', originally a trendy indoor potluck dinner where guests each brought a dish or chipped in?",
+    "answer": "Picnic",
     "distractors": [
-      "Few",
-      "Equal",
-      "Hidden"
+      "Buffet",
+      "Banquet",
+      "Soirée"
     ],
-    "explanation": "A polygon has many angles and a polyglot speaks many languages (glotta is 'tongue'). Its opposite is mono-, one, and its Latin equivalent is multi-, as in multilingual.",
-    "hook": "Poly-many, mono-one: polytheism has many gods, monotheism one."
+    "explanation": "Seventeenth-century French 'pique-nique' paired piquer (to pick) with a rhyming nonsense word, describing fashionable indoor supper clubs. Only in the nineteenth century did British society carry the picnic outside onto rugs in the park.",
+    "hook": "Before blankets on the grass, French 'pique-nique' was an indoor potluck."
   },
   {
     "id": "lang_133",
@@ -1907,15 +1907,15 @@
     "id": "lang_137",
     "category": "language",
     "difficulty": "hard",
-    "question": "The Nahuatl word 'ahuacatl', source of 'avocado', was also used for which part of the body?",
-    "answer": "The testicle",
+    "question": "In the classic Yiddish joke, a 'schlemiel' is the clumsy waiter who spills the hot soup. What is the word for the unlucky diner it lands on?",
+    "answer": "A schlimazel",
     "distractors": [
-      "The heart",
-      "The kidney",
-      "The ear"
+      "A schmuck",
+      "A kvetch",
+      "A nudnik"
     ],
-    "explanation": "The fruit's shape, and the way it hangs in pairs, explains the double meaning. Spanish turned ahuacatl into 'aguacate', which was then altered to 'avocado', an old Spanish word for an advocate; English speakers once called it the 'alligator pear'.",
-    "hook": "Look at two avocados hanging from a branch and the Aztec joke explains itself."
+    "explanation": "Schlimazel blends German schlimm (bad) with Hebrew mazal (luck), giving English a neat pairing with schlemiel: one creates the mess, the other suffers it. Both words entered wider English through New York comedy and American sitcoms.",
+    "hook": "The schlemiel spills the soup; the schlimazel wears it in their lap."
   },
   {
     "id": "lang_138",
@@ -2401,8 +2401,8 @@
     "answer": "Papua New Guinea",
     "distractors": [
       "Indonesia",
-      "India",
-      "Nigeria"
+      "Cameroon",
+      "Democratic Republic of Congo"
     ],
     "explanation": "Rugged mountains and dense jungle kept communities apart, so languages multiplied; many are spoken by only a few thousand people. Indonesia is second with roughly 700, and the shared tongues Tok Pisin, English and Hiri Motu help people across the gaps.",
     "hook": "Mountains and jungle keep villages apart, and language splits to match."
@@ -2552,11 +2552,11 @@
     "category": "language",
     "difficulty": "hard",
     "question": "Which Korean king is credited with creating the Hangul alphabet, which was promulgated in 1446?",
-    "answer": "Sejong the Great",
+    "answer": "King Sejong",
     "distractors": [
-      "Taejo",
-      "Gojong",
-      "Jeongjo"
+      "King Taejo",
+      "King Gojong",
+      "King Jeongjo"
     ],
     "explanation": "Sejong wanted ordinary people to read without years of study of Chinese characters. The shapes of the consonants are said to imitate the mouth and tongue as they make each sound, which is why Hangul is praised as a remarkably scientific script.",
     "hook": "The consonants are drawn from the shape of your mouth, so Hangul is easy to learn."
@@ -3167,29 +3167,29 @@
     "id": "lang_227",
     "category": "language",
     "difficulty": "medium",
-    "question": "Which collective noun is used for a group of zebras?",
-    "answer": "A dazzle",
+    "question": "Which everyday word for deliberately wrecking equipment or plans comes from French wooden clogs, once linked to protesting factory workers?",
+    "answer": "Sabotage",
     "distractors": [
-      "A pride",
-      "A murder",
-      "A gaggle"
+      "Espionage",
+      "Subversion",
+      "Mutiny"
     ],
-    "explanation": "The name plays on how a moving herd's stripes can confuse the eye. Experiments with horses wearing striped coats found the stripes attracted far fewer biting flies, a likely reason zebras evolved them.",
-    "hook": "A herd of stripes will dazzle your eyes."
+    "explanation": "French 'sabot' means a heavy wooden shoe; 'saboter' originally meant walking clumsily or doing shoddy work before 1890s unionists adopted 'sabotage' for slowing down production — spawning the lively myth of tossing clogs into gears.",
+    "hook": "French wooden shoes ('sabots') stomped their way into 'sabotage'."
   },
   {
     "id": "lang_228",
     "category": "language",
     "difficulty": "medium",
-    "question": "What is the traditional collective noun for foxes?",
-    "answer": "A skulk",
+    "question": "Which English adjective for tearful, overly sentimental self-pity comes from medieval paintings of Mary Magdalene weeping, softened by the traditional English pronunciation of her name?",
+    "answer": "Maudlin",
     "distractors": [
-      "A gaggle",
-      "A parliament",
-      "A bloat"
+      "Saccharine",
+      "Plaintive",
+      "Languid"
     ],
-    "explanation": "The verb 'to skulk', meaning to lurk or move about stealthily, came into English from Scandinavian languages in the thirteenth century. It suits the fox's reputation for slinking around unseen.",
-    "hook": "Foxes skulk, so a group of them is a skulk."
+    "explanation": "Medieval English pronounced Magdalene as 'Maudlin' — a pronunciation still preserved by Magdalen College, Oxford and Magdalene College, Cambridge. Because artists almost always painted her crying, the word came to mean weepy sentimentality.",
+    "hook": "Weeping Mary Magdalene (pronounced 'Maudlin' at Oxford) gave us 'maudlin'."
   },
   {
     "id": "lang_229",
@@ -3307,15 +3307,15 @@
     "id": "lang_237",
     "category": "language",
     "difficulty": "hard",
-    "question": "What is the traditional collective noun for a group of apes?",
-    "answer": "A shrewdness",
+    "question": "In English, what is an 'eggcorn' — named by linguist Geoffrey Pullum in 2003 after a woman who wrote 'egg corn' instead of 'acorn'?",
+    "answer": "A misheard phrase that accidentally makes its own logical sense, like 'for all intensive purposes'",
     "distractors": [
-      "A murder",
-      "A parliament",
-      "A skulk"
+      "A word that means the exact opposite of itself depending on context",
+      "A made-up word inserted into a dictionary to catch rival plagiarists",
+      "A foreign proverb translated literally word for word into English"
     ],
-    "explanation": "The word shrewd once meant malicious, from the same root as 'shrew', a spiteful person. It only later turned into 'clever', which is how it fits apes today.",
-    "hook": "Apes are shrewd, so they come in a shrewdness."
+    "explanation": "Unlike random malapropisms, eggcorns reshape an unfamiliar phrase into something plausible: 'old-timer's disease', 'damp squid', 'free reign' or 'baited breath'. They show speakers trying to make sense of words they only ever heard aloud.",
+    "hook": "An eggcorn ('egg corn' for acorn) is a mishearing that almost makes sense."
   },
   {
     "id": "lang_238",
@@ -3377,15 +3377,15 @@
     "id": "lang_242",
     "category": "language",
     "difficulty": "hard",
-    "question": "What is the traditional collective noun for eagles?",
-    "answer": "A convocation",
+    "question": "What is a 'mountweazel' — named after a completely fictional 1975 biography of photographer Lillian Virginia Mountweazel slipped into the New Columbia Encyclopedia?",
+    "answer": "A fake entry planted in a reference work to catch copyright thieves",
     "distractors": [
-      "A murder",
-      "A pride",
-      "A parliament"
+      "A ghost word created when a typesetter misreads handwriting",
+      "An obsolete slang word revived ironically by a novel or film",
+      "A borrowed word that returns to its original language with a new meaning"
     ],
-    "explanation": "The word usually means a formal assembly, such as of clergy or university graduates, from the Latin convocare, to call together. Eagles nest in an eyrie, the high home of a pair.",
-    "hook": "Eagles hold a convocation like a university assembly."
+    "explanation": "Editors claimed Mountweazel was a fountain designer turned photographer of rural American mailboxes who died in an explosion on assignment for Combustibles magazine. Cartographers pull the same trick with fake 'paper towns' on maps.",
+    "hook": "Lillian Virginia Mountweazel never existed: she was a copyright trap."
   },
   {
     "id": "lang_243",
@@ -3433,12 +3433,12 @@
     "id": "lang_248",
     "category": "language",
     "difficulty": "easy",
-    "question": "In 'Waltzing Matilda', beneath which tree does the swagman camp by the billabong?",
-    "answer": "A coolibah tree",
+    "question": "In Banjo Paterson's 'Waltzing Matilda', the jolly swagman camps beside a billabong under the shade of which native plant?",
+    "answer": "A coolibah",
     "distractors": [
       "A river red gum",
       "A golden wattle",
-      "A bottlebrush"
+      "A ghost gum"
     ],
     "explanation": "Banjo Paterson wrote the words in 1895. The coolibah is a eucalypt of inland river country, and the song is full of borrowed bush words such as 'jumbuck' and 'tucker-bag'.",
     "hook": "The swagman sings of a coolibah, so the tree is in the very first verse."
@@ -3744,9 +3744,9 @@
     "question": "Tarndanya is the Kaurna name for Adelaide and refers to the place of which animal?",
     "answer": "Red kangaroo",
     "distractors": [
-      "Emu",
       "Black swan",
-      "Dingo"
+      "Wedge-tailed eagle",
+      "Spotted quoll"
     ],
     "explanation": "The name is usually glossed as red kangaroo place, for the area on the River Torrens where Adelaide now stands.",
     "hook": "Tarndanya means red kangaroo place, and Adelaide stands on that site."
@@ -3825,12 +3825,12 @@
     "id": "lang_276",
     "category": "language",
     "difficulty": "easy",
-    "question": "In Australian slang, which people are called 'pommies'?",
-    "answer": "English people",
+    "question": "In Australian slang, who are affectionately (and sometimes pointedly) called 'pommies'?",
+    "answer": "English migrants",
     "distractors": [
       "New Zealanders",
-      "Canadians",
-      "Americans"
+      "Scottish settlers",
+      "Irish convicts"
     ],
     "explanation": "The word has been used since the early twentieth century, usually with friendly teasing, as in the cricket phrase 'whingeing Pom'. Its origin is disputed, with one theory linking it to 'pomegranate' rhyming with 'immigrant'.",
     "hook": "Pom for the Poms of the Ashes: England on the other side of the cricket pitch."
@@ -3980,11 +3980,11 @@
     "category": "language",
     "difficulty": "medium",
     "question": "In Australian slang, what does it mean to call someone a 'bludger'?",
-    "answer": "They scrounge off others instead of working",
+    "answer": "They sponge off others",
     "distractors": [
-      "They take too many risks",
+      "They take wild risks",
       "They cheat at cards",
-      "They talk too much"
+      "They brag nonstop"
     ],
     "explanation": "A bludger lives on other people's efforts, and the word was once much harsher, referring to a man living off a prostitute's earnings. Today it is used about a lazy workmate or a dole bludger.",
     "hook": "A bludger leans on the shovel and lets you do the digging."
@@ -4077,15 +4077,15 @@
     "id": "lang_294",
     "category": "language",
     "difficulty": "hard",
-    "question": "Which suffix gives the Australian words 'garbo' for a rubbish collector and 'rego' for car registration?",
-    "answer": "The -o ending",
+    "question": "Linguists call Australian shortenings like 'arvo', 'servo' and 'bottle-o' by which technical name, meaning an affectionate or familiar nickname form?",
+    "answer": "Hypocoristics",
     "distractors": [
-      "The -ie ending",
-      "The -ette ending",
-      "The -ling ending"
+      "Metatheses",
+      "Back-formations",
+      "Reduplications"
     ],
-    "explanation": "Australian English clips a word and adds -o or -ie, so 'ambulance driver' becomes 'ambo', 'afternoon' becomes 'arvo' and 'breakfast' becomes 'brekkie'.",
-    "hook": "Garbo and rego: chop it off and add an -o."
+    "explanation": "From the Greek for 'calling by a pet name', hypocoristics are far richer in Australian English than in any other major dialect, covering thousands of words from 'ambo' and 'tradie' to 'mossie' and 'brekkie'. Linguist Roland Sussex estimated Australians use more than 4,000 of them.",
+    "hook": "Arvo, servo and tradie all belong to Australia's favourite linguistic habit: hypocoristics."
   },
   {
     "id": "lang_295",
@@ -4119,15 +4119,15 @@
     "id": "lang_297",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the fear of heights called?",
-    "answer": "Acrophobia",
+    "question": "Which everyday word for a long, sleepy afternoon rest comes from the Latin phrase 'hora sexta' — the sixth hour after sunrise, around noon?",
+    "answer": "Siesta",
     "distractors": [
-      "Pyrophobia",
-      "Cynophobia",
-      "Mysophobia"
+      "Fiesta",
+      "Vesper",
+      "Matinee"
     ],
-    "explanation": "It comes from the Greek akron, meaning peak or summit, plus phobos, fear. The same akron gives us 'acropolis', the high city, and 'acrobat', one who walks on tiptoe or high up.",
-    "hook": "An acrobat works up high, so acrophobia is fear of the high."
+    "explanation": "Counting from roughly 6 am sunrise, the Roman sixth hour hit midday heat, when Mediterranean workers paused to eat and nap. Spanish kept 'sexta' as 'siesta', while English 'noon' oddly drifted from 'nona' (the ninth hour, 3 pm).",
+    "hook": "Latin 'sexta' (the sixth hour, midday) became the Spanish siesta."
   },
   {
     "id": "lang_298",
@@ -4147,15 +4147,15 @@
     "id": "lang_299",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the fear of clowns called?",
-    "answer": "Coulrophobia",
+    "question": "Which word for an awkward social outcast comes from a Tamil caste name for hereditary ceremonial drummers in southern India?",
+    "answer": "Pariah",
     "distractors": [
-      "Pediophobia",
-      "Pogonophobia",
-      "Anthropophobia"
+      "Outcast",
+      "Maverick",
+      "Nomad"
     ],
-    "explanation": "Coulrophobia is a modern coinage and its supposed Greek root is disputed. Stephen King's 1986 novel It, featuring Pennywise, made clown fear a popular culture staple.",
-    "hook": "Coulrophobia sounds like 'cool' but it is the opposite of fun."
+    "explanation": "British writers in the seventeenth century borrowed Tamil 'paraiyar' (from 'parai', a large drum) and generalised it into English as 'pariah' for anyone shunned by society — a usage now recognised as carrying heavy colonial baggage.",
+    "hook": "Tamil 'paraiyar' (ceremonial drummers) entered English as 'pariah'."
   },
   {
     "id": "lang_300",
@@ -4175,15 +4175,15 @@
     "id": "lang_301",
     "category": "language",
     "difficulty": "easy",
-    "question": "Which -ology is the scientific study of birds?",
-    "answer": "Ornithology",
+    "question": "Which everyday word for an enthusiastic, often nerdy collector or hobbyist comes from New York volunteer firefighters' distinctive buffalo-skin coats in the 1820s?",
+    "answer": "Buff",
     "distractors": [
-      "Ichthyology",
-      "Herpetology",
-      "Mycology"
+      "Geek",
+      "Wonk",
+      "Fanatic"
     ],
-    "explanation": "The root is the Greek ornis, ornithos, meaning bird. It also gives 'ornithopter', a flying machine with flapping wings, and the platypus's relative the echidna is not a bird, despite sharing Australian egg-laying fame.",
-    "hook": "Ornis is bird; ichthys is fish, so ornithology is the one with wings."
+    "explanation": "Spectators who raced to watch Manhattan fires wore heavy buff-coloured coats like the firemen and were dubbed 'fire buffs' — giving English 'film buff', 'history buff' and 'fitness buff'.",
+    "hook": "1820s New York 'fire buffs' in buffalo coats gave us 'film buff' and 'history buff'."
   },
   {
     "id": "lang_302",
@@ -4245,15 +4245,15 @@
     "id": "lang_306",
     "category": "language",
     "difficulty": "medium",
-    "question": "What is the fear of the dark called?",
-    "answer": "Nyctophobia",
+    "question": "Which everyday word for a strict, nitpicking boss or military officer comes from a 17th-century French inspector-general who drilled Louis XIV's army mercilessly?",
+    "answer": "Martinet",
     "distractors": [
-      "Photophobia",
-      "Hypnophobia",
-      "Thalassophobia"
+      "Pedant",
+      "Autocrat",
+      "Taskmaster"
     ],
-    "explanation": "It is built from the Greek nyx, nyktos, meaning night. The same root lies behind Latin nox and so 'nocturnal', and 'nyctalopia' is the medical term for night blindness.",
-    "hook": "Nyx was the Greek goddess of night, and nyctophobia is fear of her realm."
+    "explanation": "Jean Martinet introduced regular marching step, standardised bayonets and relentless discipline to France's infantry before being accidentally killed by friendly artillery fire at the Siege of Duisburg in 1672.",
+    "hook": "Louis XIV's relentless drillmaster Jean Martinet turned his surname into a noun."
   },
   {
     "id": "lang_307",
@@ -4315,15 +4315,15 @@
     "id": "lang_311",
     "category": "language",
     "difficulty": "medium",
-    "question": "What is the scientific study of caves called?",
-    "answer": "Speleology",
+    "question": "Which word for a person who flatters the powerful for personal gain comes from ancient Greek for 'fig-shower' — a nickname for Athenian informers who dobbed in illegal fig smugglers?",
+    "answer": "Sycophant",
     "distractors": [
-      "Seismology",
-      "Vulcanology",
-      "Pedology"
+      "Toady",
+      "Flunkey",
+      "Lackey"
     ],
-    "explanation": "It comes from the Greek spelaion, cave. A speleologist studies cave formation, such as stalactites, and cave life, while 'spelunking' is the more casual American word for exploring them.",
-    "hook": "Spelaion is cave, so speleology is the cave-ology."
+    "explanation": "Greek sykophantes paired sykon (fig) with phainein (to show or reveal), originally mocking spiteful informants in classical Athens before shifting into English for obsequious yes-men and brown-nosers.",
+    "hook": "A sycophant was originally an ancient Greek 'fig-revealer' dobbing in smugglers."
   },
   {
     "id": "lang_312",
@@ -5309,12 +5309,12 @@
     "id": "lang_382",
     "category": "language",
     "difficulty": "easy",
-    "question": "What is the common name for the mistake of writing 'DVD's $2' with an apostrophe before a plural s?",
+    "question": "What is the affectionate name for the classic market-stall punctuation slip of writing 'Apple's $2' or 'DVD's' before a plural s?",
     "answer": "The greengrocer's apostrophe",
     "distractors": [
-      "The grocer's comma",
-      "The butcher's colon",
-      "The baker's hyphen"
+      "The butcher's apostrophe",
+      "The milkman's apostrophe",
+      "The baker's apostrophe"
     ],
     "explanation": "Market stalls and shop signs are the classic home of this error, hence the name, which is sometimes written 'greengrocers' apostrophe'. Ordinary plurals take no apostrophe; it is reserved for possession and for contractions.",
     "hook": "Plurals take no apostrophe, even on a shop sign."
@@ -5323,15 +5323,15 @@
     "id": "lang_383",
     "category": "language",
     "difficulty": "easy",
-    "question": "Which single-letter English word is always written as a capital, wherever it falls in a sentence?",
-    "answer": "I",
+    "question": "Which common English word for a sudden outburst of anger comes from the old Norse word for a bear-shirt worn by frenzied Viking warriors?",
+    "answer": "Berserk",
     "distractors": [
-      "A",
-      "U",
-      "E"
+      "Amok",
+      "Rampage",
+      "Ruckus"
     ],
-    "explanation": "The pronoun 'I' is always a capital letter, even in the middle of a sentence. 'A' is capitalised only when it begins a sentence or a title.",
-    "hook": "One letter that never sits small in a sentence."
+    "explanation": "Old Norse berserkr combined björn (bear) and serkr (coat or shirt) for Norse fighters who worked themselves into a trance-like fury before battle. Sir Walter Scott helped bring the noun into English in the 1820s, and 'going berserk' followed soon after.",
+    "hook": "Berserk comes straight from the Old Norse 'bear-shirt' warriors."
   },
   {
     "id": "lang_384",
@@ -5463,7 +5463,7 @@
     "id": "lang_394",
     "category": "language",
     "difficulty": "medium",
-    "question": "The star-shaped mark * takes its name from the Greek for what?",
+    "question": "The typographical mark * (asterisk), used to point readers to a footnote, takes its name from the Greek for what?",
     "answer": "Little star",
     "distractors": [
       "Small spark",
@@ -5673,15 +5673,15 @@
     "id": "lang_409",
     "category": "language",
     "difficulty": "easy",
-    "question": "Which apostle lends his name to a person who refuses to believe without proof?",
-    "answer": "Thomas",
+    "question": "Which everyday word for an uninvited freeloader comes from ancient Greek for a dinner guest who flattered the host for a free meal?",
+    "answer": "Parasite",
     "distractors": [
-      "Peter",
-      "Andrew",
-      "Philip"
+      "Sycophant",
+      "Scrounger",
+      "Hanger-on"
     ],
-    "explanation": "In the Gospel of John, Thomas said he would not believe Jesus had risen until he could touch the wounds himself. Jesus later appeared and invited him to do exactly that.",
-    "hook": "Thomas wanted to touch the wounds before he would trust the story."
+    "explanation": "Greek parasitos literally meant 'beside the grain' — someone who ate at another person's table, originally a minor temple official before comic playwrights mocked smooth-talking moochers. Biology only borrowed the word for tapeworms and ticks centuries later.",
+    "hook": "Long before biology claimed it, a Greek parasitos was a freeloader at dinner."
   },
   {
     "id": "lang_410",
@@ -5830,9 +5830,9 @@
     "question": "In Australian slang, what does it mean to be 'toey'?",
     "answer": "Restless or nervy",
     "distractors": [
-      "Barefoot",
-      "Ticklish",
-      "Clumsy"
+      "Barefoot outdoors",
+      "Easily tickled",
+      "Clumsy on stage"
     ],
     "explanation": "A toey person or animal is jumpy and unable to settle. Australians use it of anxious people as well as animals. Its origin is uncertain; a popular suggestion is racehorses fretting at the barrier, but this is not confirmed.",
     "hook": "Toey is a bundle of nerves that cannot sit still."
@@ -6387,15 +6387,15 @@
     "id": "lang_460",
     "category": "language",
     "difficulty": "hard",
-    "question": "Which 45-letter word for a lung disease caused by inhaling very fine silica dust is the longest in major English dictionaries?",
-    "answer": "Pneumonoultramicroscopicsilicovolcanoconiosis",
+    "question": "Which word for a fictional utopia's dark twin was first coined by John Stuart Mill in an 1868 House of Commons speech about Ireland?",
+    "answer": "Dystopia",
     "distractors": [
-      "Floccinaucinihilipilification",
-      "Antidisestablishmentarianism",
-      "Supercalifragilisticexpialidocious"
+      "Cacotopia",
+      "Anomie",
+      "Autocracy"
     ],
-    "explanation": "The word was coined in 1935, reportedly by the president of the National Puzzlers' League, to be as long as possible. Floccinaucinihilipilification has 29 letters and means the act of judging something worthless.",
-    "hook": "Forty-five letters, made up by puzzlers to win the title."
+    "explanation": "Replying to a government land policy he thought worse than utopian, Mill told MPs it would be 'too complimentary to call them Utopians; they ought rather to be called dys-topians, or caco-topians'. Jeremy Bentham had floated cacotopia fifty years earlier, but Mill's coinage won out.",
+    "hook": "John Stuart Mill coined 'dystopia' in Parliament in 1868 to roast government policy."
   },
   {
     "id": "lang_461",
@@ -6485,29 +6485,29 @@
     "id": "lang_467",
     "category": "language",
     "difficulty": "easy",
-    "question": "In the Harry Potter books, 'Tom Marvolo Riddle' rearranges to spell which sentence?",
-    "answer": "I am Lord Voldemort",
+    "question": "Which word for a long, rambling, tedious procedure descends from the 'Ragman Roll', a bulky medieval parchment recording Scottish nobles' oaths to Edward I?",
+    "answer": "Rigmarole",
     "distractors": [
-      "I am Salazar Slytherin",
-      "I wield dark magic",
-      "Tom is the Dark Lord"
+      "Ballyhoo",
+      "Farrago",
+      "Brouhaha"
     ],
-    "explanation": "The anagram is revealed in the second book, Harry Potter and the Chamber of Secrets, when Harry sees the letters rearranged. J.K. Rowling chose a middle name, Marvolo, that used exactly the right letters.",
-    "hook": "Rearrange the name Tom Marvolo Riddle and the villain unmasks himself."
+    "explanation": "In 1296 nearly two thousand Scottish nobles and clergy signed sealed parchments of fealty to England's Edward I, stitched into long rolls with dangling ribbon seals nicknamed the Ragman Roll. Over the centuries 'ragman roll' slurred into 'rigmarole' for any endless list or palaver.",
+    "hook": "Rigmarole is the medieval Ragman Roll of seals slurred into modern English."
   },
   {
     "id": "lang_468",
     "category": "language",
     "difficulty": "easy",
-    "question": "Which of these common words breaks the spelling rule 'i before e, except after c'?",
-    "answer": "Weird",
+    "question": "Which everyday word for an unpaid bill or a bar account began as a notched stick of wood split in two so neither side could cheat?",
+    "answer": "Tally",
     "distractors": [
-      "Believe",
-      "Receive",
-      "Field"
+      "Ledger",
+      "Docket",
+      "Voucher"
     ],
-    "explanation": "The rhyme works for words with an 'ee' sound, which is why 'believe' and 'receive' both obey it. Weird, seize, protein and species are among the many exceptions, so some people add that the rule only holds if the sound is 'ee'.",
-    "hook": "The rule is weird because 'weird' itself breaks it."
+    "explanation": "From Latin talea (a rod or twig), medieval tally sticks had notches carved across the wood and were then split lengthwise: the creditor kept the 'stock' and the debtor kept the 'foil'. The British Exchequer only stopped using them in 1826, and burning the old sticks accidentally torched Parliament in 1834.",
+    "hook": "A tally began as a notched wooden stick — and burning old ones torched Westminster."
   },
   {
     "id": "lang_469",
@@ -6555,15 +6555,15 @@
     "id": "lang_472",
     "category": "language",
     "difficulty": "medium",
-    "question": "Which of these words contains none of the letters a, e, i, o or u?",
-    "answer": "Rhythm",
+    "question": "Which everyday word for an awkward social blunder comes from a French phrase literally meaning 'false step'?",
+    "answer": "Faux pas",
     "distractors": [
-      "Rhyme",
-      "Syrup",
-      "Lyric"
+      "Carte blanche",
+      "Bête noire",
+      "Coup de grâce"
     ],
-    "explanation": "The letter y is doing the work of a vowel in 'rhythm', which comes from the Greek rhythmos, meaning flow or measured movement. It is one of the longest common English words without a, e, i, o or u.",
-    "hook": "Rhythm has no vowels, but it still keeps the beat."
+    "explanation": "Borrowed from French in the seventeenth century, faux pas originally described a horse stumbling before it shifted to etiquette and polite company. English kept the French spelling and silent final consonants intact.",
+    "hook": "A faux pas is literally a false step in polite company."
   },
   {
     "id": "lang_473",
@@ -6583,15 +6583,15 @@
     "id": "lang_474",
     "category": "language",
     "difficulty": "medium",
-    "question": "Which of these is the only common English word that ends in the letters 'mt'?",
-    "answer": "Dreamt",
+    "question": "Which English word for a chaotic, noisy crowd takes its name from London's oldest psychiatric hospital?",
+    "answer": "Bedlam",
     "distractors": [
-      "Learnt",
-      "Burnt",
-      "Spelt"
+      "Mayhem",
+      "Havoc",
+      "Pandemonium"
     ],
-    "explanation": "Dreamt is an alternative past tense of 'dream', now more common in British and Australian English than in American usage. Learnt, burnt and spelt are similar past forms but end in 'nt' or 'lt'.",
-    "hook": "Only a dream could end in m-t."
+    "explanation": "The Hospital of St Mary of Bethlehem, founded in London in 1247, was shortened in everyday speech to Bethlem and then Bedlam. By the 1600s its name had passed into English as a synonym for uproar and confusion.",
+    "hook": "Bedlam is St Mary of Bethlehem shortened into chaos."
   },
   {
     "id": "lang_475",
@@ -6639,15 +6639,15 @@
     "id": "lang_478",
     "category": "language",
     "difficulty": "medium",
-    "question": "In standard English Scrabble, how many points is the letter Q worth?",
-    "answer": "10",
+    "question": "Sir Walter Scott popularised which term in Ivanhoe (1820) for a medieval mercenary knight whose spear was for hire to whichever lord paid most — now used for self-employed workers?",
+    "answer": "Freelance",
     "distractors": [
-      "8",
-      "5",
-      "12"
+      "Maverick",
+      "Yeoman",
+      "Journeyman"
     ],
-    "explanation": "Q and Z are the joint highest-scoring tiles at ten points each, while J and X are worth eight. Each tile's value reflects how rare the letter is in English, as worked out from front-page counts in the New York Times.",
-    "hook": "Q and Z both max out at ten."
+    "explanation": "In Ivanhoe, a baron boasts of his 'Free Lances', knights unattached to any feudal lord who sold their services campaign by campaign. By the late nineteenth century, journalists and writers had borrowed the phrase for independent work paid by the piece.",
+    "hook": "A freelancer was once a medieval knight with a 'free lance' for hire."
   },
   {
     "id": "lang_479",
@@ -6667,15 +6667,15 @@
     "id": "lang_480",
     "category": "language",
     "difficulty": "medium",
-    "question": "The mnemonic 'one collar and two sleeves' helps people spell which word?",
-    "answer": "Necessary",
+    "question": "Which English word for a disastrous defeat originally referred to a victory so costly that the winner could scarcely afford another one?",
+    "answer": "Pyrrhic",
     "distractors": [
-      "Accommodate",
-      "Embarrass",
-      "Occasion"
+      "Draconian",
+      "Spartan",
+      "Quixotic"
     ],
-    "explanation": "The word has a single 'c' (the collar) and two 's' letters (the sleeves) in the middle. Accommodate, embarrass and occasion are other classic spelling traps, each with its own double letters.",
-    "hook": "A shirt has one collar and two sleeves: n-e-c-e-s-s-a-r-y."
+    "explanation": "King Pyrrhus of Epirus beat the Romans at Heraclea and Asculum in 280-279 BCE, but lost so many officers and soldiers that he supposedly remarked, 'One more such victory and we are undone.' Today the phrase 'Pyrrhic victory' marks any win that ruins the winner.",
+    "hook": "King Pyrrhus won the battle and lost the war: a Pyrrhic victory."
   },
   {
     "id": "lang_481",
@@ -6714,7 +6714,7 @@
     "distractors": [
       "Four",
       "Five",
-      "Eight"
+      "Seven"
     ],
     "explanation": "A sonnet has fourteen lines, so after the eight lines of the octave there are six left. In a Petrarchan sonnet the turn, called the volta, usually falls between the two sections.",
     "hook": "Eight plus six makes the full fourteen."
@@ -6765,15 +6765,15 @@
     "id": "lang_487",
     "category": "language",
     "difficulty": "hard",
-    "question": "Which of these words contains each of the five vowels exactly once?",
-    "answer": "Facetious",
+    "question": "Which word for empty political nonsense comes from a North Carolina county whose congressman insisted on making a pointless speech purely for the folks back home?",
+    "answer": "Bunkum",
     "distractors": [
-      "Delicious",
-      "Cautious",
-      "Mysterious"
+      "Balderdash",
+      "Poppycock",
+      "Humbug"
     ],
-    "explanation": "The letters a, e, i, o and u appear in order in 'facetious', and 'abstemious' does the same. Delicious, cautious and mysterious each miss at least one vowel, and the vowels in 'facetious' run in alphabetical order.",
-    "hook": "Facetious runs through the vowels in alphabetical order: a-e-i-o-u."
+    "explanation": "In 1820 Representative Felix Walker held up a debate on the Missouri Compromise to deliver a rambling speech 'for Buncombe', meaning his home county. Newspapers mocked the stunt, the spelling relaxed to bunkum, and Henry Ford later trimmed it to 'bunk'.",
+    "hook": "Bunkum (and 'bunk') came from a congressman speaking purely for Buncombe County."
   },
   {
     "id": "lang_488",

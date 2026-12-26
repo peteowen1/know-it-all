@@ -17,43 +17,43 @@
     "id": "art_002",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote Pride and Prejudice?",
-    "answer": "Jane Austen",
+    "question": "Which beloved 1813 Jane Austen novel was originally drafted under the working title 'First Impressions' — and rejected sight unseen by a London publisher in 1797?",
+    "answer": "Pride and Prejudice",
     "distractors": [
-      "Charlotte Brontë",
-      "George Eliot",
-      "Fanny Burney"
+      "Sense and Sensibility",
+      "Emma",
+      "Persuasion"
     ],
-    "explanation": "Published anonymously in 1813 as 'by the author of Sense and Sensibility', it was first drafted in the 1790s under the title First Impressions. Austen published four novels in her lifetime; Northanger Abbey and Persuasion came out together after her death in 1817.",
-    "hook": "Before it was Pride and Prejudice it was First Impressions, which is exactly what Lizzy gets wrong about Darcy."
+    "explanation": "Austen's father sent the early manuscript to publisher Thomas Cadell, who turned it down by return post without even reading it. Revised sixteen years later as Pride and Prejudice, it sold out its first print run within months.",
+    "hook": "Rejected unread as 'First Impressions', it became Pride and Prejudice."
   },
   {
     "id": "art_003",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which artist painted the Mona Lisa?",
-    "answer": "Leonardo da Vinci",
+    "question": "Which Renaissance portrait only became the world's most famous painting after an Italian handyman walked out of the Louvre with it hidden under his smock in August 1911?",
+    "answer": "The Mona Lisa",
     "distractors": [
-      "Michelangelo",
-      "Sandro Botticelli",
-      "Raphael"
+      "Girl with a Pearl Earring",
+      "The Birth of Venus",
+      "Lady with an Ermine"
     ],
-    "explanation": "Leonardo worked on it from about 1503 until near his death in 1519, and it hangs in the Louvre. It became a global celebrity after Vincenzo Peruggia, an Italian handyman, walked out of the Louvre with it in 1911; it was missing for more than two years.",
-    "hook": "Peruggia made her famous: the empty wall drew bigger crowds than the painting had."
+    "explanation": "Before Vincenzo Peruggia hid in a Louvre broom cupboard overnight and stole it, Leonardo's small poplar-panel portrait was admired by scholars but rarely mobbed. Crowds queued just to stare at the empty nails on the wall during the two-year hunt.",
+    "hook": "The 1911 Louvre heist turned The Mona Lisa into a global superstar."
   },
   {
     "id": "art_004",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the play Romeo and Juliet?",
-    "answer": "William Shakespeare",
+    "question": "In Shakespeare's Romeo and Juliet, when Juliet asks 'O Romeo, Romeo, wherefore art thou Romeo?', what is she actually asking him?",
+    "answer": "Why he has to belong to the Montague family",
     "distractors": [
-      "Christopher Marlowe",
-      "Ben Jonson",
-      "Thomas Kyd"
+      "Where he is hiding beneath her balcony in the dark",
+      "How he managed to climb the orchard walls unseen",
+      "Whether he still loves Rosaline more than her"
     ],
-    "explanation": "Written in the mid-1590s, it drew on Arthur Brooke's 1562 poem The Tragicall Historye of Romeus and Juliet, itself taken from Italian tales set in Verona. Quiz-setters like the fact that 'wherefore art thou Romeo' means 'why are you Romeo', not 'where are you'.",
-    "hook": "'Wherefore' means why: Juliet is asking why he has to be a Montague, not where he is."
+    "explanation": "In Elizabethan English, 'wherefore' meant 'why', not 'where'. Juliet is wishing he were not named Montague — which is why her very next line pleads, 'Deny thy father and refuse thy name.'",
+    "hook": "'Wherefore' means why: Juliet is asking why Romeo has to be a Montague."
   },
   {
     "id": "art_005",
@@ -73,15 +73,15 @@
     "id": "art_006",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who painted The Starry Night?",
-    "answer": "Vincent van Gogh",
+    "question": "Vincent van Gogh painted his swirling masterpiece The Starry Night in June 1889 looking out through iron window bars from which institution?",
+    "answer": "The asylum at Saint-Rémy-de-Provence",
     "distractors": [
-      "Paul Gauguin",
-      "Claude Monet",
-      "Paul Cézanne"
+      "The Yellow House in Arles",
+      "A hospital ward in Paris",
+      "Dr Gachet's clinic in Auvers"
     ],
-    "explanation": "Painted in June 1889 from his room at the asylum at Saint-Rémy-de-Provence, it shows the view before sunrise with the village added from imagination. It hangs in the Museum of Modern Art in New York, and Van Gogh was dissatisfied with it, calling it a failure in a letter.",
-    "hook": "The asylum window was real, the village was invented, and Vincent thought it had failed."
+    "explanation": "After cutting off part of his ear in Arles, Van Gogh checked himself into Saint-Paul-de-Mausole asylum, where he painted the dawn view from his upper window — adding an imagined Dutch-style church steeple that was not actually outside.",
+    "hook": "Van Gogh painted The Starry Night through the barred window of Saint-Rémy asylum."
   },
   {
     "id": "art_007",
@@ -129,15 +129,15 @@
     "id": "art_010",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which author wrote the dystopian novel Nineteen Eighty-Four?",
-    "answer": "George Orwell",
+    "question": "George Orwell finished typing Nineteen Eighty-Four while gravely ill with tuberculosis in a remote farmhouse on which Scottish island?",
+    "answer": "Jura",
     "distractors": [
-      "Aldous Huxley",
-      "Ray Bradbury",
-      "Anthony Burgess"
+      "Skye",
+      "Islay",
+      "Mull"
     ],
-    "explanation": "Orwell, born Eric Blair, wrote it on the Scottish island of Jura while seriously ill with tuberculosis; it was published in 1949 and he died in January 1950. Big Brother, Room 101, doublethink and the Thought Police all come from it.",
-    "hook": "Room 101 was a real BBC meeting room Orwell sat in during the war."
+    "explanation": "Living at isolated Barnhill on Jura in the Inner Hebrides — miles from the nearest shop or phone — Orwell nearly drowned in the Corryvreckan whirlpool with his young son before finishing the manuscript in late 1948.",
+    "hook": "Orwell raced tuberculosis on remote Scottish island Jura to finish 1984."
   },
   {
     "id": "art_011",
@@ -157,15 +157,15 @@
     "id": "art_012",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the Harry Potter series?",
-    "answer": "J.K. Rowling",
+    "question": "When Bloomsbury printed the first UK edition of Harry Potter and the Philosopher's Stone in 1997, why did it ask Joanne Rowling to publish under initials instead of her first name?",
+    "answer": "It worried young boys would skip a fantasy book written by a woman",
     "distractors": [
-      "Philip Pullman",
-      "Roald Dahl",
-      "Anthony Horowitz"
+      "Another British children's author already published as Joanne Rowling",
+      "She wanted to keep her writing secret from her Edinburgh teaching job",
+      "Her agent wanted the spine to match J.R.R. Tolkien's initials"
     ],
-    "explanation": "Harry Potter and the Philosopher's Stone was rejected by twelve publishers before Bloomsbury took it in 1996 (it was published in June 1997), reportedly after the chairman's eight-year-old daughter read the first chapter. Rowling was told to use initials so boys would not be put off; the K (Kathleen) is borrowed from her grandmother.",
-    "hook": "Joanne Rowling has no middle name: the K was invented to hide that she was a woman."
+    "explanation": "Having no middle name of her own, Rowling borrowed 'K' from her paternal grandmother Kathleen. Bloomsbury printed just 500 hardback copies of that first run — 300 of which went to libraries — and mint survivors now fetch six figures.",
+    "hook": "No middle name of her own: Joanne Rowling borrowed grandmother Kathleen's K."
   },
   {
     "id": "art_013",
@@ -185,29 +185,29 @@
     "id": "art_014",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the novel To Kill a Mockingbird?",
-    "answer": "Harper Lee",
+    "question": "In Harper Lee's To Kill a Mockingbird, the quirky young neighbour Dill — who visits Maycomb each summer and obsesses over Boo Radley — was modelled on which famous real-life writer?",
+    "answer": "Truman Capote",
     "distractors": [
-      "Flannery O'Connor",
-      "Carson McCullers",
-      "Eudora Welty"
+      "William Faulkner",
+      "Tennessee Williams",
+      "Carson McCullers"
     ],
-    "explanation": "Published in 1960, it won the 1961 Pulitzer Prize for Fiction and is narrated by Scout Finch, whose father Atticus defends Tom Robinson. Go Set a Watchman, published in 2015, was an earlier draft featuring an adult Scout.",
-    "hook": "Lee's only other novel was really her first draft, released 55 years later."
+    "explanation": "Capote spent childhood summers next door to Lee in Monroeville, Alabama, where the two typed detective stories on an old Underwood. Years later Lee travelled to Kansas with Capote to help research In Cold Blood.",
+    "hook": "Childhood neighbour Truman Capote inspired Dill in To Kill a Mockingbird."
   },
   {
     "id": "art_015",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which composer wrote The Four Seasons?",
+    "question": "Which Venetian Baroque composer, nicknamed 'the Red Priest' for his flaming hair, spent decades teaching music to orphaned girls at the Ospedale della Pietà?",
     "answer": "Antonio Vivaldi",
     "distractors": [
-      "Johann Sebastian Bach",
-      "George Frideric Handel",
-      "Arcangelo Corelli"
+      "Claudio Monteverdi",
+      "Tomaso Albinoni",
+      "Domenico Scarlatti"
     ],
-    "explanation": "The four violin concertos were published in 1725 in a set called The Contest Between Harmony and Invention. Each comes with a sonnet, possibly by Vivaldi himself, describing birdsong, storms and shivering in the snow; Vivaldi was a priest nicknamed 'the Red Priest' for his hair.",
-    "hook": "The Red Priest wrote a poem for each season so you would know which bird the violin is copying."
+    "explanation": "Ordained as a priest in 1703, Vivaldi stopped saying Mass because of what he called 'tightness of the chest' — likely asthma — and wrote hundreds of concertos, including The Four Seasons, for the Pietà's celebrated all-female orchestra.",
+    "hook": "'The Red Priest' Antonio Vivaldi wrote concertos for Venice's orphanage orchestra."
   },
   {
     "id": "art_016",
@@ -227,15 +227,15 @@
     "id": "art_017",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote The Great Gatsby?",
-    "answer": "F. Scott Fitzgerald",
+    "question": "Before settling on The Great Gatsby in 1925, F. Scott Fitzgerald nearly published his Jazz Age masterpiece under which decidedly less glamorous working title?",
+    "answer": "Trimalchio in West Egg",
     "distractors": [
-      "Ernest Hemingway",
-      "John Steinbeck",
-      "William Faulkner"
+      "The Green Light on the Dock",
+      "Echoes of Long Island",
+      "A Millionaire from Dakota"
     ],
-    "explanation": "Published in 1925, it sold poorly and Fitzgerald died in 1940 believing himself a failure. Around 150,000 copies were handed to American servicemen as Armed Services Editions in 1945, which helped turn it into a classic; the narrator is Nick Carraway.",
-    "hook": "The US army made Gatsby great by handing it out to soldiers after Fitzgerald had died."
+    "explanation": "Trimalchio is a vulgar newly rich host in the Roman satire Satyricon; Fitzgerald's editor Maxwell Perkins begged him to pick something readers could actually pronounce. Even after publication, Fitzgerald wired to ask if it was too late to switch to Under the Red, White, and Blue.",
+    "hook": "Editor Maxwell Perkins saved The Great Gatsby from being called 'Trimalchio in West Egg'."
   },
   {
     "id": "art_018",
@@ -255,15 +255,15 @@
     "id": "art_019",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the epic poem The Odyssey?",
-    "answer": "Homer",
+    "question": "In Homer's Odyssey, what clever alias does Odysseus give the Cyclops Polyphemus so that the blinded giant's cries for help sound absurd to his fellow giants?",
+    "answer": "Nobody",
     "distractors": [
-      "Virgil",
-      "Ovid",
-      "Hesiod"
+      "Stranger",
+      "Ghost",
+      "Shadow"
     ],
-    "explanation": "The Odyssey follows Odysseus's ten-year voyage home from Troy to Ithaca, and the Iliad covers a few weeks of the Trojan War itself. Virgil's Latin Aeneid was Rome's answer to both, following the Trojan Aeneas.",
-    "hook": "Homer is Greek and told both halves; Virgil is Roman and wrote the fan sequel."
+    "explanation": "Odysseus introduces himself as Outis ('Nobody'), so when Polyphemus bellows to neighbouring Cyclopes that 'Nobody is hurting me!', they shrug and tell him to pray to Poseidon instead — letting Odysseus slip out under the sheep.",
+    "hook": "Odysseus tricks the Cyclops with the oldest pun in literature: 'Nobody'."
   },
   {
     "id": "art_020",
@@ -311,15 +311,15 @@
     "id": "art_023",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the Chronicles of Narnia?",
-    "answer": "C.S. Lewis",
+    "question": "Which Oxford literary drinking circle counted both J.R.R. Tolkien and C.S. Lewis as members, meeting at The Eagle and Child pub to read unfinished chapters of Narnia and Middle-earth?",
+    "answer": "The Inklings",
     "distractors": [
-      "J.R.R. Tolkien",
-      "George MacDonald",
-      "Kenneth Grahame"
+      "The Bloomsbury Group",
+      "The Algonquin Round Table",
+      "The Pre-Raphaelites"
     ],
-    "explanation": "The Lion, the Witch and the Wardrobe came out in 1950 and was the first of seven books, although The Magician's Nephew is set earlier. Lewis and Tolkien were close friends in the Oxford writers' group the Inklings, but Tolkien disliked Narnia's mix of myths.",
-    "hook": "Tolkien was his best friend and thought putting Father Christmas in Narnia was a mess."
+    "explanation": "Meeting on Tuesday mornings in the pub's back room (nicknamed the Rabbit Room), the Inklings traded blunt critiques — Tolkien famously disliked Lewis tossing Father Christmas and talking beavers into the same fantasy world.",
+    "hook": "Tolkien and Lewis road-tested Middle-earth and Narnia with the Inklings."
   },
   {
     "id": "art_024",
@@ -339,15 +339,15 @@
     "id": "art_025",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the novel Frankenstein?",
-    "answer": "Mary Shelley",
+    "question": "Mary Shelley began writing Frankenstein at just 18 during the gloomy, volcanic 'Year Without a Summer' of 1816, after Lord Byron issued a ghost-story challenge beside which Swiss lake?",
+    "answer": "Lake Geneva",
     "distractors": [
-      "Bram Stoker",
-      "Emily Brontë",
-      "Percy Bysshe Shelley"
+      "Lake Lucerne",
+      "Lake Zurich",
+      "Lake Como"
     ],
-    "explanation": "Mary Shelley was eighteen when she came up with the story during a wet summer at Lake Geneva in 1816, in a ghost-story contest with Lord Byron and Percy Shelley. Published in 1818, its subtitle is The Modern Prometheus, and Frankenstein is the scientist, not the creature.",
-    "hook": "Frankenstein is the doctor; the monster never gets a name."
+    "explanation": "Ash from Indonesia's 1815 Mount Tambora eruption trapped Mary, Percy Shelley, Byron and doctor John Polidori indoors at Villa Diodati. The same stormy contest also spawned Polidori's The Vampyre, grandfather of Dracula.",
+    "hook": "Tambora's volcanic rain trapped Mary Shelley at Lake Geneva and birthed Frankenstein."
   },
   {
     "id": "art_026",
@@ -395,29 +395,29 @@
     "id": "art_029",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which Italian artist painted The Birth of Venus?",
-    "answer": "Sandro Botticelli",
+    "question": "In Sandro Botticelli's 1480s masterpiece The Birth of Venus, the goddess of love drifts toward the shore of Cyprus standing atop what oversized natural object?",
+    "answer": "A giant scallop shell",
     "distractors": [
-      "Titian",
-      "Raphael",
-      "Filippo Lippi"
+      "A marble dolphin",
+      "A white swan's back",
+      "A woven reed raft"
     ],
-    "explanation": "Painted in the mid-1480s and now in the Uffizi in Florence, it shows the goddess arriving on a shell, blown ashore by the west wind Zephyr. It was one of the first large Tuscan paintings on canvas, and one of the first to show a nude figure from classical myth at that scale.",
-    "hook": "Venus arrives on a scallop shell, the same kind of shell as the Shell petrol logo."
+    "explanation": "Painted for the Medici circle and now hanging in Florence's Uffizi Gallery, the tempera-on-canvas work was among the first monumental non-religious nudes in Western art since classical antiquity.",
+    "hook": "Botticelli's Venus sails into Florence's Uffizi standing on a giant scallop shell."
   },
   {
     "id": "art_030",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Who wrote the play A Streetcar Named Desire?",
-    "answer": "Tennessee Williams",
+    "question": "Tennessee Williams named A Streetcar Named Desire after a real public transit route that rattled through the French Quarter of which American city?",
+    "answer": "New Orleans",
     "distractors": [
-      "Arthur Miller",
-      "Eugene O'Neill",
-      "William Inge"
+      "Memphis",
+      "Savannah",
+      "Charleston"
     ],
-    "explanation": "It opened on Broadway in 1947, won the 1948 Pulitzer Prize, and made Marlon Brando a star as Stanley Kowalski yelling 'Stella!'. Blanche DuBois arrives in New Orleans on a streetcar line that really was called Desire.",
-    "hook": "The Desire streetcar was a real New Orleans tram line."
+    "explanation": "In the 1940s New Orleans really did run a tram marked 'Desire' down Bourbon and Royal Streets toward Desire Street, plus another named 'Cemeteries' — giving Blanche DuBois her unforgettable opening line about transferring between the two.",
+    "hook": "You really could catch the Desire tram through New Orleans' French Quarter."
   },
   {
     "id": "art_031",
@@ -479,15 +479,15 @@
     "id": "art_035",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which playwright wrote The Importance of Being Earnest?",
-    "answer": "Oscar Wilde",
+    "question": "In Oscar Wilde's The Importance of Being Earnest, the infant Jack Worthing is famously discovered abandoned inside what mundane piece of railway property at Victoria Station?",
+    "answer": "A leather handbag",
     "distractors": [
-      "George Bernard Shaw",
-      "Noël Coward",
-      "Arthur Wing Pinero"
+      "A wicker laundry basket",
+      "A brass birdcage",
+      "A velvet hatbox"
     ],
-    "explanation": "It opened in London on 14 February 1895, and within months Wilde was convicted of gross indecency and sentenced to two years' hard labour. The handbag in which baby Jack was left at Victoria Station gives Lady Bracknell the famous line 'A handbag?'.",
-    "hook": "His biggest hit and his arrest came within three months of each other."
+    "explanation": "Lady Bracknell's horrified shriek — 'A handbag?!' — became one of the most quoted lines in English theatre, delivered with icy perfection by Edith Evans in 1952. Wilde wrote the farce at the height of his fame in 1895.",
+    "hook": "Lady Bracknell's immortal gasp: 'A handbag?!' at Victoria Station."
   },
   {
     "id": "art_036",
@@ -591,15 +591,15 @@
     "id": "art_043",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which Russian novelist wrote War and Peace?",
-    "answer": "Leo Tolstoy",
+    "question": "Leo Tolstoy's wife Sofia famously copied out the entire sprawling manuscript of War and Peace by hand — working by candlelight from his near-illegible drafts — how many times?",
+    "answer": "Seven times",
     "distractors": [
-      "Fyodor Dostoevsky",
-      "Ivan Turgenev",
-      "Nikolai Gogol"
+      "Twice",
+      "Three times",
+      "Twelve times"
     ],
-    "explanation": "It appeared in instalments from 1865 and as a book in 1869, following aristocratic families through Napoleon's 1812 invasion of Russia. Tolstoy said it was not a novel; it runs to about 580,000 words, and whole passages are in French, the language of the Russian upper class.",
-    "hook": "Tolstoy insisted it was not a novel, and his characters often speak French, not Russian."
+    "explanation": "Over six years in the 1860s, Sofia Tolstaya deciphered Tolstoy's frantic scrawls, cross-outs and margin scribbles seven complete times while raising young children, sometimes using a magnifying glass to read his handwriting.",
+    "hook": "Sofia Tolstaya hand-copied War and Peace seven times from Leo's messy drafts."
   },
   {
     "id": "art_044",
@@ -661,15 +661,15 @@
     "id": "art_048",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which Dutch painter created The Night Watch?",
-    "answer": "Rembrandt",
+    "question": "Rembrandt's monumental militia portrait The Night Watch actually takes place in broad daylight — how did it end up with its famous nocturnal nickname?",
+    "answer": "Centuries of darkened varnish and soot made the daytime scene look like night",
     "distractors": [
-      "Johannes Vermeer",
-      "Frans Hals",
-      "Ferdinand Bol"
+      "Rembrandt ran out of white lead pigment halfway through painting the sky",
+      "A 1715 Amsterdam town hall fire blackened the upper half of the canvas",
+      "Its original Dutch title was mistranslated by a 19th-century English guidebook"
     ],
-    "explanation": "Finished in 1642, it is a group portrait of a civic militia company, and the 'night' is dirty varnish; the scene is set in daylight. It was trimmed in 1715 to fit a wall in Amsterdam's town hall, and now hangs in the Rijksmuseum.",
-    "hook": "It is not a night scene at all: the darkness was grime on the varnish."
+    "explanation": "When restorers stripped yellowed varnish off the canvas in the 1940s, Captain Frans Banninck Cocq's company stepped back into afternoon sunlight. The canvas was also trimmed on all four sides in 1715 just to fit between two doors at Amsterdam Town Hall.",
+    "hook": "Dirty old varnish fooled viewers into calling Rembrandt's daytime scene The Night Watch."
   },
   {
     "id": "art_049",
@@ -689,15 +689,15 @@
     "id": "art_050",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which Irish writer wrote Ulysses?",
-    "answer": "James Joyce",
+    "question": "James Joyce set the entire sprawling action of his modernist landmark Ulysses on a single date — 16 June 1904, now celebrated globally as Bloomsday. Why did he pick that exact day?",
+    "answer": "It was the date of his first walk and romantic outing with his future wife Nora Barnacle",
     "distractors": [
-      "Samuel Beckett",
-      "Oscar Wilde",
-      "Flann O'Brien"
+      "It was the day Dublin's electric tram network officially opened",
+      "It marked the centenary of the Act of Union between Britain and Ireland",
+      "It was the day he failed his final medical exam in Paris"
     ],
-    "explanation": "Published in Paris in 1922, it follows Leopold Bloom through Dublin on a single day, 16 June 1904, now celebrated as Bloomsday. That was the date of Joyce's first outing with Nora Barnacle, whom he later married, and the book's structure mirrors Homer's Odyssey.",
-    "hook": "Ulysses is the Latin name for Odysseus: Joyce's Dublin day retells Homer's ten-year voyage."
+    "explanation": "Six days after spotting Galway chambermaid Nora Barnacle on Nassau Street, Joyce walked out with her to Ringsend on 16 June 1904. Immortalising the date turned Leopold Bloom's wanderings into literature's favourite love letter.",
+    "hook": "Bloomsday (16 June 1904) commemorates James Joyce's first date with Nora Barnacle."
   },
   {
     "id": "art_051",
@@ -759,15 +759,15 @@
     "id": "art_055",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which playwright wrote Waiting for Godot?",
-    "answer": "Samuel Beckett",
+    "question": "Irish playwright Samuel Beckett originally wrote his bleak comic masterpiece Waiting for Godot in which language before translating it into English himself?",
+    "answer": "French",
     "distractors": [
-      "Harold Pinter",
-      "Eugène Ionesco",
-      "Tom Stoppard"
+      "German",
+      "Italian",
+      "Irish"
     ],
-    "explanation": "Beckett wrote it in French as En attendant Godot, first staged in Paris in 1953, and translated it himself. The critic Vivian Mercier famously summed it up as a play in which nothing happens, twice. Beckett won the Nobel Prize in 1969.",
-    "hook": "Vladimir and Estragon wait for Godot twice, and he never shows up."
+    "explanation": "Living in Paris after serving in the French Resistance, Beckett wrote En attendant Godot in French in 1948-49 because, he explained, a foreign tongue forced him to write 'without style' — stripped of flowery Irish eloquence.",
+    "hook": "Beckett drafted Waiting for Godot in French to strip his prose to the bone."
   },
   {
     "id": "art_056",
@@ -899,15 +899,15 @@
     "id": "art_065",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which novel features Captain Ahab's pursuit of a white whale?",
-    "answer": "Moby-Dick",
+    "question": "Which 1953 science-fiction novel by Ray Bradbury takes its title from the temperature at which book paper supposedly catches fire?",
+    "answer": "Fahrenheit 451",
     "distractors": [
-      "Billy Budd",
-      "The Sea-Wolf",
-      "Captains Courageous"
+      "Brave New World",
+      "Slaughterhouse-Five",
+      "A Clockwork Orange"
     ],
-    "explanation": "Melville drew on the whaleship Essex, rammed and sunk by a sperm whale in the Pacific in 1820; its survivors resorted to cannibalism. Ahab lost his leg to the whale and walks on a peg made of whale jawbone.",
-    "hook": "The Essex was real, sunk by a whale, and Ahab's peg leg is whalebone."
+    "explanation": "Bradbury typed the novel on a coin-operated rental typewriter in the basement of UCLA's library, feeding in dimes for half-hour stretches until the draft cost him $9.80. Its 'firemen' start fires rather than put them out, burning forbidden books.",
+    "hook": "Paper burns at Fahrenheit 451 — written on a dime-a-half-hour library typewriter."
   },
   {
     "id": "art_066",
@@ -941,15 +941,15 @@
     "id": "art_068",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which sculptor created The Thinker?",
-    "answer": "Auguste Rodin",
+    "question": "Auguste Rodin's brooding bronze figure The Thinker was originally sculpted not as a standalone statue, but as the crowning figure of a monumental doorway inspired by which poem?",
+    "answer": "Dante's Inferno",
     "distractors": [
-      "Antonio Canova",
-      "Camille Claudel",
-      "Aristide Maillol"
+      "Homer's Iliad",
+      "Milton's Paradise Lost",
+      "Goethe's Faust"
     ],
-    "explanation": "It began around 1880 as a figure of Dante sitting above The Gates of Hell, Rodin's doorway based on the Inferno, and was originally called The Poet. Enlarged and cast on its own, it now exists in more than twenty full-size bronzes; Camille Claudel was Rodin's student and lover.",
-    "hook": "He is not thinking about anything in general: he is Dante looking down into hell."
+    "explanation": "Originally titled 'The Poet', Rodin's hunched nude sat atop The Gates of Hell — a massive bronze portal commissioned for a Paris museum — gazing down at the swirling damned souls below before becoming famous on its own.",
+    "hook": "Rodin's Thinker began as Dante gazing down over The Gates of Hell."
   },
   {
     "id": "art_069",
@@ -1025,7 +1025,7 @@
     "id": "art_074",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which novel by George Orwell features the commandment 'All animals are equal, but some animals are more equal than others'?",
+    "question": "In which 1945 George Orwell satire do pigs named Napoleon and Snowball seize control of their rural estate from the drunken Mr Jones?",
     "answer": "Animal Farm",
     "distractors": [
       "Nineteen Eighty-Four",
@@ -1154,12 +1154,12 @@
     "question": "Which artist showed at the 1997 Venice Biennale after taking up painting in her late seventies?",
     "answer": "Emily Kame Kngwarreye",
     "distractors": [
-      "Rover Thomas",
+      "Kathleen Petyarre",
       "Gloria Petyarre",
       "Tracey Moffatt"
     ],
     "explanation": "An Anmatyerr woman from Utopia in the Northern Territory, she moved from batik to painting on canvas around 1988 and made about 3,000 works before her death in 1996. She was shown after her death in Australia's 1997 Venice pavilion, Fluent, alongside Yvonne Koolmatrie and Judy Watson; her Earth's Creation sold for more than $1 million in 2007.",
-    "hook": "She started painting on canvas near eighty and made a painting a day for eight years."
+    "hook": "Emily Kame Kngwarreye took up canvas near eighty and painted roughly 3,000 works in eight years."
   },
   {
     "id": "art_084",
@@ -1196,7 +1196,7 @@
     "question": "Which poet wrote the collection Leaves of Grass, revised throughout his life?",
     "answer": "Walt Whitman",
     "distractors": [
-      "Emily Dickinson",
+      "Henry Wadsworth Longfellow",
       "Ralph Waldo Emerson",
       "Carl Sandburg"
     ],
@@ -1543,15 +1543,15 @@
     "id": "art_111",
     "category": "arts_lit",
     "difficulty": "hard",
-    "question": "Which English novelist wrote Middlemarch under a male pen name?",
+    "question": "Under which male pen name did Mary Ann Evans publish the 1871 novel Middlemarch?",
     "answer": "George Eliot",
     "distractors": [
-      "Elizabeth Gaskell",
-      "Charlotte Brontë",
-      "Anne Brontë"
+      "Currer Bell",
+      "Acton Bell",
+      "George Sand"
     ],
     "explanation": "Mary Ann Evans used the name to be taken seriously and to keep attention away from her life with the married critic George Henry Lewes. Middlemarch (1871-72) follows Dorothea Brooke in a Midlands town, and Virginia Woolf called it one of the few English novels written for grown-up people.",
-    "hook": "George Eliot was Mary Ann Evans, and Woolf said Middlemarch was written for adults."
+    "hook": "Mary Ann Evans wrote Middlemarch as George Eliot; Virginia Woolf called it a rare novel for grown-ups."
   },
   {
     "id": "art_112",
@@ -1627,10 +1627,10 @@
     "id": "art_117",
     "category": "arts_lit",
     "difficulty": "hard",
-    "question": "Which Australian arts institution holds Jackson Pollock's Blue Poles?",
+    "question": "Which public gallery bought Jackson Pollock's Blue Poles for $1.3 million in 1973 amid uproar over the price tag?",
     "answer": "The National Gallery of Australia",
     "distractors": [
-      "The Art Gallery of NSW",
+      "The Art Gallery of New South Wales",
       "The National Gallery of Victoria",
       "The Queensland Art Gallery"
     ],
@@ -1935,7 +1935,7 @@
     "id": "art_139",
     "category": "arts_lit",
     "difficulty": "medium",
-    "question": "Which Arthur Miller play ends with the death of Willy Loman?",
+    "question": "Which 1949 Arthur Miller tragedy follows the final unraveling of ageing travelling rep Willy Loman?",
     "answer": "Death of a Salesman",
     "distractors": [
       "The Crucible",
@@ -2131,7 +2131,7 @@
     "id": "art_153",
     "category": "arts_lit",
     "difficulty": "hard",
-    "question": "Which novel by the Taiwanese writer Yáng Shuāng-zǐ won the 2026 International Booker Prize?",
+    "question": "Which novel by Yáng Shuāng-zǐ, framed as a 1938 culinary rail journey under Japanese colonial rule, won the 2026 International Booker Prize?",
     "answer": "Taiwan Travelogue",
     "distractors": [
       "Heart Lamp",
@@ -2397,12 +2397,12 @@
     "id": "art_172",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which Shakespeare play opens with an ageing king dividing his kingdom among his three daughters?",
+    "question": "Which Shakespeare tragedy opens with an ageing monarch demanding flattery from his three daughters before splitting his realm among them?",
     "answer": "King Lear",
     "distractors": [
       "Richard III",
       "Henry V",
-      "Othello"
+      "Macbeth"
     ],
     "explanation": "Lear gives the largest shares to Goneril and Regan for their flattery and banishes Cordelia for refusing to exaggerate her love. The decision sets off the tragedy and his descent into madness.",
     "hook": "Honest Cordelia gets nothing; the flatterers get everything."
@@ -2803,12 +2803,12 @@
     "id": "art_201",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which town on the River Avon was William Shakespeare's birthplace?",
+    "question": "In which Warwickshire market town was William Shakespeare baptised in April 1564?",
     "answer": "Stratford-upon-Avon",
     "distractors": [
-      "Bath",
-      "Warwick",
-      "Oxford"
+      "Royal Leamington Spa",
+      "Henley-in-Arden",
+      "Bury St Edmunds"
     ],
     "explanation": "Shakespeare was baptised there in April 1564, and he returned to the town in his later years and died there in 1616. He is buried in Holy Trinity Church, and the Royal Shakespeare Company has its main theatres in the town today.",
     "hook": "Born on the Avon, buried by the Avon, and now honoured by a theatre on the Avon."
@@ -3338,7 +3338,7 @@
     "question": "Who turns out to be Pip's secret benefactor in Great Expectations, having made his fortune in New South Wales?",
     "answer": "Abel Magwitch",
     "distractors": [
-      "Miss Havisham",
+      "Compeyson",
       "Mr Jaggers",
       "Joe Gargery"
     ],
@@ -4486,12 +4486,12 @@
     "question": "Which poet published We Are Going in 1964, the first book of verse by an Aboriginal Australian, under the name Kath Walker?",
     "answer": "Oodgeroo Noonuccal",
     "distractors": [
-      "Jack Davis",
-      "Kevin Gilbert",
-      "Lionel Fogarty"
+      "Lisa Bellear",
+      "Ali Cobby Eckermann",
+      "Romaine Moreton"
     ],
     "explanation": "The collection was a bestseller by Australian poetry standards. She adopted the name Oodgeroo, meaning paperbark tree, in 1988, after returning her MBE in protest, and she was born on Minjerribah (North Stradbroke Island).",
-    "hook": "We Are Going: a 1964 poem that put Aboriginal voices in print."
+    "hook": "Kath Walker became Oodgeroo Noonuccal ('paperbark tree') after We Are Going put Aboriginal verse in print."
   },
   {
     "id": "art_323",
@@ -5284,9 +5284,9 @@
     "question": "Which 1982 debut novel by Isabel Allende began as a letter to her dying grandfather?",
     "answer": "The House of the Spirits",
     "distractors": [
-      "Eva Luna",
       "Of Love and Shadows",
-      "Paula"
+      "Daughter of Fortune",
+      "Portrait in Sepia"
     ],
     "explanation": "Allende began it on 8 January 1981 while in exile in Venezuela, after the 1973 coup in Chile. She has since started every new book on that same date, treating it as a ritual.",
     "hook": "A letter to a dying grandfather became a literary landmark."
@@ -5480,7 +5480,7 @@
     "question": "Which British sculptor, a coalminer's son, made the long series of large Reclining Figures that sit in parks and plazas worldwide?",
     "answer": "Henry Moore",
     "distractors": [
-      "Barbara Hepworth",
+      "Anthony Caro",
       "Jacob Epstein",
       "Eduardo Paolozzi"
     ],
@@ -5732,9 +5732,9 @@
     "question": "In which Australian city did a cultural precinct called Federation Square open in 2002, built on former rail yards?",
     "answer": "Melbourne",
     "distractors": [
-      "Sydney",
-      "Adelaide",
-      "Brisbane"
+      "Brisbane",
+      "Perth",
+      "Canberra"
     ],
     "explanation": "Federation Square was designed by LAB Architecture Studio with Bates Smart, and its jagged, patterned facades of sandstone, zinc and glass divided opinion from the day it opened. It houses the Ian Potter Centre of the National Gallery of Victoria.",
     "hook": "Federation Square's jagged, patterned facades divided opinion from day one."
@@ -5771,12 +5771,12 @@
     "id": "art_415",
     "category": "arts_lit",
     "difficulty": "easy",
-    "question": "Which Australian tree did German-born Hans Heysen paint so often, especially in the Flinders Ranges and Adelaide Hills, that his work became linked with it?",
-    "answer": "The gum tree",
+    "question": "German-born painter Hans Heysen made his name painting monumental portraits of which native Australian flora in the Flinders Ranges and Adelaide Hills?",
+    "answer": "Gum trees",
     "distractors": [
-      "The wattle",
-      "The banksia",
-      "The boab"
+      "Golden wattles",
+      "Banksia cones",
+      "Boab trunks"
     ],
     "explanation": "Born in Hamburg in 1877, Heysen came to Adelaide as a child in 1884 and settled at The Cedars in Hahndorf. His sunlit red gums and ghost gums made him one of the nation's best-loved landscape painters.",
     "hook": "Heysen made the humble gum tree a hero."
@@ -6279,8 +6279,8 @@
     "answer": "The Pirates of Penzance",
     "distractors": [
       "H.M.S. Pinafore",
-      "The Mikado",
-      "Iolanthe"
+      "The Yeomen of the Guard",
+      "The Gondoliers"
     ],
     "explanation": "The 1879 work had its official premiere in New York, partly to secure the American copyright before pirated versions appeared. The pirate band includes the Pirate King, and Frederic is bound to them by a mistaken apprenticeship.",
     "hook": "A show about pirates premiered in New York to beat the pirates of the printing trade."
@@ -6290,11 +6290,11 @@
     "category": "arts_lit",
     "difficulty": "medium",
     "question": "In which country was Dvořák working as a conservatory director when he wrote his Symphony 'From the New World' in 1893?",
-    "answer": "The United States",
+    "answer": "United States",
     "distractors": [
-      "England",
-      "Canada",
-      "Brazil"
+      "Great Britain",
+      "Argentina",
+      "Canada"
     ],
     "explanation": "Dvořák directed the National Conservatory of Music in New York from 1892 to 1895. He said he drew on the spirit of African American spirituals and Native American music, though he used no direct quotations.",
     "hook": "A Czech in New York wrote a symphony from the New World, and its Largo became a hymn."
@@ -6429,12 +6429,12 @@
     "id": "art_462",
     "category": "arts_lit",
     "difficulty": "hard",
-    "question": "Which nickname is given to Mahler's Eighth Symphony because of the huge number of performers it needs?",
+    "question": "Which nickname was given to Gustav Mahler's monumental Eighth because of the vast choir and orchestra it demands?",
     "answer": "Symphony of a Thousand",
     "distractors": [
-      "The Titan",
-      "The Resurrection",
-      "The Tragic"
+      "Symphony of Sorrowful Songs",
+      "Symphony of Psalms",
+      "Resurrection Symphony"
     ],
     "explanation": "It premiered in Munich in 1910 with about 1,030 performers, including two choirs, a children's choir, eight soloists and an enlarged orchestra. Mahler disliked the nickname, which his impresario had added for publicity.",
     "hook": "The nickname was a publicity stunt, and Mahler hated it."
@@ -6504,7 +6504,7 @@
     "distractors": [
       "Henryk Górecki",
       "John Tavener",
-      "Sofia Gubaidulina"
+      "Alfred Schnittke"
     ],
     "explanation": "After a long silence from the late 1960s to the mid-1970s, Pärt developed a style of simple triads set against a single moving line, named after the Latin for little bells. Fratres exists in many versions, from violin and piano to a string orchestra piece.",
     "hook": "Little bells: one voice rings the triad while the other walks."
