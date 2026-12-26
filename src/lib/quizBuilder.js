@@ -3,7 +3,17 @@ import { CATEGORY_LIST } from '../data/categories.js';
 import { hashString, makeRng, shuffle } from './rng.js';
 import { localDateKey } from './dates.js';
 import { pickWeekly } from './weekly.js';
+import { hasSeen } from './seen.js';
 export { WEEKLY_SHAPE } from './weekly.js';
+
+const AUS_RE = /\b(australia|australian|australians|aussie|melbourne|sydney|brisbane|perth|adelaide|canberra|hobart|darwin|tasmania|tasmanian|queensland|victoria|victorian|new south wales|nsw|western australia|south australia|northern territory|act|afl|aflw|nrl|mcg|scg|waca|gabba|anzac|gallipoli|aboriginal|torres strait|dreaming|uluru|outback|vegemite|tim tam|lamington|pavlova|bradman|benaud|warne|cathy freeman|barty|whitlam|hawke|keating|menzies|gillard|howard|albanese|chifley|curtin|barton|deakin|ned kelly|eureka|barossa|margaret river|yarra|billabong|coolibah|kangaroo|koala|wombat|platypus|kookaburra|wallabies|matildas|socceroos|kookaburras|baggy green|brownlow|melbourne cup|caulfield cup|cox plate|sheffield shield|big bash|miles franklin|archibald prize|logie|triple j|aria|working dog|bluey|cold chisel|inxs|midnight oil|paul kelly|tim winton|peter carey|patrick white|oodgeroo|banjo paterson|henry lawson|bushranger)\b/i;
+
+/** True if the question is Australian-focused (any category). */
+export function isAustralianQuestion(q) {
+  if (!q) return false;
+  if (q.category === 'aus_history') return true;
+  return AUS_RE.test(`${q.question} ${q.answer}`);
+}
 
 // A "quiz" is a list of question ids plus a seed. Options are materialised from
 // (question id, seed) so a question's A/B/C/D order is stable for the length of
@@ -53,15 +63,24 @@ export function buildQuiz({
   categories = 'all',
   difficulty = 'all',
   recentIds = [],
+  seen = null,
+  unseenOnly = false,
+  aussieOnly = false,
+  suddenDeath = false,
   seed = Date.now()
 } = {}) {
   const rng = makeRng(hashString(String(seed)));
+  const targetCount = suddenDeath ? 50 : count;
   const catIds =
     categories === 'all' || !categories?.length
       ? CATEGORY_LIST.map((c) => c.id)
       : [].concat(categories);
 
   const matchesDifficulty = (q) => difficulty === 'all' || q.difficulty === difficulty;
+  const matchesFilters = (q) =>
+    matchesDifficulty(q) &&
+    (!aussieOnly || isAustralianQuestion(q)) &&
+    (!unseenOnly || !seen || !hasSeen(seen, q.id));
 
   const recent = new Set(recentIds);
   const chosen = [];
@@ -86,14 +105,14 @@ export function buildQuiz({
   };
 
   // Pass 1: even spread across the selected categories, preferring unseen.
-  const perCategory = Math.floor(count / catIds.length);
+  const perCategory = Math.floor(targetCount / catIds.length);
   if (perCategory > 0) {
     for (const catId of shuffle(catIds, rng)) {
-      const pool = (QUESTIONS_BY_CATEGORY[catId] || []).filter(matchesDifficulty);
+      const pool = (QUESTIONS_BY_CATEGORY[catId] || []).filter(matchesFilters);
       const unseen = shuffle(pool.filter((q) => !recent.has(q.id)), rng);
-      const seen = shuffle(pool.filter((q) => recent.has(q.id)), rng);
+      const seenPool = shuffle(pool.filter((q) => recent.has(q.id)), rng);
       let added = 0;
-      for (const q of [...unseen, ...seen]) {
+      for (const q of [...unseen, ...seenPool]) {
         if (added >= perCategory) break;
         if (tryAdd(q)) added++;
       }
@@ -102,20 +121,20 @@ export function buildQuiz({
 
   // Pass 2: top up the remainder (count doesn't divide evenly, or a thin
   // category ran dry) from anywhere in scope.
-  if (chosen.length < count) {
+  if (chosen.length < targetCount) {
     const pool = ALL_QUESTIONS.filter(
-      (q) => catIds.includes(q.category) && matchesDifficulty(q) && !usedIds.has(q.id)
+      (q) => catIds.includes(q.category) && matchesFilters(q) && !usedIds.has(q.id)
     );
     const unseen = shuffle(pool.filter((q) => !recent.has(q.id)), rng);
-    const seen = shuffle(pool.filter((q) => recent.has(q.id)), rng);
-    for (const q of [...unseen, ...seen]) {
-      if (chosen.length >= count) break;
+    const seenPool = shuffle(pool.filter((q) => recent.has(q.id)), rng);
+    for (const q of [...unseen, ...seenPool]) {
+      if (chosen.length >= targetCount) break;
       tryAdd(q);
     }
     // Only allow duplicate answers if the filtered pool was too small to fill.
-    if (chosen.length < count) {
-      for (const q of [...unseen, ...seen]) {
-        if (chosen.length >= count) break;
+    if (chosen.length < targetCount) {
+      for (const q of [...unseen, ...seenPool]) {
+        if (chosen.length >= targetCount) break;
         tryAdd(q, true);
       }
     }
@@ -123,7 +142,8 @@ export function buildQuiz({
 
   return {
     seed,
-    questions: rampByDifficulty(chosen.slice(0, count)).map((q) => materialise(q, seed))
+    suddenDeath,
+    questions: rampByDifficulty(chosen.slice(0, targetCount)).map((q) => materialise(q, seed))
   };
 }
 

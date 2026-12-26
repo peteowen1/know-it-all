@@ -18,6 +18,7 @@
 
 import { UA } from './lib/wikitable.mjs';
 import { finishAccepts } from './lib/listAccept.mjs';
+import { CURATED_LISTS } from './lib/curatedLists.mjs';
 import { writeData } from './lib/output.mjs';
 
 const OFFICES = {
@@ -120,4 +121,5 @@ for (const [key, { office, title, min, requireNumber = false, since = 0, numbere
   out.lists[key] = { title, terms: finishAccepts(terms.map(({ start: _start, id: _id, ...t }) => t)) };
 }
 
+Object.assign(out.lists, CURATED_LISTS);
 writeData('lists.json', out);

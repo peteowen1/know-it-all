@@ -1,9 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { BookOpen, Play, AlertTriangle, X, ShieldCheck, Trash2 } from 'lucide-react';
+import { BookOpen, Eye, Play, AlertTriangle, X, ShieldCheck, Trash2 } from 'lucide-react';
 import { getQuestion } from '../data/questionBank';
 import { materialise } from '../lib/quizBuilder';
 import { isDue, describeDue, formatIntervals, vaultSummary, INTERVALS, GRADUATED_BOX } from '../lib/scheduler';
-import { Button, Card, CategoryIcon, Pill } from './ui';
+import { Button, Card, CategoryIcon, Chip, Pill } from './ui';
 import { CATEGORIES } from '../data/categories';
 import QuizOptions from './QuizOptions';
 import { HowButton, HowPanel } from '../games/shared/HowItWorks';
@@ -14,6 +14,9 @@ export default function WeaknessVault({ vault, onRemove, onClearAll, onStartRevi
   const [activeId, setActiveId] = useState(null);
   const [selected, setSelected] = useState(null);
   const [answered, setAnswered] = useState(false);
+  const [practiceMode, setPracticeMode] = useState('choice');
+  const [revealed, setRevealed] = useState(false);
+  const [catFilter, setCatFilter] = useState('all');
   const [confirmClear, setConfirmClear] = useState(false);
   // Seeding the shuffle off anything derived from the question itself (its id,
   // or that id's length) is constant, so it would reshuffle to the same order
@@ -23,7 +26,7 @@ export default function WeaknessVault({ vault, onRemove, onClearAll, onStartRevi
 
   // Due first, then by how far along the schedule they are: the questions you
   // know least well should be the ones at the top of the list.
-  const rows = useMemo(
+  const allRows = useMemo(
     () =>
       vault
         .map((entry) => ({ entry, question: getQuestion(entry.id) }))
@@ -35,17 +38,26 @@ export default function WeaknessVault({ vault, onRemove, onClearAll, onStartRevi
         }),
     [vault]
   );
+  const presentCats = useMemo(() => {
+    const counts = {};
+    for (const r of allRows) counts[r.question.category] = (counts[r.question.category] || 0) + 1;
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  }, [allRows]);
+  const rows = useMemo(
+    () => (catFilter === 'all' ? allRows : allRows.filter((r) => r.question.category === catFilter)),
+    [allRows, catFilter]
+  );
   // Counted from the rows, not the whole vault: an entry for a question since
   // removed from the bank is not shown, so it must not be counted either, or
   // "Drill 3 due" opens on fewer questions (or none).
-  const summary = useMemo(() => vaultSummary(rows.map((r) => r.entry)), [rows]);
+  const summary = useMemo(() => vaultSummary(allRows.map((r) => r.entry)), [allRows]);
 
   const active = useMemo(() => {
-    const row = rows.find((r) => r.entry.id === activeId);
+    const row = allRows.find((r) => r.entry.id === activeId);
     return row ? { ...materialise(row.question, visit), entry: row.entry } : null;
-  }, [activeId, visit, rows]);
+  }, [activeId, visit, allRows]);
 
-  if (!rows.length) {
+  if (!allRows.length) {
     return (
       <Card className="vault-empty quiz-screen" data-section="weekend">
         <ShieldCheck size={40} strokeWidth={1.75} className="vault-empty-icon" aria-hidden="true" />
@@ -64,6 +76,7 @@ export default function WeaknessVault({ vault, onRemove, onClearAll, onStartRevi
     setVisit((v) => v + 1);
     setSelected(null);
     setAnswered(false);
+    setRevealed(false);
     // On a phone the practice pane sits below the list; bring it into view.
     if (window.matchMedia('(max-width: 719px)').matches) {
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,6 +128,19 @@ export default function WeaknessVault({ vault, onRemove, onClearAll, onStartRevi
             </Button>
             <Button variant="tertiary" onClick={() => setConfirmClear(false)}>Keep it</Button>
           </div>
+        </div>
+      )}
+
+      {presentCats.length > 1 && (
+        <div className="chip-row wrap vault-cat-filter" role="group" aria-label="Filter vault by category">
+          <Chip active={catFilter === 'all'} onClick={() => setCatFilter('all')}>
+            All ({allRows.length})
+          </Chip>
+          {presentCats.map(([catId, count]) => (
+            <Chip key={catId} active={catFilter === catId} onClick={() => setCatFilter(catId)}>
+              <CategoryIcon id={catId} size={14} aria-hidden="true" /> {CATEGORIES[catId]?.short || catId} ({count})
+            </Chip>
+          ))}
         </div>
       )}
 
@@ -182,16 +208,39 @@ export default function WeaknessVault({ vault, onRemove, onClearAll, onStartRevi
                   Stage {active.entry.box + 1} of {GRADUATED_BOX}, back after{' '}
                   {INTERVALS[Math.min(active.entry.box, INTERVALS.length - 1)]} days
                 </span>
+                <div className="chip-row" role="group" aria-label="Practice mode">
+                  <Chip active={practiceMode === 'choice'} onClick={() => { setPracticeMode('choice'); setAnswered(false); setSelected(null); setRevealed(false); }}>
+                    Options
+                  </Chip>
+                  <Chip active={practiceMode === 'recall'} onClick={() => { setPracticeMode('recall'); setAnswered(false); setSelected(null); setRevealed(false); }}>
+                    Recall
+                  </Chip>
+                </div>
               </div>
               <h3 className="question-text">{active.question}</h3>
 
-              <QuizOptions
-                options={active.options}
-                correctIndex={active.correctIndex}
-                selected={selected}
-                answered={answered}
-                onSelect={(idx) => { setSelected(idx); setAnswered(true); }}
-              />
+              {practiceMode === 'choice' ? (
+                <QuizOptions
+                  options={active.options}
+                  correctIndex={active.correctIndex}
+                  selected={selected}
+                  answered={answered}
+                  onSelect={(idx) => { setSelected(idx); setAnswered(true); }}
+                />
+              ) : (
+                <div className="recall-box">
+                  {!revealed ? (
+                    <Button variant="secondary" onClick={() => { setRevealed(true); setAnswered(true); }}>
+                      <Eye size={18} aria-hidden="true" /> Reveal answer
+                    </Button>
+                  ) : (
+                    <div>
+                      <span className="eyebrow">Answer</span>
+                      <p className="recall-answer">{active.answer}</p>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {answered && (
                 <div className="explain">

@@ -165,7 +165,16 @@ export default function WhosOlder({ stats, times = {}, onRoundComplete, onExit }
           </div>
         </div>
       )}
-      {verdict === 'right' && <NextBar onClick={advance} />}
+      {verdict === 'right' && (
+        <>
+          <p className="hl-delta" role="status">
+            {right.name} ({formatYear(right.born)}) was born{' '}
+            <strong>{Math.abs(right.born - left.born)} {Math.abs(right.born - left.born) === 1 ? 'year' : 'years'} {bornBefore(right, left) ? 'earlier' : 'later'}</strong>{' '}
+            than {left.name} ({formatYear(left.born)}).
+          </p>
+          <NextBar onClick={advance} />
+        </>
+      )}
     </GameCard>
   );
 }

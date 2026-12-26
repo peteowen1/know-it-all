@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { UA } from './lib/wikitable.mjs';
 import { dataFile, fromRoot, writeData } from './lib/output.mjs';
 import { OBSCURE_EXCLUDE } from './lib/obscureFix.mjs';
+import { ARTIST_DENYLIST, CURATED_OBSCURE } from './lib/curatedObscure.mjs';
 import { loadTopTens } from './lib/topTens.mjs';
 import { countryInText } from '../src/games/geo/geoPool.js';
 
@@ -177,6 +178,7 @@ for (const s of loadTopTens()) {
 }
 console.log(`Songs: ${topTenAdded} top-ten hits added that no year-end list has.`);
 for (const [artist, songs] of Object.entries(songsBy)) {
+  if (ARTIST_DENYLIST.has(artist.toLowerCase())) continue;
   add(`songs-${artist}`, `A hit song by ${artist}`, 'music', Object.values(songs), 8);
 }
 
@@ -264,6 +266,11 @@ for (const d of directors) {
   add(`films-${d}`, `A film directed by ${d}`, 'film', answers, 6);
 }
 console.log(`films: ${directors.length} directors; feature films each: ${filmStats.join(', ')}`);
+
+// -------------------------------------------------------------- curated sets
+for (const c of CURATED_OBSCURE) {
+  add(c.id, c.prompt, c.kind, c.answers, 6);
+}
 
 const byKind = {};
 for (const c of categories) byKind[c.kind] = (byKind[c.kind] || 0) + 1;

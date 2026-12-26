@@ -99,6 +99,9 @@ export function buildRung(q) {
   const left = ` ${normalise(explanation)} `;
   if (left.includes(` ${normalise(q.answer)} `)) return null;
   if (words.some((w) => left.includes(` ${w} `))) return null;
+  const hookLeft = ` ${normalise(hook)} `;
+  if (hookLeft.includes(` ${normalise(q.answer)} `)) return null;
+  if (words.some((w) => hookLeft.includes(` ${w} `))) return null;
   return { explanation, hook };
 }
 

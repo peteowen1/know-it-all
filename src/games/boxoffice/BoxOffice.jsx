@@ -158,7 +158,16 @@ export default function BoxOffice({ stats, times = {}, onRoundComplete, onExit }
           </div>
         </div>
       )}
-      {verdict === 'right' && <NextBar onClick={advance} />}
+      {verdict === 'right' && (
+        <>
+          <p className="hl-delta" role="status">
+            {right.title} ({formatGross(right.gross)}) made{' '}
+            <strong>{formatGross(Math.abs(right.gross - left.gross))} {madeMore(right, left) ? 'more' : 'less'}</strong>{' '}
+            than {left.title} ({formatGross(left.gross)}).
+          </p>
+          <NextBar onClick={advance} />
+        </>
+      )}
     </GameCard>
   );
 }

@@ -23,7 +23,7 @@ function Masked({ text }) {
   ));
 }
 
-const RUNG_LABEL = ['', 'The explanation', 'The hook', 'The question', 'Choose one'];
+const RUNG_LABEL = ['', 'The cryptic hook', 'The explanation', 'The question', 'Choose one'];
 const MAX = ROUNDS * RUNGS;
 
 /**
@@ -188,7 +188,7 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
     finish(right ? ladderPoints(RUNGS) : 0, { picked: i });
   };
 
-  const texts = [ladder.explanation, ladder.hook, q.question];
+  const texts = [ladder.hook, ladder.explanation, q.question];
 
   return (
     <GameCard data-section="lab" className="cl">

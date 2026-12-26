@@ -254,7 +254,24 @@ export default function HigherLower({ stats, times = {}, onRoundComplete, onExit
           </div>
         </div>
       )}
-      {verdict === 'right' && <NextBar onClick={advance} />}
+      {verdict === 'right' && (
+        <>
+          <p className="hl-delta" role="status">
+            {right.name} ({m.format(right[m.field])}) is{' '}
+            <strong>
+              {(() => {
+                const big = Math.max(right[m.field], left[m.field]);
+                const small = Math.max(1, Math.min(right[m.field], left[m.field]));
+                const ratio = big / small;
+                const mult = ratio >= 10 ? `${Math.round(ratio)}x` : `${ratio.toFixed(1)}x`;
+                return `${mult} ${right[m.field] > left[m.field] ? m.up.toLowerCase() : m.down.toLowerCase()}`;
+              })()}
+            </strong>{' '}
+            than {left.name} ({m.format(left[m.field])}).
+          </p>
+          <NextBar onClick={advance} />
+        </>
+      )}
     </GameCard>
   );
 }
