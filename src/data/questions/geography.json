@@ -6746,5 +6746,187 @@
     ],
     "explanation": "Moist air from the Indian Ocean arrives in Kerala around the start of June and moves north, bringing roughly 70 per cent of the country's annual rainfall. Farmers depend on it, and the word monsoon comes from the Arabic for 'season'.",
     "hook": "Monsoon means season, and India's runs June to September."
+  },
+  {
+    "id": "geo_501",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which country is home to both the world's oldest continuously operating university (al-Qarawiyyin) and the city that lent its name to soft goatskin leather?",
+    "answer": "Morocco",
+    "distractors": [
+      "Tunisia",
+      "Algeria",
+      "Egypt"
+    ],
+    "explanation": "Founded in Fez in AD 859 by Fatima al-Fihri, al-Qarawiyyin still awards degrees — and Fez also named the red felt hat.",
+    "hook": "Fez and morocco leather both belong to Morocco."
+  },
+  {
+    "id": "geo_502",
+    "category": "geography",
+    "difficulty": "hard",
+    "question": "Which South American capital city is the only one on Earth whose elevation is high enough that water boils at roughly 88 degrees Celsius?",
+    "answer": "La Paz",
+    "distractors": [
+      "Quito",
+      "Bogota",
+      "Sucre"
+    ],
+    "explanation": "Sitting at around 3,650 metres above sea level in a Bolivian canyon, La Paz's thin air lowers the boiling point and makes baking tricky.",
+    "hook": "At 3,650m, La Paz boils water at 88°C."
+  },
+  {
+    "id": "geo_504",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which US state lies farthest north, farthest west and — because its Aleutian Islands cross the 180th meridian — technically farthest east as well?",
+    "answer": "Alaska",
+    "distractors": [
+      "Hawaii",
+      "Washington",
+      "Maine"
+    ],
+    "explanation": "Semisopochnoi Island in the Aleutian chain sits in the Eastern Hemisphere, giving Alaska a cheeky three-way compass sweep.",
+    "hook": "The Aleutians make Alaska the northernmost, westernmost AND easternmost US state."
+  },
+  {
+    "id": "geo_505",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which African country has more ancient pyramids standing within its borders than Egypt?",
+    "answer": "Sudan",
+    "distractors": [
+      "Ethiopia",
+      "Libya",
+      "Niger"
+    ],
+    "explanation": "The ancient Nubian kingdoms of Kush built over 200 steeper, narrower stone pyramids around Meroe and Nuri.",
+    "hook": "Sudan's Nubian pyramids outnumber Egypt's."
+  },
+  {
+    "id": "geo_506",
+    "category": "geography",
+    "difficulty": "hard",
+    "question": "Which tiny doubly landlocked country in Central Europe is one of only two nations on Earth — alongside Uzbekistan — where you must cross two borders to reach an ocean?",
+    "answer": "Liechtenstein",
+    "distractors": [
+      "Andorra",
+      "Luxembourg",
+      "San Marino"
+    ],
+    "explanation": "Wedged between landlocked Switzerland and landlocked Austria, Liechtenstein has no airport and uses the Swiss franc.",
+    "hook": "Only Liechtenstein and Uzbekistan are doubly landlocked."
+  },
+  {
+    "id": "geo_507",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which Asian nation spans five geographical time zones yet enforces a single national clock across the entire country?",
+    "answer": "China",
+    "distractors": [
+      "Mongolia",
+      "Kazakhstan",
+      "Indonesia"
+    ],
+    "explanation": "From Shanghai to Kashgar in western Xinjiang, all of China officially runs on Beijing Time (UTC+8).",
+    "hook": "Five solar zones, one Beijing clock: China."
+  },
+  {
+    "id": "geo_509",
+    "category": "geography",
+    "difficulty": "hard",
+    "question": "Which Australian town in South Australia has most of its homes, churches and hotels carved underground in old opal mines to escape 45-degree heat?",
+    "answer": "Coober Pedy",
+    "distractors": [
+      "Lightning Ridge",
+      "Andamooka",
+      "White Cliffs"
+    ],
+    "explanation": "Its name derives from the Kokatha phrase \"kupa-piti\", meaning \"whitefella's hole in the ground\", and its dugouts stay a steady 24°C year-round.",
+    "hook": "Dugout homes beat outback heat in Coober Pedy."
+  },
+  {
+    "id": "geo_510",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which Pacific island nation was the first sovereign country to enter the new millennium because it bent the International Date Line eastward around its islands?",
+    "answer": "Kiribati",
+    "distractors": [
+      "Samoa",
+      "Tonga",
+      "Tuvalu"
+    ],
+    "explanation": "In 1995 Kiribati realigned the Date Line so its eastern Line Islands would share the same calendar day as its capital Tarawa, creating UTC+14.",
+    "hook": "Kiribati sits at UTC+14, greeting every new day first."
+  },
+  {
+    "id": "geo_511",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which major world river flows through more countries than any other — ten in total, from Germany's Black Forest to the Black Sea?",
+    "answer": "Danube",
+    "distractors": [
+      "Nile",
+      "Niger",
+      "Mekong"
+    ],
+    "explanation": "It also passes directly through four national capitals: Vienna, Bratislava, Budapest and Belgrade.",
+    "hook": "Ten countries and four capitals line the Danube."
+  },
+  {
+    "id": "geo_512",
+    "category": "geography",
+    "difficulty": "hard",
+    "question": "Which city in southern Sweden is connected to Copenhagen, Denmark by a 16-kilometre bridge-and-tunnel link across the Oresund strait?",
+    "answer": "Malmo",
+    "distractors": [
+      "Gothenburg",
+      "Uppsala",
+      "Helsingborg"
+    ],
+    "explanation": "Opened in 2000, the Oresund Link switches from a cable-stayed bridge onto an artificial island before diving into an underwater tunnel to avoid Copenhagen Airport flight paths.",
+    "hook": "The Oresund Bridge links Copenhagen directly to Malmo."
+  },
+  {
+    "id": "geo_513",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which Australian state or territory is the only one whose entire land border is made up solely of straight lines?",
+    "answer": "Northern Territory",
+    "distractors": [
+      "South Australia",
+      "Western Australia",
+      "Queensland"
+    ],
+    "explanation": "Every inland boundary of the NT follows a line of latitude or longitude, with no river or mountain ridge borders at all.",
+    "hook": "Draw a box with a ruler: the Northern Territory."
+  },
+  {
+    "id": "geo_514",
+    "category": "geography",
+    "difficulty": "hard",
+    "question": "Which two sovereign countries are separated by the shortest distance across the Bering Strait — less than four kilometres between Big and Little Diomede islands?",
+    "answer": "Russia and the United States",
+    "distractors": [
+      "Canada and Denmark",
+      "Japan and Russia",
+      "Norway and Iceland"
+    ],
+    "explanation": "Because the International Date Line runs between the two islands, Little Diomede (US) is called \"Yesterday Island\" and Big Diomede (Russia) \"Tomorrow Island\".",
+    "hook": "The Diomede Islands put Russia and the US 4 km and 21 hours apart."
+  },
+  {
+    "id": "geo_515",
+    "category": "geography",
+    "difficulty": "medium",
+    "question": "Which Mediterranean island nation has the oldest free-standing stone temples on Earth, predating both Stonehenge and the Great Pyramid?",
+    "answer": "Malta",
+    "distractors": [
+      "Cyprus",
+      "Crete",
+      "Sardinia"
+    ],
+    "explanation": "The megalithic Ggantija temples on Malta's sister island of Gozo date back to around 3600 BC.",
+    "hook": "Malta's Ggantija temples are older than Stonehenge and Giza."
   }
 ]

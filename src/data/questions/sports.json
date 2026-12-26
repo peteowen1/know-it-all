@@ -6424,5 +6424,215 @@
     ],
     "explanation": "In January 2016 the court banned 34 current and former players for two years, backdated to cover the 2016 season. The saga started with a 2013 investigation into the club's supplements program and cost Essendon heavily.",
     "hook": "A peptide sunk Essendon's 2016 season."
+  },
+  {
+    "id": "spt_501",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Which sport uses the quirky scoring term \"love\" for zero — likely borrowed from the French phrase \"l'oeuf\" (the egg), resembling a round zero?",
+    "answer": "Tennis",
+    "distractors": [
+      "Squash",
+      "Badminton",
+      "Croquet"
+    ],
+    "explanation": "While squash and badminton borrowed the term too, tennis popularised the 15-30-40-game rhythm from medieval French court tennis.",
+    "hook": "L'oeuf (a goose egg for zero) gave tennis \"love\"."
+  },
+  {
+    "id": "spt_502",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Why did Don Bradman finish his Test cricket career with a legendary batting average of 99.94 instead of a round 100?",
+    "answer": "Bowled for a duck in his final innings",
+    "distractors": [
+      "Retired hurt on 98 at Lord's",
+      "Run out on 3 at The Oval",
+      "Rain washed out his last Test"
+    ],
+    "explanation": "Needing just four runs against England at The Oval in August 1948, Bradman was bowled second ball by Eric Hollies for zero.",
+    "hook": "Eric Hollies bowled Bradman for 0 when he needed just 4 for an average of 100."
+  },
+  {
+    "id": "spt_503",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Which annual two-mile handicap horse race held on the first Tuesday of November is famously dubbed \"the race that stops a nation\"?",
+    "answer": "Melbourne Cup",
+    "distractors": [
+      "Cox Plate",
+      "Caulfield Cup",
+      "Golden Slipper"
+    ],
+    "explanation": "First run at Flemington in 1861 — and won three years straight by Makybe Diva from 2003 to 2005 — it is even a public holiday across Melbourne.",
+    "hook": "First Tuesday in November at Flemington: the Melbourne Cup."
+  },
+  {
+    "id": "spt_504",
+    "category": "sports",
+    "difficulty": "hard",
+    "question": "Which country is the only nation to have played in every single FIFA Men's World Cup tournament since the inaugural edition in 1930?",
+    "answer": "Brazil",
+    "distractors": [
+      "Argentina",
+      "Germany",
+      "Italy"
+    ],
+    "explanation": "Brazil also leads all nations with five World Cup titles (1958, 1962, 1970, 1994 and 2002).",
+    "hook": "Brazil has never missed a men's World Cup since 1930."
+  },
+  {
+    "id": "spt_505",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Which prestigious AFL individual award is voted on by the field umpires on a 3-2-1 basis after every home-and-away match?",
+    "answer": "Brownlow Medal",
+    "distractors": [
+      "Norm Smith Medal",
+      "Coleman Medal",
+      "Leigh Matthews Trophy"
+    ],
+    "explanation": "Awarded since 1924 to the \"fairest and best\" player, any suspension during the home-and-away season renders a player ineligible.",
+    "hook": "Umpires' 3-2-1 votes decide the Brownlow Medal."
+  },
+  {
+    "id": "spt_506",
+    "category": "sports",
+    "difficulty": "hard",
+    "question": "What is the exact distance of a standard marathon, fixed at the 1908 London Olympics so the race could start at Windsor Castle and finish in front of the Royal Box?",
+    "answer": "42.195 kilometres",
+    "distractors": [
+      "40.000 kilometres",
+      "41.500 kilometres",
+      "43.250 kilometres"
+    ],
+    "explanation": "That extra 195 metres (or 385 yards beyond 26 miles) was tacked on purely for Queen Alexandra's viewing convenience and became permanent in 1921.",
+    "hook": "The 1908 London Royal Box added the awkward .195 km to the marathon."
+  },
+  {
+    "id": "spt_507",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "In which sport does the winner of the famous annual race along London's River Thames between Oxford and Cambridge traditionally toss their coxswain into the river?",
+    "answer": "Rowing",
+    "distractors": [
+      "Sailing",
+      "Kayaking",
+      "Canoeing"
+    ],
+    "explanation": "First contested at Henley in 1829, The Boat Race runs 6.8 kilometres from Putney to Mortlake.",
+    "hook": "Winning Oxford-Cambridge rowing crews dunk their cox."
+  },
+  {
+    "id": "spt_508",
+    "category": "sports",
+    "difficulty": "hard",
+    "question": "Which rare bowling feat in cricket sees a bowler take three wickets with three consecutive legal deliveries?",
+    "answer": "Hat-trick",
+    "distractors": [
+      "Maiden over",
+      "King pair",
+      "Five-for"
+    ],
+    "explanation": "The term originated in 1858 when fans took up a collection to buy English bowler H.H. Stephenson a brand-new hat after his three-in-three.",
+    "hook": "Cricket actually invented the word \"hat-trick\" in 1858."
+  },
+  {
+    "id": "spt_509",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Which Australian tennis champion won the Wimbledon, French Open and Australian Open singles titles before retiring at 25 while ranked world number one?",
+    "answer": "Ash Barty",
+    "distractors": [
+      "Samantha Stosur",
+      "Evonne Goolagong",
+      "Margaret Court"
+    ],
+    "explanation": "Barty also briefly stepped away from tennis in 2014-15 to play professional Big Bash cricket for the Brisbane Heat.",
+    "hook": "Ash Barty won three Slams on three surfaces and retired on top at 25."
+  },
+  {
+    "id": "spt_510",
+    "category": "sports",
+    "difficulty": "hard",
+    "question": "Which iconic cycling jersey awarded to the overall leader of the Tour de France was originally yellow to match the paper colour of the race's sponsoring newspaper?",
+    "answer": "Maillot jaune",
+    "distractors": [
+      "Maglia rosa",
+      "Maillot vert",
+      "Polka dot jersey"
+    ],
+    "explanation": "L'Auto was printed on distinctive yellow newsprint — just as Italy's La Gazzetta dello Sport gave the Giro d'Italia its famous pink maglia rosa.",
+    "hook": "Yellow newspaper L'Auto gave the Tour its maillot jaune."
+  },
+  {
+    "id": "spt_511",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "In snooker, what is the maximum possible single-visit break without a free ball, achieved by potting 15 reds with 15 blacks followed by all six colours?",
+    "answer": "147",
+    "distractors": [
+      "155",
+      "120",
+      "180"
+    ],
+    "explanation": "Ronnie O'Sullivan holds the fastest televised 147 in history — clearing the entire table in just 5 minutes and 8 seconds at the 1997 World Championship.",
+    "hook": "Fifteen reds, fifteen blacks, six colours = a 147 maximum."
+  },
+  {
+    "id": "spt_512",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Which legendary Australian swimmer won five Olympic gold medals and was nicknamed \"The Thorpedo\"?",
+    "answer": "Ian Thorpe",
+    "distractors": [
+      "Grant Hackett",
+      "Kieren Perkins",
+      "Murray Rose"
+    ],
+    "explanation": "At Sydney 2000, a 17-year-old Thorpe broke his own 400m freestyle world record and anchored the 4x100m relay to \"smash them like guitars\".",
+    "hook": "Ian Thorpe was Australia's Thorpedo."
+  },
+  {
+    "id": "spt_513",
+    "category": "sports",
+    "difficulty": "hard",
+    "question": "In which unusual Olympic event do competitors ski cross-country across snowy trails and then stop to fire a .22-calibre rifle at five tiny targets while their heart races?",
+    "answer": "Biathlon",
+    "distractors": [
+      "Nordic combined",
+      "Pentathlon",
+      "Ski mountaineering"
+    ],
+    "explanation": "Rooted in Scandinavian military ski patrols, missed shots incur either a 150-metre penalty loop or a full one-minute time penalty.",
+    "hook": "Cross-country skiing plus rifle shooting = biathlon."
+  },
+  {
+    "id": "spt_514",
+    "category": "sports",
+    "difficulty": "medium",
+    "question": "Which rugby league showdown contested each winter between New South Wales and Queensland operates under the motto \"State against State, Mate against Mate\"?",
+    "answer": "State of Origin",
+    "distractors": [
+      "City vs Country",
+      "NRL Grand Final",
+      "Trans-Tasman Test"
+    ],
+    "explanation": "Launched as a one-off trial in July 1980 when Arthur Beetson led Queensland onto Lang Park, it became Australia's highest-rating annual TV sport.",
+    "hook": "Blues vs Maroons: State of Origin."
+  },
+  {
+    "id": "spt_515",
+    "category": "sports",
+    "difficulty": "hard",
+    "question": "Which small terracotta urn housed permanently at Lord's Cricket Ground is the symbolic trophy of Test cricket's oldest rivalry, despite replicas being lifted by the winners?",
+    "answer": "The Ashes",
+    "distractors": [
+      "The Frank Worrell Trophy",
+      "The Border-Gavaskar Trophy",
+      "The Mace"
+    ],
+    "explanation": "Born from a cheeky 1882 Sporting Times mock obituary for English cricket after Australia's first Test win on English soil at The Oval.",
+    "hook": "A mock 1882 obituary for English cricket created The Ashes."
   }
 ]

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Compass, EyeOff, Flame, LayoutGrid, Play, SlidersHorizontal, Target } from 'lucide-react';
+import { Compass, EyeOff, Flame, LayoutGrid, Play, SlidersHorizontal, Target, Zap } from 'lucide-react';
 import { CATEGORY_LIST, DIFFICULTIES } from '../data/categories';
 import { Button, CategoryIcon, Chip } from './ui';
 
@@ -42,7 +42,8 @@ export default function QuizSetup({ setup, onStart, bankStats, categoryStats = {
     draft.categories === 'all' ? 'all categories' : `${selectedCats.length} ${selectedCats.length === 1 ? 'category' : 'categories'}`,
     draft.difficulty === 'all' ? 'mixed difficulty' : draft.difficulty,
     draft.unseenOnly ? 'unseen only' : null,
-    draft.aussieOnly ? 'Australian focus' : null
+    draft.aussieOnly ? 'Australian focus' : null,
+    draft.wager && !draft.suddenDeath ? 'double or nothing' : null
   ]
     .filter(Boolean)
     .join(' · ');
@@ -92,10 +93,17 @@ export default function QuizSetup({ setup, onStart, bankStats, categoryStats = {
               ))}
               <Chip
                 active={Boolean(draft.suddenDeath)}
-                onClick={() => setDraft({ ...draft, suddenDeath: !draft.suddenDeath })}
+                onClick={() => setDraft({ ...draft, suddenDeath: !draft.suddenDeath, wager: false })}
                 title="Play until your first miss (up to 50 questions)"
               >
                 <Flame size={15} aria-hidden="true" /> Sudden death
+              </Chip>
+              <Chip
+                active={Boolean(draft.wager && !draft.suddenDeath)}
+                onClick={() => setDraft({ ...draft, wager: !draft.wager, suddenDeath: false })}
+                title="Three confidence tokens per round: +2 points if right, -1 if wrong"
+              >
+                <Zap size={15} aria-hidden="true" /> Double or nothing
               </Chip>
             </div>
           </div>

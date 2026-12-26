@@ -6858,5 +6858,215 @@
     ],
     "explanation": "The official festival had not invited them, so they staged their shows on the edges, and the critic Robert Kemp called them the 'fringe' of the official festival. Today the Fringe is among the largest arts festivals in the world.",
     "hook": "Eight gatecrashers in 1947 started a festival bigger than the one they crashed."
+  },
+  {
+    "id": "art_501",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which famous 1818 gothic novel was dreamed up by an 18-year-old author during a rain-soaked ghost-story contest at Lake Geneva?",
+    "answer": "Frankenstein",
+    "distractors": [
+      "Dracula",
+      "Wuthering Heights",
+      "The Vampyre"
+    ],
+    "explanation": "Ash from Mount Tambora's 1815 eruption caused the gloomy \"Year Without a Summer\" of 1816, trapping Mary Shelley indoors with Lord Byron.",
+    "hook": "A volcano-chilled summer in Geneva sparked Mary Shelley's Frankenstein."
+  },
+  {
+    "id": "art_502",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which bestselling 1960 novel was its author's only published book for 55 years, until an earlier draft appeared as Go Set a Watchman in 2015?",
+    "answer": "To Kill a Mockingbird",
+    "distractors": [
+      "The Catcher in the Rye",
+      "The Bell Jar",
+      "A Confederacy of Dunces"
+    ],
+    "explanation": "Harper Lee won the Pulitzer Prize on her debut and then retreated quietly to Monroeville, Alabama for half a century.",
+    "hook": "Harper Lee published one masterpiece and waited 55 years."
+  },
+  {
+    "id": "art_503",
+    "category": "arts_lit",
+    "difficulty": "hard",
+    "question": "Which famous Dutch masterpiece had several inches trimmed from its left edge in 1715 simply so it would fit between two doors in Amsterdam's town hall?",
+    "answer": "The Night Watch",
+    "distractors": [
+      "The Milkmaid",
+      "The Potato Eaters",
+      "The Anatomy Lesson"
+    ],
+    "explanation": "Rembrandt's monumental militia portrait actually depicts a daytime scene — centuries of darkened varnish gave it its misleading nickname.",
+    "hook": "Rembrandt's Night Watch was trimmed to fit between two doors."
+  },
+  {
+    "id": "art_504",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which Australian author became the first person to win the Booker Prize twice with Oscar and Lucinda and True History of the Kelly Gang?",
+    "answer": "Peter Carey",
+    "distractors": [
+      "Thomas Keneally",
+      "Richard Flanagan",
+      "David Malouf"
+    ],
+    "explanation": "Carey won in 1988 and 2001, joining J.M. Coetzee, Hilary Mantel and Margaret Atwood in the rare two-time Booker club.",
+    "hook": "Peter Carey won two Bookers: Oscar & Lucinda and Kelly Gang."
+  },
+  {
+    "id": "art_505",
+    "category": "arts_lit",
+    "difficulty": "hard",
+    "question": "Which 1939 novel by Ernest Vincent Wright — titled Gadsby — runs over 50,000 words without ever once using the letter E?",
+    "answer": "A lipogram",
+    "distractors": [
+      "A palindrome",
+      "An acrostic",
+      "A pangram"
+    ],
+    "explanation": "French author Georges Perec later pulled off an even trickier lipogram in La Disparition (A Void), translated into English without a single \"e\".",
+    "hook": "Writing without a chosen letter is a lipogram."
+  },
+  {
+    "id": "art_506",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which Japanese woodblock print from around 1831 features Mount Fuji framed beneath a towering claw-tipped swell off Yokohama?",
+    "answer": "The Great Wave off Kanagawa",
+    "distractors": [
+      "Red Fuji",
+      "Plum Estate at Kameido",
+      "Sudden Shower over Shin-Ohashi"
+    ],
+    "explanation": "Katsushika Hokusai created the print in his seventies as the opening sheet of Thirty-Six Views of Mount Fuji, using newly imported Prussian blue pigment.",
+    "hook": "Hokusai used Prussian blue to print The Great Wave off Kanagawa."
+  },
+  {
+    "id": "art_507",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which fictional sleuth made his debut in 1887 in A Study in Scarlet and never actually utters the exact phrase \"Elementary, my dear Watson\" in any Conan Doyle story?",
+    "answer": "Sherlock Holmes",
+    "distractors": [
+      "Hercule Poirot",
+      "Father Brown",
+      "Auguste Dupin"
+    ],
+    "explanation": "He says \"Elementary\" and \"My dear Watson\" separately, but stage actor William Gillette and 1930s films stitched them together.",
+    "hook": "Holmes never actually said \"Elementary, my dear Watson\" in the books."
+  },
+  {
+    "id": "art_508",
+    "category": "arts_lit",
+    "difficulty": "hard",
+    "question": "Which composer's 1913 ballet The Rite of Spring triggered such a furious uproar on opening night in Paris that dancers could barely hear the orchestra?",
+    "answer": "Igor Stravinsky",
+    "distractors": [
+      "Claude Debussy",
+      "Maurice Ravel",
+      "Sergei Prokofiev"
+    ],
+    "explanation": "Dissonant rhythms and Vaslav Nijinsky's stomping choreography shocked the Theatre des Champs-Elysees audience, turning the riot into modernist legend.",
+    "hook": "Stravinsky's Rite of Spring sparked a 1913 Paris riot."
+  },
+  {
+    "id": "art_509",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which Australian portrait prize — judged each year by the trustees of the Art Gallery of New South Wales — is awarded for a portrait of someone distinguished in art, letters, science or politics?",
+    "answer": "Archibald Prize",
+    "distractors": [
+      "Wynne Prize",
+      "Sulman Prize",
+      "Moran Prize"
+    ],
+    "explanation": "First awarded in 1921 from a bequest by journalist J.F. Archibald, its sibling Packing Room Prize is chosen by the gallery staff who unpack the crates.",
+    "hook": "The Archibald Prize is Australia's marquee portrait award."
+  },
+  {
+    "id": "art_510",
+    "category": "arts_lit",
+    "difficulty": "hard",
+    "question": "Which Shakespeare play is so superstitious among theatre folk that actors traditionally call it \"The Scottish Play\" backstage?",
+    "answer": "Macbeth",
+    "distractors": [
+      "King Lear",
+      "Richard III",
+      "Hamlet"
+    ],
+    "explanation": "Legend blames real witches' curses — or the simpler fact that cash-strapped theatres staged the crowd-pleasing thriller right before going bankrupt.",
+    "hook": "Never say \"Macbeth\" inside a theatre — call it The Scottish Play."
+  },
+  {
+    "id": "art_511",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which iconic surrealist painting by Salvador Dali shows pocket watches sagging like melted Camembert cheese across a barren Catalan coast?",
+    "answer": "The Persistence of Memory",
+    "distractors": [
+      "The Son of Man",
+      "The Elephants",
+      "Swans Reflecting Elephants"
+    ],
+    "explanation": "Surprisingly tiny in person at New York's MoMA, the canvas measures just 24 by 33 centimetres — smaller than a sheet of A3 paper.",
+    "hook": "Dali's melting clocks are The Persistence of Memory."
+  },
+  {
+    "id": "art_512",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which 1991 Australian novel by Tim Winton follows the Pickles and Lamb families sharing a rambling old house in Perth over twenty years?",
+    "answer": "Cloudstreet",
+    "distractors": [
+      "Breath",
+      "Dirt Music",
+      "The Riders"
+    ],
+    "explanation": "Named after its fictional West Leederville address, Cloudstreet won the Miles Franklin Award and topped national polls of favourite Australian books.",
+    "hook": "The Pickles and Lamb families share Tim Winton's Cloudstreet."
+  },
+  {
+    "id": "art_513",
+    "category": "arts_lit",
+    "difficulty": "hard",
+    "question": "Which iconic 1922 modernist novel by James Joyce unfolds entirely across a single Dublin day — 16 June 1904 — now celebrated worldwide as Bloomsday?",
+    "answer": "Ulysses",
+    "distractors": [
+      "Dubliners",
+      "Finnegans Wake",
+      "Mrs Dalloway"
+    ],
+    "explanation": "Joyce chose 16 June 1904 because it was the date of his very first walk out with his future wife, Nora Barnacle.",
+    "hook": "Leopold Bloom's 16 June 1904 stroll is Ulysses."
+  },
+  {
+    "id": "art_514",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which 19th-century painter sold only one painting publicly in his lifetime — The Red Vineyard — yet created over 2,000 artworks in a single frantic decade?",
+    "answer": "Vincent van Gogh",
+    "distractors": [
+      "Paul Gauguin",
+      "Paul Cezanne",
+      "Amedeo Modigliani"
+    ],
+    "explanation": "Belgian artist Anna Boch bought The Red Vineyard in Brussels in 1890 for 400 francs, just months before van Gogh died.",
+    "hook": "Van Gogh sold just one canvas publicly while alive."
+  },
+  {
+    "id": "art_515",
+    "category": "arts_lit",
+    "difficulty": "medium",
+    "question": "Which famous detective author vanished mysteriously for eleven days in December 1926, sparking a nationwide manhunt before being found checked into a Harrogate spa hotel under a false name?",
+    "answer": "Agatha Christie",
+    "distractors": [
+      "Dorothy L. Sayers",
+      "Ngaio Marsh",
+      "Patricia Highsmith"
+    ],
+    "explanation": "Over a thousand police officers and 15,000 volunteers searched Surrey after her abandoned Morris Cowley was found beside a chalk pit.",
+    "hook": "Queen of Crime Agatha Christie starred in her own 11-day disappearance."
   }
 ]

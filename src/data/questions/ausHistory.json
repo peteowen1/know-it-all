@@ -6130,5 +6130,201 @@
     ],
     "explanation": "Howard was in Washington on 11 September and announced on 14 September that Australia would treat the attacks as an attack on itself. Australian special forces went to Afghanistan in late 2001, and the treaty dated from 1951 had never been invoked before.",
     "hook": "A pact signed in 1951 was called on for the first time on the other side of the world."
+  },
+  {
+    "id": "aus_501",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which Sydney Harbour island served as both a convict prison and Australia's largest shipyard before becoming a UNESCO-listed cultural site?",
+    "answer": "Cockatoo Island",
+    "distractors": [
+      "Goat Island",
+      "Clark Island",
+      "Shark Island"
+    ],
+    "explanation": "Convicts quarried dry docks straight out of sandstone on Cockatoo Island, where warships were built through both World Wars.",
+    "hook": "Convict prison turned shipyard: Cockatoo Island."
+  },
+  {
+    "id": "aus_502",
+    "category": "aus_history",
+    "difficulty": "easy",
+    "question": "In 1963, what name did Prime Minister Robert Menzies announce for Australia's upcoming decimal currency before public ridicule forced a switch to the dollar?",
+    "answer": "The Royal",
+    "distractors": [
+      "The Austral",
+      "The Sovereign",
+      "The Crown"
+    ],
+    "explanation": "Jokes about paying \"a royal for a meat pie\" sunk Menzies' monarchist pick within three months.",
+    "hook": "Menzies wanted \"the royal\" before Australians laughed it down."
+  },
+  {
+    "id": "aus_503",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which famous 19th-century Australian bush poet shares the $10 banknote with writer Dame Mary Gilmore?",
+    "answer": "Banjo Paterson",
+    "distractors": [
+      "Henry Lawson",
+      "Adam Lindsay Gordon",
+      "C.J. Dennis"
+    ],
+    "explanation": "Microprinting on the note even reproduces verses from Paterson's The Man from Snowy River and Gilmore's poetry.",
+    "hook": "Banjo Paterson and Mary Gilmore share the $10 note."
+  },
+  {
+    "id": "aus_504",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which Australian invention was conceived in 1953 by Dr David Warren in Melbourne after a series of unexplained Comet jetliner crashes?",
+    "answer": "Flight data recorder",
+    "distractors": [
+      "Cochlear implant",
+      "Ultrasound scanner",
+      "Spray-on skin"
+    ],
+    "explanation": "Colloquially called the \"black box\" despite being painted bright orange, Warren's prototype recorded both cockpit voices and instruments.",
+    "hook": "Melbourne's David Warren invented the cockpit black box."
+  },
+  {
+    "id": "aus_505",
+    "category": "aus_history",
+    "difficulty": "hard",
+    "question": "Which remote Western Australian pipeline designed by C.Y. O'Connor still pumps fresh water over 560 kilometres inland to the goldfields?",
+    "answer": "Mundaring-Kalgoorlie Pipeline",
+    "distractors": [
+      "Ord River Aqueduct",
+      "Snowy Hydro Conduit",
+      "Burdekin Water Main"
+    ],
+    "explanation": "Opened in 1903, O'Connor's engineering marvel rescued Kalgoorlie from chronic drought, though fierce criticism drove him to tragedy months before water arrived.",
+    "hook": "C.Y. O'Connor pumped water 560 km uphill to Kalgoorlie."
+  },
+  {
+    "id": "aus_506",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which 1932 Wheatbelt operation in Western Australia ended with Royal Australian Artillery machine-gunners outsmarted by thousands of flightless birds?",
+    "answer": "The Emu War",
+    "distractors": [
+      "The Dingo Campaign",
+      "The Rabbit Siege",
+      "The Cassowary Raid"
+    ],
+    "explanation": "Major Meredith's soldiers found that emus absorbed gunfire and split into fast-moving small flocks, forcing the army to withdraw.",
+    "hook": "Australia's military famously lost the 1932 Emu War."
+  },
+  {
+    "id": "aus_507",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which iconic Adelaide-manufactured rotary clothesline became a symbol of post-war Australian backyards after Lance Hill began selling it in 1945?",
+    "answer": "Hills Hoist",
+    "distractors": [
+      "Victa Mower",
+      "Esky Cooler",
+      "Speedo Suit"
+    ],
+    "explanation": "Its winding gear mechanism made hanging washing effortless — and it even took centre stage during the Sydney 2000 opening ceremony.",
+    "hook": "The Hills Hoist spun its way into suburban legend."
+  },
+  {
+    "id": "aus_508",
+    "category": "aus_history",
+    "difficulty": "hard",
+    "question": "Which 1928 Queensland medical service was founded in Cloncurry by Reverend John Flynn using pedal-powered radios and biplanes?",
+    "answer": "Royal Flying Doctor Service",
+    "distractors": [
+      "Outback Ambulance Corps",
+      "Bush Nursing Association",
+      "Northern Air Rescue"
+    ],
+    "explanation": "Paired with Alfred Traeger's pedal wireless, Flynn's \"mantle of safety\" transformed medical care across remote outback stations.",
+    "hook": "John Flynn and pedal radios launched the Flying Doctors."
+  },
+  {
+    "id": "aus_509",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which Melbourne-born opera diva gave her stage name not only to a peach dessert and thin crisp toast, but also to Australia's $100 note?",
+    "answer": "Nellie Melba",
+    "distractors": [
+      "Joan Sutherland",
+      "Gladys Moncrieff",
+      "Marie Collier"
+    ],
+    "explanation": "Born Helen Porter Mitchell in Richmond, she took her stage surname from her hometown of Melbourne.",
+    "hook": "Helen Mitchell from Melbourne became Dame Nellie Melba."
+  },
+  {
+    "id": "aus_510",
+    "category": "aus_history",
+    "difficulty": "hard",
+    "question": "Which 1854 Melbourne-to-Port-Melbourne line became Australia's very first steam-powered public railway?",
+    "answer": "Sandridge Line",
+    "distractors": [
+      "Parramatta Line",
+      "Goolwa Line",
+      "Fremantle Line"
+    ],
+    "explanation": "Opened on 12 September 1854 by the Melbourne and Hobson's Bay Railway Company, it carried gold-rush passengers straight from the piers to Flinders Street.",
+    "hook": "Melbourne's Sandridge Line steamed off first in 1854."
+  },
+  {
+    "id": "aus_511",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which famous 1983 sporting victory prompted Prime Minister Bob Hawke to joke on live television that any boss who sacked a worker that day was \"a bum\"?",
+    "answer": "America's Cup",
+    "distractors": [
+      "Davis Cup",
+      "Ashes Series",
+      "Bledisloe Cup"
+    ],
+    "explanation": "Australia II's revolutionary winged keel ended the New York Yacht Club's 132-year unbeaten streak off Newport, Rhode Island.",
+    "hook": "Australia II's winged keel won the America's Cup and Hawke's famous quote."
+  },
+  {
+    "id": "aus_513",
+    "category": "aus_history",
+    "difficulty": "hard",
+    "question": "Which 1891 strike by Queensland wool workers near Barcaldine directly inspired the founding of the Australian Labor Party?",
+    "answer": "Shearers' Strike",
+    "distractors": [
+      "Maritime Strike",
+      "Waterside Strike",
+      "Timber Strike"
+    ],
+    "explanation": "Unionists camped beneath the \"Tree of Knowledge\" in Barcaldine decided that winning parliamentary seats was the only way to counter employer-backed laws.",
+    "hook": "The 1891 Shearers' Strike at Barcaldine birthed the ALP."
+  },
+  {
+    "id": "aus_514",
+    "category": "aus_history",
+    "difficulty": "hard",
+    "question": "Which New South Wales town holds an annual Elvis Festival every January and is also home to the giant radio telescope that relayed Apollo 11 television footage?",
+    "answer": "Parkes",
+    "distractors": [
+      "Dubbo",
+      "Forbes",
+      "Bathurst"
+    ],
+    "explanation": "The 64-metre Dish at Parkes inspired the 2000 Working Dog comedy film of the same name.",
+    "hook": "Elvis impersonators and the Apollo 11 Dish both live in Parkes."
+  },
+  {
+    "id": "aus_515",
+    "category": "aus_history",
+    "difficulty": "medium",
+    "question": "Which iconic outback railway running nearly 3,000 kilometres from Adelaide to Darwin takes its name from 19th-century Afghan cameleers?",
+    "answer": "The Ghan",
+    "distractors": [
+      "Indian Pacific",
+      "Overland Express",
+      "Sunlander"
+    ],
+    "explanation": "Before the track was completed all the way to Darwin in 2004, cameleers supplied the arid interior along the same north-south corridor.",
+    "hook": "Afghan cameleers gave The Ghan its name."
   }
 ]

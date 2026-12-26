@@ -6844,5 +6844,215 @@
     ],
     "explanation": "Signed in the Dutch city in February 1992 and in force from 1993, it turned the European Community into the EU and laid down the terms for the euro. Britain negotiated an opt-out from the single currency.",
     "hook": "Maastricht made the union and the euro; Rome in 1957 only made a common market."
+  },
+  {
+    "id": "wl_501",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which English university began teaching more than two centuries before the Aztecs founded Tenochtitlan in 1325?",
+    "answer": "Oxford University",
+    "distractors": [
+      "Cambridge University",
+      "St Andrews University",
+      "Durham University"
+    ],
+    "explanation": "Teaching existed at Oxford by 1096 — more than two centuries before the Mexica founded Tenochtitlan on Lake Texcoco in 1325.",
+    "hook": "Oxford (1096) predates the Aztec capital (1325) by 200+ years."
+  },
+  {
+    "id": "wl_502",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which 19th-century British nurse transformed military hospitals during the Crimean War and also pioneered the polar-area statistical chart?",
+    "answer": "Florence Nightingale",
+    "distractors": [
+      "Mary Seacole",
+      "Clara Barton",
+      "Edith Cavell"
+    ],
+    "explanation": "Nightingale used her \"coxcomb\" diagrams to prove to Parliament that far more soldiers died from preventable unsanitary conditions than battlefield wounds.",
+    "hook": "Florence Nightingale was a trailblazing data statistician as well as a nurse."
+  },
+  {
+    "id": "wl_503",
+    "category": "world_leaders",
+    "difficulty": "hard",
+    "question": "Which Roman emperor famously divided the unwieldy empire into Eastern and Western halves in AD 286 — and later retired voluntarily to grow cabbages in Split?",
+    "answer": "Diocletian",
+    "distractors": [
+      "Constantine",
+      "Hadrian",
+      "Marcus Aurelius"
+    ],
+    "explanation": "When urged to reclaim the throne, Diocletian replied that if they could see the cabbages he had planted with his own hands in Dalmatia, they would never ask.",
+    "hook": "Diocletian quit being emperor to grow cabbages in Croatia."
+  },
+  {
+    "id": "wl_504",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which South African anti-apartheid leader spent 27 years in prison — mostly on Robben Island — before becoming his country's first Black president in 1994?",
+    "answer": "Nelson Mandela",
+    "distractors": [
+      "Desmond Tutu",
+      "Oliver Tambo",
+      "Thabo Mbeki"
+    ],
+    "explanation": "Mandela and F.W. de Klerk shared the 1993 Nobel Peace Prize for negotiating the peaceful end of apartheid.",
+    "hook": "Twenty-seven years in prison to President in 1994: Nelson Mandela."
+  },
+  {
+    "id": "wl_505",
+    "category": "world_leaders",
+    "difficulty": "hard",
+    "question": "Which French teenage peasant girl lifted the Siege of Orleans in 1429 before being captured by Burgundians and burned at the stake in Rouen at age 19?",
+    "answer": "Joan of Arc",
+    "distractors": [
+      "Eleanor of Aquitaine",
+      "Charlotte Corday",
+      "Marie Antoinette"
+    ],
+    "explanation": "Her conviction was nullified twenty-five years later, and the Catholic Church canonised her as a saint in 1920.",
+    "hook": "The Maid of Orleans: Joan of Arc."
+  },
+  {
+    "id": "wl_506",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which 18th-century American Founding Father never served as President, yet invented bifocal glasses, the lightning rod and the glass armonica?",
+    "answer": "Benjamin Franklin",
+    "distractors": [
+      "Alexander Hamilton",
+      "Thomas Paine",
+      "John Hancock"
+    ],
+    "explanation": "Franklin also refused to patent any of his inventions, arguing that just as we enjoy others' breakthroughs, we should share our own freely.",
+    "hook": "Bifocals, lightning rod, $100 bill — never President: Ben Franklin."
+  },
+  {
+    "id": "wl_507",
+    "category": "world_leaders",
+    "difficulty": "hard",
+    "question": "Which Mongol conqueror unified the steppe tribes in 1206 and established a transcontinental empire whose postal relay system (Yam) connected China to Eastern Europe?",
+    "answer": "Genghis Khan",
+    "distractors": [
+      "Kublai Khan",
+      "Tamerlane",
+      "Attila the Hun"
+    ],
+    "explanation": "Born Temujin, he also instituted religious freedom across his empire and promoted commanders by merit rather than aristocratic clan.",
+    "hook": "Temujin became Genghis Khan and built the Yam relay network."
+  },
+  {
+    "id": "wl_508",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which Polish-born physicist became the first person ever to win two Nobel Prizes — and remains the only person to win in two different sciences?",
+    "answer": "Marie Curie",
+    "distractors": [
+      "Rosalind Franklin",
+      "Lise Meitner",
+      "Dorothy Hodgkin"
+    ],
+    "explanation": "She won Physics in 1903 (with Pierre Curie and Henri Becquerel) and Chemistry in 1911 for isolating radium and polonium.",
+    "hook": "Physics (1903) + Chemistry (1911): Marie Curie."
+  },
+  {
+    "id": "wl_509",
+    "category": "world_leaders",
+    "difficulty": "hard",
+    "question": "Which 1919 treaty signed in a hall of mirrors outside Paris formally ended World War I between Germany and the Allied Powers?",
+    "answer": "Treaty of Versailles",
+    "distractors": [
+      "Treaty of Trianon",
+      "Treaty of Brest-Litovsk",
+      "Treaty of Utrecht"
+    ],
+    "explanation": "Australian Prime Minister Billy Hughes fiercely fought US President Woodrow Wilson at the conference to secure a Pacific mandate over German New Guinea.",
+    "hook": "Signed in the Hall of Mirrors in 1919: Treaty of Versailles."
+  },
+  {
+    "id": "wl_510",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which ancient Chinese dynasty — lasting just 15 years — gave China its Western name, standardised weights and script, and buried thousands of terracotta soldiers?",
+    "answer": "Qin dynasty",
+    "distractors": [
+      "Han dynasty",
+      "Tang dynasty",
+      "Ming dynasty"
+    ],
+    "explanation": "First Emperor Qin Shi Huang linked earlier northern walls into the precursor of the Great Wall before dying in 210 BC.",
+    "hook": "Terracotta Army + China's name = Qin dynasty."
+  },
+  {
+    "id": "wl_511",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which 1960 prime minister of Ceylon (now Sri Lanka) became the modern world's very first elected female head of government?",
+    "answer": "Sirimavo Bandaranaike",
+    "distractors": [
+      "Indira Gandhi",
+      "Golda Meir",
+      "Margaret Thatcher"
+    ],
+    "explanation": "Bandaranaike won office in July 1960 — six years before Indira Gandhi in India and nearly nineteen years before Margaret Thatcher in Britain.",
+    "hook": "Sirimavo Bandaranaike led Sri Lanka in 1960 — the world's first female PM."
+  },
+  {
+    "id": "wl_512",
+    "category": "world_leaders",
+    "difficulty": "hard",
+    "question": "Which Carthaginian general marched war elephants across the Alps in 218 BC and inflicted Rome's worst military defeat at the Battle of Cannae?",
+    "answer": "Hannibal Barca",
+    "distractors": [
+      "Scipio Africanus",
+      "Pyrrhus of Epirus",
+      "Hasdrubal"
+    ],
+    "explanation": "His double-envelopment encirclement at Cannae is still studied in military academies more than two thousand years later.",
+    "hook": "Alps, war elephants and Cannae: Hannibal Barca."
+  },
+  {
+    "id": "wl_513",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which 1215 English charter sealed by King John in a meadow at Runnymede established the principle that even the monarch is subject to the law?",
+    "answer": "Magna Carta",
+    "distractors": [
+      "Domesday Book",
+      "Bill of Rights",
+      "Petition of Right"
+    ],
+    "explanation": "One of only four surviving original 1297 inspeximus copies of Magna Carta is on permanent public display inside Australia's Parliament House in Canberra.",
+    "hook": "King John sealed Magna Carta at Runnymede in 1215."
+  },
+  {
+    "id": "wl_514",
+    "category": "world_leaders",
+    "difficulty": "hard",
+    "question": "Which medieval Venetian merchant dictated an account of his 24 years travelling Kublai Khan's China while sharing a Genoese prison cell with romance writer Rustichello?",
+    "answer": "Marco Polo",
+    "distractors": [
+      "Ibn Battuta",
+      "Amerigo Vespucci",
+      "Matteo Ricci"
+    ],
+    "explanation": "Contemporaries dubbed him \"Il Milione\" because they suspected his tales of paper money, coal and postal relays were wild exaggerations.",
+    "hook": "A Genoese prison cellmate wrote down Marco Polo's travels."
+  },
+  {
+    "id": "wl_515",
+    "category": "world_leaders",
+    "difficulty": "medium",
+    "question": "Which Indian independence leader led the 385-kilometre 1930 Salt March to the Arabian Sea at Dandi to defy the British colonial salt monopoly?",
+    "answer": "Mahatma Gandhi",
+    "distractors": [
+      "Jawaharlal Nehru",
+      "Subhas Chandra Bose",
+      "Sardar Patel"
+    ],
+    "explanation": "Simply scooping a handful of natural sea salt off the beach became one of history's most powerful acts of non-violent civil disobedience.",
+    "hook": "Gandhi's 1930 Salt March to Dandi shook British rule."
   }
 ]

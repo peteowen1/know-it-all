@@ -11,7 +11,7 @@ import { getPrefs } from '../../lib/prefs';
 // `share` ({ game, url }) adds a "Share result" button for the daily rounds:
 // game, day, score and the squares as 🟩🟥, the NYT way, ready for a chat.
 export default function GameResults({
-  eyebrow, score, total, hero, verdict, squares, celebrate,
+  eyebrow, score, total, hero, verdict, squares, shareRows, celebrate,
   onPlayAgain, playAgainLabel = 'Play again', onChangeSettings, settingsLabel = 'Change settings',
   share, mostMissed, children, width, className = '', ...rest
 }) {
@@ -25,7 +25,7 @@ export default function GameResults({
   useEffect(() => {
     if (dailyTab && dailyDate) markDailyDone(dailyTab, dailyDate);
   }, [dailyTab, dailyDate]);
-  const text = share ? shareText({ game: share.game, day: shareDayOf(share.date), score: hero ?? `${score} / ${total}`, squares, url: share.url }) : '';
+  const text = share ? shareText({ game: share.game, day: shareDayOf(share.date), score: hero ?? `${score} / ${total}`, squares, rows: shareRows, url: share.url }) : '';
 
   useEffect(() => {
     if (!perfect || getPrefs().quietMode) return undefined;

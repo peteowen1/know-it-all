@@ -10,7 +10,8 @@ const FLAGS_KEY = 'kia_flags';
 const DEFAULT_PREFS = {
   hideClocks: false,
   quietMode: false,
-  defaultQuizMode: 'multiple_choice'
+  defaultQuizMode: 'multiple_choice',
+  ghostName: ''
 };
 
 function readJson(key, fallback) {
@@ -35,7 +36,8 @@ function writeJson(key, value) {
 const coercePrefs = (raw) => ({
   hideClocks: Boolean(raw?.hideClocks),
   quietMode: Boolean(raw?.quietMode),
-  defaultQuizMode: raw?.defaultQuizMode === 'recall' ? 'recall' : 'multiple_choice'
+  defaultQuizMode: raw?.defaultQuizMode === 'recall' ? 'recall' : 'multiple_choice',
+  ghostName: typeof raw?.ghostName === 'string' ? raw.ghostName.slice(0, 24) : ''
 });
 
 let prefsState = coercePrefs(readJson(PREFS_KEY, DEFAULT_PREFS));

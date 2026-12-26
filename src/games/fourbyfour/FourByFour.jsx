@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import data from '../../data/fourbyfour.json';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
@@ -13,6 +13,7 @@ import { ClockPill, RoundTime } from '../shared/RoundClock';
 import { clockSetter, useRoundClock } from '../shared/useRoundClock';
 
 const MISTAKES = 4;
+const LEVEL_EMOJI = { 1: '🟨', 2: '🟩', 3: '🟦', 4: '🟪' };
 
 const boardOf = (g) => `connections:${g.daily ? 'daily' : 'random'}`;
 
@@ -77,7 +78,7 @@ export default function FourByFour({ stats, times = {}, onRoundComplete, onExit 
             {entry.plays ? ` ${entry.plays} played.` : ''}
           </>
         }
-        note={`${data.puzzles.length} puzzles built from the flags, capitals, charts, films, TV and famous-names data.`}
+        note={`${data.puzzles.length} handcrafted puzzles: synonyms, lateral categories, Aussie trivia and wordplay.`}
       >
         <EarlierDays day={day} />
         <div className="setup-actions">
@@ -115,6 +116,7 @@ export default function FourByFour({ stats, times = {}, onRoundComplete, onExit 
 
 function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
   const { puzzle, tiles, selected, solved, mistakes, message, over } = game;
+  const [shaking, setShaking] = useState(false);
   const remaining = useMemo(() => tiles.filter((t) => !solved.includes(t.group)), [tiles, solved]);
 
   const toggle = (text) => {
@@ -162,11 +164,30 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
       ...(time ? { time } : {})
     };
     setGame(next);
+    if (!lost) {
+      setShaking(true);
+      setTimeout(() => setShaking(false), 380);
+    }
     if (lost) onFinish(next, false);
   };
 
   const won = over && mistakes < MISTAKES;
   const left = MISTAKES - mistakes;
+
+  // Each guess as the four tile difficulty levels (1..4) for the NYT-style 4-colour grid.
+  const guessLevels = useMemo(
+    () =>
+      game.guesses.map((key) =>
+        key
+          .split('|')
+          .map((t) => {
+            const tile = tiles.find((x) => x.text === t);
+            return tile ? puzzle.groups[tile.group]?.level ?? 1 : 1;
+          })
+          .sort((a, b) => a - b)
+      ),
+    [game.guesses, tiles, puzzle.groups]
+  );
 
   if (over) {
     return (
@@ -176,14 +197,23 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
         hero={won ? (mistakes === 0 ? 'Perfect' : 'Solved') : 'Out of guesses'}
         verdict={won ? (mistakes === 0 ? 'Four groups, no mistakes.' : `Solved with ${mistakes} mistake${mistakes === 1 ? '' : 's'}.`) : 'Here are the four groups.'}
         celebrate={won && mistakes === 0}
-        // One square per guess, in order: a whole group, or a mistake. The
-        // shared result then shows how the puzzle went, as NYT's does.
-        squares={game.guesses.map((key) => new Set(key.split('|').map((t) => tiles.find((x) => x.text === t)?.group)).size === 1)}
+        shareRows={guessLevels.map((row) => row.map((lvl) => LEVEL_EMOJI[lvl] || '🟨').join(''))}
         onPlayAgain={onAgain}
         share={game.daily ? dailyShare('Four by four', 'connections', game.date) : undefined}
         onChangeSettings={onSetup}
         settingsLabel="Back"
       >
+        {guessLevels.length > 0 && (
+          <div className="fbf-guess-grid" role="img" aria-label={`${guessLevels.length} guesses made`}>
+            {guessLevels.map((row, ri) => (
+              <div key={ri} className="fbf-guess-row">
+                {row.map((lvl, ci) => (
+                  <span key={ci} className="fbf-guess-pip" data-level={lvl} />
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
         {game.time && <RoundTime time={game.time} best={times[boardOf(game)]} score={won ? 1 : 0} />}
         {solved.map((gi) => {
           const g = puzzle.groups[gi];
@@ -224,18 +254,21 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
       })}
 
       <div className="fbf-grid">
-        {remaining.map((t) => (
-          <AnswerRow
-            key={t.text}
-            as="button"
-            type="button"
-            className="fbf-tile"
-            aria-pressed={selected.includes(t.text)}
-            onClick={() => toggle(t.text)}
-          >
-            {t.text}
-          </AnswerRow>
-        ))}
+        {remaining.map((t) => {
+          const picked = selected.includes(t.text);
+          return (
+            <AnswerRow
+              key={t.text}
+              as="button"
+              type="button"
+              className={`fbf-tile${picked && shaking ? ' fbf-shake' : ''}`}
+              aria-pressed={picked}
+              onClick={() => toggle(t.text)}
+            >
+              {t.text}
+            </AnswerRow>
+          );
+        })}
       </div>
 
       <p className="game-board-msg" data-tone={message?.tone === 'bad' ? 'bad' : undefined} role="status" aria-live="polite">

@@ -6634,5 +6634,215 @@
     ],
     "explanation": "Awdry first made up the stories for his son Christopher, who had measles. The books began in 1945 with The Three Railway Engines, and Thomas arrived in the second volume.",
     "hook": "A bedtime story for a sick boy became a railway empire."
+  },
+  {
+    "id": "pop_501",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which Australian radio countdown held every January since 1993 claims to be the world's largest annual music democracy?",
+    "answer": "Triple j Hottest 100",
+    "distractors": [
+      "ARIA Countdown",
+      "Rage Top 50",
+      "Double J Classic 100"
+    ],
+    "explanation": "Denis Leary's Asshole won the inaugural annual poll for 1993; since then millions of votes have crowned tracks from Gotye, Flume and Billie Eilish.",
+    "hook": "January backyard barbecues mean the triple j Hottest 100."
+  },
+  {
+    "id": "pop_502",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which animated Brisbane-set series about a Blue Heeler puppy became the most-streamed television show in the United States in 2024?",
+    "answer": "Bluey",
+    "distractors": [
+      "Blinky Bill",
+      "Peppa Pig",
+      "Kangaroo Beach"
+    ],
+    "explanation": "Created by Joe Brumm at Ludo Studio, Bluey sneaks quiet adult heartbreaks and Brisbane landmarks into seven-minute episodes.",
+    "hook": "Ludo Studio's Brisbane Heeler Bluey conquered global streaming."
+  },
+  {
+    "id": "pop_503",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which Oscar-winning actress was born in Honolulu, raised in Sydney, and starred in Stanley Kubrick's final film Eyes Wide Shut?",
+    "answer": "Nicole Kidman",
+    "distractors": [
+      "Cate Blanchett",
+      "Naomi Watts",
+      "Toni Collette"
+    ],
+    "explanation": "Kidman won Best Actress for portraying Virginia Woolf in The Hours (2002) and first broke out internationally in Dead Calm.",
+    "hook": "Born in Hawaii, raised in Sydney, starred for Kubrick: Nicole Kidman."
+  },
+  {
+    "id": "pop_504",
+    "category": "pop_culture",
+    "difficulty": "hard",
+    "question": "Which 2019 South Korean black-comedy thriller by Bong Joon-ho became the first non-English-language film ever to win the Academy Award for Best Picture?",
+    "answer": "Parasite",
+    "distractors": [
+      "Minari",
+      "Oldboy",
+      "Drive My Car"
+    ],
+    "explanation": "Accepting the Best International Feature trophy earlier that night, Bong joked he was \"ready to drink tonight\" before winning Director and Best Picture too.",
+    "hook": "Bong Joon-ho's Parasite made Oscar Best Picture history."
+  },
+  {
+    "id": "pop_505",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which 1975 Steven Spielberg thriller practically invented the modern \"summer blockbuster\" — and saw its famously malfunctioning mechanical shark nicknamed \"Bruce\" after Spielberg's lawyer?",
+    "answer": "Jaws",
+    "distractors": [
+      "Duel",
+      "Close Encounters",
+      "Poltergeist"
+    ],
+    "explanation": "Because Bruce broke down constantly in salt water, Spielberg relied on John Williams' two-note cello motif and yellow barrels instead, making the shark scarier.",
+    "hook": "Bruce the broken shark forced Jaws to invent suspense."
+  },
+  {
+    "id": "pop_506",
+    "category": "pop_culture",
+    "difficulty": "hard",
+    "question": "Which real-life Swedish pop quartet took their name from the first initials of its four members — Agnetha, Bjorn, Benny and Anni-Frid?",
+    "answer": "ABBA",
+    "distractors": [
+      "Ace of Base",
+      "Roxette",
+      "The Cardigans"
+    ],
+    "explanation": "They even had to ask permission from a Swedish pickled-herring cannery named Abba Seafood before using the acronym.",
+    "hook": "ABBA cleared their name with a Swedish herring cannery."
+  },
+  {
+    "id": "pop_507",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which cult 1994 Australian road-movie about two drag queens and a transgender woman crossing the outback in a lavender bus won the Oscar for Best Costume Design?",
+    "answer": "Priscilla, Queen of the Desert",
+    "distractors": [
+      "The Chant of Jimmie Blacksmith",
+      "The Year of Living Dangerously",
+      "Picnic at Hanging Rock"
+    ],
+    "explanation": "Costume designer Lizzy Gardiner famously wore a dress made out of 254 expired American Express Gold Cards to collect her Academy Award.",
+    "hook": "Lizzy Gardiner's credit-card dress celebrated Priscilla's Oscar."
+  },
+  {
+    "id": "pop_508",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which classic 1984 rock mockumentary directed by Rob Reiner gave popular culture the phrase \"turn it up to eleven\"?",
+    "answer": "This Is Spinal Tap",
+    "distractors": [
+      "A Mighty Wind",
+      "Best in Show",
+      "The Rutles"
+    ],
+    "explanation": "Much of the script was improvised by Christopher Guest, Michael McKean and Harry Shearer — and IMDb even lets you rate the film out of 11.",
+    "hook": "Spinal Tap's amplifiers go all the way to eleven."
+  },
+  {
+    "id": "pop_509",
+    "category": "pop_culture",
+    "difficulty": "hard",
+    "question": "Which legendary Japanese animation studio co-founded by Hayao Miyazaki and Isao Takahata takes its name from an Italian word for a hot Saharan desert wind?",
+    "answer": "Studio Ghibli",
+    "distractors": [
+      "Toei Animation",
+      "Kyoto Animation",
+      "Madhouse"
+    ],
+    "explanation": "Miyazaki hoped the studio would blow a fresh wind through the anime industry — producing My Neighbour Totoro, Princess Mononoke and Spirited Away.",
+    "hook": "Ghibli means a hot desert wind — Miyazaki's fresh breeze for anime."
+  },
+  {
+    "id": "pop_510",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which British sci-fi television series launched on the BBC in November 1963 — the day after JFK's assassination — and uses a 1960s police telephone box as a time machine?",
+    "answer": "Doctor Who",
+    "distractors": [
+      "Red Dwarf",
+      "Blake's 7",
+      "The Prisoner"
+    ],
+    "explanation": "The TARDIS was only supposed to stay disguised as a police box for one story, before budget limits locked its \"chameleon circuit\" permanently.",
+    "hook": "Budget constraints froze Doctor Who's TARDIS as a blue police box."
+  },
+  {
+    "id": "pop_511",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which 2011 hit single by Gotye featuring Kimbra spent eight weeks atop the US Billboard Hot 100 and sampled a 1967 Luiz Bonfa guitar track?",
+    "answer": "Somebody That I Used to Know",
+    "distractors": [
+      "Hearts a Mess",
+      "State of the Art",
+      "Eyes Wide Open"
+    ],
+    "explanation": "Recorded in a barn on the Mornington Peninsula, it won Record of the Year at the 2013 Grammys and topped the triple j Hottest 100.",
+    "hook": "Gotye recorded his global smash in a Mornington Peninsula barn."
+  },
+  {
+    "id": "pop_512",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which iconic 1973 Pink Floyd album stayed on the Billboard 200 chart for more than 900 weeks and features a prism splitting light on its sleeve?",
+    "answer": "The Dark Side of the Moon",
+    "distractors": [
+      "A Momentary Lapse of Reason",
+      "A Saucerful of Secrets",
+      "The Piper at the Gates of Dawn"
+    ],
+    "explanation": "Storm Thorgerson of Hipgnosis designed the minimalist black prism cover, inspired by a textbook physics illustration.",
+    "hook": "Prism cover, 900+ chart weeks: The Dark Side of the Moon."
+  },
+  {
+    "id": "pop_513",
+    "category": "pop_culture",
+    "difficulty": "hard",
+    "question": "Which rare show-business acronym stands for having won an Emmy, a Grammy, an Oscar and a Tony — a club that includes Audrey Hepburn, Mel Brooks and Elton John?",
+    "answer": "EGOT",
+    "distractors": [
+      "BAFTA",
+      "AACTA",
+      "SAG-AFTRA"
+    ],
+    "explanation": "Actor Philip Michael Thomas coined the acronym in 1984 while starring in Miami Vice, though he never won any of the four himself.",
+    "hook": "Emmy + Grammy + Oscar + Tony = EGOT."
+  },
+  {
+    "id": "pop_514",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which beloved 1987 fantasy-adventure comedy directed by Rob Reiner features the catchphrase \"My name is Inigo Montoya, you killed my father, prepare to die\"?",
+    "answer": "The Princess Bride",
+    "distractors": [
+      "The NeverEnding Story",
+      "The Dark Crystal",
+      "Time Bandits"
+    ],
+    "explanation": "Adapted by William Goldman from his own novel, it earned modest box office before becoming one of the most quoted films ever on VHS and DVD.",
+    "hook": "Inconceivable! Inigo Montoya stars in The Princess Bride."
+  },
+  {
+    "id": "pop_515",
+    "category": "pop_culture",
+    "difficulty": "medium",
+    "question": "Which Australian TV satirical comedy created by Working Dog follows the bureaucratic dysfunction of the fictional Nation Building Authority?",
+    "answer": "Utopia",
+    "distractors": [
+      "Hollowmen",
+      "Frontline",
+      "Fisk"
+    ],
+    "explanation": "Public servants across Canberra and state governments routinely joke that Utopia feels less like satire and more like a documentary.",
+    "hook": "Working Dog's Nation Building Authority sitcom is Utopia."
   }
 ]

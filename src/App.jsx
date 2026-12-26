@@ -98,14 +98,28 @@ const EMPTY_STATS = {
   difficultyStats: {}
 };
 
-const DEFAULT_SETUP = { count: 25, categories: 'all', difficulty: 'all', unseenOnly: false, aussieOnly: false, suddenDeath: false };
+const DEFAULT_SETUP = { count: 25, categories: 'all', difficulty: 'all', unseenOnly: false, aussieOnly: false, suddenDeath: false, wager: false };
 
-const saveQuiz = (name, q) => saveLive(`quiz_${name}`, q ? { ids: q.questions.map((x) => x.id), seed: q.seed, ...(q.suddenDeath ? { suddenDeath: true } : {}) } : null);
+const saveQuiz = (name, q) =>
+  saveLive(
+    `quiz_${name}`,
+    q
+      ? {
+          ids: q.questions.map((x) => x.id),
+          seed: q.seed,
+          ...(q.suddenDeath ? { suddenDeath: true } : {}),
+          ...(q.wager ? { wager: true } : {}),
+          ...(q.ghost ? { ghost: q.ghost } : {})
+        }
+      : null
+  );
 const restoreQuiz = (name, builder) => {
   const s = loadLive(`quiz_${name}`);
   if (!s?.ids?.length) return null;
   const built = builder.buildChallengeQuiz(s.ids, s.seed);
-  return built.questions.length ? { ...built, suddenDeath: Boolean(s.suddenDeath) } : null;
+  return built.questions.length
+    ? { ...built, suddenDeath: Boolean(s.suddenDeath), wager: Boolean(s.wager), ghost: s.ghost || null }
+    : null;
 };
 
 // The old GitHub Pages copy is served from /know-it-all/, not a domain root,
@@ -408,7 +422,7 @@ export default function App() {
     if (!builder) return false;
     const built = builder.buildChallengeQuiz(challenge.ids, challenge.seed);
     if (!built.questions.length) return false;
-    setChallengeQuiz(built);
+    setChallengeQuiz({ ...built, ghost: challenge.ghost || null });
     setActiveTab('challenge');
     return true;
   }, [setActiveTab, bank]);
@@ -559,6 +573,7 @@ export default function App() {
             questions={quiz.questions}
             seed={quiz.seed}
             suddenDeath={Boolean(quiz.suddenDeath)}
+            wager={Boolean(quiz.wager)}
             vaultIds={vaultIds}
             onSaveToVault={handleMissed}
             onComplete={handleComplete}
@@ -635,16 +650,21 @@ export default function App() {
     challenge: () =>
       challengeQuiz ? (
         <QuizSimulator
-          key={`chal-${challengeQuiz.seed}`}
+          key={`chal-${challengeQuiz.seed}-${challengeQuiz.ghost?.score ?? 'plain'}`}
           saveAs="challenge"
           questions={challengeQuiz.questions}
           seed={challengeQuiz.seed}
-          title="Challenge round"
+          ghost={challengeQuiz.ghost || null}
+          title={challengeQuiz.ghost ? `Beat ${challengeQuiz.ghost.name}'s score` : 'Challenge round'}
           subtitle={
             challengeQuiz.missing
               ? `Someone sent you this exact paper. ${challengeQuiz.missing} question(s) no longer exist in the bank and have been dropped.`
-              : 'Someone sent you this exact paper: same questions, same order, same options. Compare scores honestly.'
+              : challengeQuiz.ghost
+                ? `${challengeQuiz.ghost.name} scored ${challengeQuiz.ghost.score}/${challengeQuiz.ghost.total} on this exact paper. Race them question by question.`
+                : 'Someone sent you this exact paper: same questions, same order, same options. Compare scores honestly.'
           }
+          vaultIds={vaultIds}
+          onSaveToVault={handleMissed}
           onComplete={handleComplete}
           onMissed={handleMissed}
           onCorrect={handleCorrect}

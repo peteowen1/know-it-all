@@ -214,14 +214,21 @@ function mergeCounts(a, b) {
 // ---------------------------------------------------------------- challenges
 
 /**
- * A challenge is the question ids plus the seed, in the URL fragment.
+ * A challenge is the question ids plus the seed, in the URL fragment — optionally
+ * carrying a sender's ghost trail (`{ name, bits }`) so a friend can race their
+ * score question-by-question with zero server involvement.
  *
  * The fragment specifically, not the query string: fragments are never sent to
  * the server, which keeps this working as a purely static site and means the
  * challenge never appears in any access log.
  */
-export function encodeChallenge(questions, seed) {
-  return b64encode(JSON.stringify({ v: 1, s: seed, q: questions.map((q) => q.id) }));
+export function encodeChallenge(questions, seed, ghost = null) {
+  const payload = { v: 1, s: seed, q: questions.map((q) => q.id) };
+  if (ghost && typeof ghost.bits === 'string' && /^[01]+$/.test(ghost.bits)) {
+    const cleanName = String(ghost.name || '').trim().slice(0, 24);
+    payload.g = { ...(cleanName ? { n: cleanName } : {}), b: ghost.bits };
+  }
+  return b64encode(JSON.stringify(payload));
 }
 
 export function decodeChallenge(fragment) {
@@ -229,18 +236,29 @@ export function decodeChallenge(fragment) {
   try {
     const parsed = JSON.parse(b64decode(fragment));
     if (parsed?.v !== 1 || !Array.isArray(parsed.q) || !parsed.q.length) return null;
-    return { seed: Number(parsed.s) || 0, ids: parsed.q.filter((x) => typeof x === 'string') };
+    const ids = parsed.q.filter((x) => typeof x === 'string');
+    let ghost = null;
+    if (parsed.g && typeof parsed.g.b === 'string' && /^[01]+$/.test(parsed.g.b)) {
+      const bits = [...parsed.g.b].map((c) => c === '1');
+      ghost = {
+        name: typeof parsed.g.n === 'string' && parsed.g.n.trim() ? parsed.g.n.trim().slice(0, 24) : 'Your friend',
+        bits,
+        score: bits.filter(Boolean).length,
+        total: bits.length
+      };
+    }
+    return { seed: Number(parsed.s) || 0, ids, ghost };
   } catch {
     return null;
   }
 }
 
-export function challengeUrl(questions, seed) {
+export function challengeUrl(questions, seed, ghost = null) {
   const { origin, pathname, hostname } = window.location;
   // From the site root, not the screen it was made on (/weekend-quiz): the
   // challenge opens its own screen. The old Pages copy lives under a folder.
   const base = hostname === OLD_HOST ? pathname : '/';
-  return `${origin}${base}#c=${encodeChallenge(questions, seed)}`;
+  return `${origin}${base}#c=${encodeChallenge(questions, seed, ghost)}`;
 }
 
 /** Read a challenge from the current URL, if there is one. */

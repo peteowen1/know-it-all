@@ -4,9 +4,10 @@
 import { pathForTab } from './route.js';
 
 /** "Know-It-All · Daily five · 18 Oct\n4 / 5\n🟩🟩🟥🟩🟩\nquiz.peteowen.dev/daily-five" */
-export function shareText({ game, day, score, squares = [], url }) {
+export function shareText({ game, day, score, squares = [], rows = null, url }) {
   const lines = [[`Know-It-All · ${game}`, day].filter(Boolean).join(' · '), String(score)];
-  if (squares.length) lines.push(squares.map((ok) => (ok ? '🟩' : '🟥')).join(''));
+  if (Array.isArray(rows) && rows.length) lines.push(...rows);
+  else if (squares.length) lines.push(squares.map((ok) => (ok ? '🟩' : '🟥')).join(''));
   if (url) lines.push(url.replace(/^https?:\/\//, ''));
   return lines.join('\n');
 }

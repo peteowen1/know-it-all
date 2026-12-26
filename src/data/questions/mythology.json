@@ -6578,5 +6578,215 @@
     ],
     "explanation": "Kachinas are believed to live in the San Francisco Peaks in Arizona for half the year and visit the Hopi villages in the other half to bring rain. The carved dolls are given to children to teach them about the spirits. The Yei are Navajo holy people, and Manitou is an Algonquian term for a spirit force.",
     "hook": "Kachinas: masked dancers who bring the rain."
+  },
+  {
+    "id": "myth_501",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "Which Norse trickster god was actually the biological father of both the monstrous wolf Fenrir and the eight-legged horse Sleipnir?",
+    "answer": "Loki",
+    "distractors": [
+      "Thor",
+      "Baldr",
+      "Heimdall"
+    ],
+    "explanation": "Loki even transformed into a mare to distract a giant's stallion, later giving birth to Sleipnir and gifting the steed to Odin.",
+    "hook": "Shape-shifting Loki parented both Fenrir and Sleipnir."
+  },
+  {
+    "id": "myth_502",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "In Greek myth, which island prison designed by Daedalus housed the half-man, half-bull Minotaur until Theseus escaped using Ariadne's thread?",
+    "answer": "Knossos Labyrinth",
+    "distractors": [
+      "Delos Vault",
+      "Tartarus Pit",
+      "Mount Othrys"
+    ],
+    "explanation": "Archaeologist Arthur Evans excavated the sprawling Bronze Age Minoan palace at Knossos on Crete, whose winding corridors may have inspired the legend.",
+    "hook": "Ariadne's thread guided Theseus out of the Knossos Labyrinth."
+  },
+  {
+    "id": "myth_503",
+    "category": "mythology",
+    "difficulty": "easy",
+    "question": "Which ancient Egyptian jackal-headed god weighed the hearts of the dead against the feather of truth (Ma'at)?",
+    "answer": "Anubis",
+    "distractors": [
+      "Horus",
+      "Thoth",
+      "Sobek"
+    ],
+    "explanation": "If a heart weighed lighter than the feather, the soul passed to the Field of Reeds; if heavier, the crocodile-headed Ammit devoured it.",
+    "hook": "Jackal-headed Anubis weighed hearts against a feather."
+  },
+  {
+    "id": "myth_504",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "Which day of the week in English is named after Odin's wife Frigg (or the fertility goddess Freya) rather than a Roman planet?",
+    "answer": "Friday",
+    "distractors": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "explanation": "Tuesday (Tyr), Wednesday (Woden/Odin), Thursday (Thor) and Friday (Frigg) all honour Germanic deities, while Saturday stayed Roman (Saturn).",
+    "hook": "Frigg's day became Friday."
+  },
+  {
+    "id": "myth_505",
+    "category": "mythology",
+    "difficulty": "hard",
+    "question": "Which Greek princess of Troy was blessed with the gift of true prophecy by Apollo, then cursed so that nobody would ever believe her?",
+    "answer": "Cassandra",
+    "distractors": [
+      "Andromache",
+      "Electra",
+      "Iphigenia"
+    ],
+    "explanation": "She warned the Trojans in vain not to wheel the wooden horse inside their gates, giving English the phrase \"a Cassandra\".",
+    "hook": "Always right, never believed: Cassandra of Troy."
+  },
+  {
+    "id": "myth_506",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "In Aboriginal Dreaming stories across Australia, which immense ancestral water creature carved rivers, billabongs and gorges as it travelled the land?",
+    "answer": "Rainbow Serpent",
+    "distractors": [
+      "Wandering Bunyip",
+      "Mountain Yowie",
+      "Ancestral Mimi"
+    ],
+    "explanation": "Known by many regional names — including Yingarna, Ngalyod and Wagyl — the Rainbow Serpent is associated with life-giving rain and sacred waterholes.",
+    "hook": "The Rainbow Serpent shaped rivers and waterholes in Dreaming lore."
+  },
+  {
+    "id": "myth_507",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "Which Roman two-faced god of doorways, transitions and beginnings gave his name to the opening month of the calendar year?",
+    "answer": "Janus",
+    "distractors": [
+      "Mars",
+      "Quirinus",
+      "Silvanus"
+    ],
+    "explanation": "With one face looking back at the old year and one forward into the new, Janus also had temple doors in Rome that stayed open only during wartime.",
+    "hook": "Two-faced Janus looks backward and forward into January."
+  },
+  {
+    "id": "myth_508",
+    "category": "mythology",
+    "difficulty": "hard",
+    "question": "Which mythical king of Corinth cheated death twice — even chaining Thanatos in his cellar — before Zeus condemned him to roll a boulder uphill forever?",
+    "answer": "Sisyphus",
+    "distractors": [
+      "Tantalus",
+      "Ixion",
+      "Midas"
+    ],
+    "explanation": "Albert Camus turned his futile labour into a famous essay on existentialism, concluding \"one must imagine Sisyphus happy\".",
+    "hook": "Rolling the boulder uphill forever: Sisyphus."
+  },
+  {
+    "id": "myth_509",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "Which twin ravens perched on Odin's shoulders in Norse myth, flying across the nine worlds every morning to report back all they saw?",
+    "answer": "Huginn and Muninn",
+    "distractors": [
+      "Geri and Freki",
+      "Skoll and Hati",
+      "Tanngrisnir and Tanngnjostr"
+    ],
+    "explanation": "Their Old Norse names translate neatly as \"Thought\" and \"Memory\" — and Odin admitted he feared losing Memory even more than Thought.",
+    "hook": "Odin's ravens Huginn and Muninn mean Thought and Memory."
+  },
+  {
+    "id": "myth_510",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "Which mythical bird of Arabia was said to live for centuries before building a nest of cinnamon twigs, igniting it, and rising anew from the ashes?",
+    "answer": "Phoenix",
+    "distractors": [
+      "Griffin",
+      "Roc",
+      "Simurgh"
+    ],
+    "explanation": "Herodotus wrote about the sacred bird of Heliopolis in the 5th century BC, and early Christians adopted it as an emblem of resurrection.",
+    "hook": "Reborn from cinnamon-scented ashes: the phoenix."
+  },
+  {
+    "id": "myth_511",
+    "category": "mythology",
+    "difficulty": "hard",
+    "question": "Which legendary musician descended into the Greek Underworld and charmed Hades with his lyre, only to lose Eurydice by glancing back a step too soon?",
+    "answer": "Orpheus",
+    "distractors": [
+      "Perseus",
+      "Jason",
+      "Bellerophon"
+    ],
+    "explanation": "Even the three-headed watchdog Cerberus lay down quietly to listen to Orpheus play.",
+    "hook": "One backward glance cost Orpheus his wife Eurydice."
+  },
+  {
+    "id": "myth_512",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "In Arthurian legend, who was the sorceress or water spirit who presented King Arthur with Excalibur and later reclaimed it from the lake?",
+    "answer": "Lady of the Lake",
+    "distractors": [
+      "Morgan le Fay",
+      "Queen Guinevere",
+      "Morgause"
+    ],
+    "explanation": "Also called Nimue or Viviane, she raised Sir Lancelot in her underwater realm before he joined the Round Table.",
+    "hook": "An arm rose from the water holding Excalibur: the Lady of the Lake."
+  },
+  {
+    "id": "myth_513",
+    "category": "mythology",
+    "difficulty": "hard",
+    "question": "Which famous Greek oracle sat on a tripod inside Apollo's temple on Mount Parnassus, delivering cryptic prophecies in verse?",
+    "answer": "Oracle of Delphi",
+    "distractors": [
+      "Oracle of Dodona",
+      "Sibyl of Cumae",
+      "Oracle of Siwa"
+    ],
+    "explanation": "When King Croesus asked whether to attack Persia, Delphi told him a great empire would fall — neglecting to mention it would be his own.",
+    "hook": "Delphi's Pythia specialised in famously ambiguous prophecies."
+  },
+  {
+    "id": "myth_514",
+    "category": "mythology",
+    "difficulty": "medium",
+    "question": "Which Hindu elephant-headed deity is revered as the remover of obstacles and the patron of writers, travellers and new beginnings?",
+    "answer": "Ganesha",
+    "distractors": [
+      "Hanuman",
+      "Kartikeya",
+      "Indra"
+    ],
+    "explanation": "Legend says Ganesha broke off one of his own tusks to use as a stylus when transcribing the epic Mahabharata for the sage Vyasa.",
+    "hook": "Elephant-headed Ganesha clears obstacles before new ventures."
+  },
+  {
+    "id": "myth_515",
+    "category": "mythology",
+    "difficulty": "hard",
+    "question": "Which Japanese Shinto sun goddess retreated into a heavenly rock cave after her brother Susanoo's rampage, plunging the world into darkness until lured out with a mirror?",
+    "answer": "Amaterasu",
+    "distractors": [
+      "Izanami",
+      "Inari",
+      "Tsukuyomi"
+    ],
+    "explanation": "The sacred mirror, jewel and sword from her myth became the three Imperial Regalia of Japan.",
+    "hook": "A mirror tempted sun goddess Amaterasu back out of her cave."
   }
 ]
