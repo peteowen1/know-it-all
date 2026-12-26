@@ -10,6 +10,7 @@ const FLAGS_KEY = 'kia_flags';
 const DEFAULT_PREFS = {
   hideClocks: false,
   quietMode: false,
+  soundEffects: false,
   defaultQuizMode: 'multiple_choice',
   ghostName: ''
 };
@@ -36,6 +37,7 @@ function writeJson(key, value) {
 const coercePrefs = (raw) => ({
   hideClocks: Boolean(raw?.hideClocks),
   quietMode: Boolean(raw?.quietMode),
+  soundEffects: Boolean(raw?.soundEffects),
   defaultQuizMode: raw?.defaultQuizMode === 'recall' ? 'recall' : 'multiple_choice',
   ghostName: typeof raw?.ghostName === 'string' ? raw.ghostName.slice(0, 24) : ''
 });

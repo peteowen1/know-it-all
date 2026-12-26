@@ -115,13 +115,32 @@ function normalisedAnswers(category) {
 }
 
 /**
- * Five rounds, one category each, drawn so the kinds vary. Each round's three
- * wrong options come from the same family where possible, closest first, and are checked not
- * to fit ANY of the four clues, so exactly one option is right however many
- * clues the player has seen.
+ * Five rounds drawn so kinds vary. Supports both our handcrafted Only Connect
+ * pool (`{ id, kind, clues, link, decoys, note }`) and legacy obscure.json
+ * categories (`{ id, kind, prompt, answers }`).
  */
 export function buildLinkRounds(categories, { seed = Date.now(), count = ROUNDS } = {}) {
   const rand = makeRng(hashString(`missinglink:${seed}`));
+  if (Array.isArray(categories) && categories[0]?.clues) {
+    const rounds = [];
+    const usedKinds = [];
+    for (const item of shuffle(categories, rand)) {
+      if (rounds.length === count) break;
+      if (usedKinds.includes(item.kind) && new Set(usedKinds).size < 4) continue;
+      const clues = item.clues.map((text) => ({ text, answer: text }));
+      const options = shuffle([item.link, ...item.decoys.slice(0, 3)], rand);
+      rounds.push({
+        id: item.id,
+        link: item.link,
+        note: item.note || '',
+        clues,
+        options,
+        correctIndex: options.indexOf(item.link)
+      });
+      usedKinds.push(item.kind);
+    }
+    return rounds;
+  }
   const rounds = [];
   const usedKinds = [];
   for (const cat of shuffle(categories, rand)) {

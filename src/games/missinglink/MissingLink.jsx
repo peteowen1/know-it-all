@@ -1,38 +1,40 @@
-import React from 'react';
-import data from '../../data/obscure.json';
+import React, { useState } from 'react';
+import { Check, Eye, EyeOff, X } from 'lucide-react';
+import { MISSING_LINKS } from '../../data/missingLinks';
 import { buildLinkRounds, linkPoints, CLUES } from './linkLogic';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
 import { gameEntry } from '../../lib/gameStats';
 import { finishClock, newClock, validClock } from '../../lib/roundClock';
 import { dailyShare } from '../../lib/share';
-import { AnswerRow, Button, GameCard, GameResults, Pill, EarlierDays } from '../../components/ui';
+import { AnswerRow, Button, Chip, GameCard, GameResults, Pill, EarlierDays } from '../../components/ui';
 import { Ask, GameSetup, NextBar, Option, OptionGrid, PlayHead } from '../shared/Play';
 import { ClockPill, RoundTime } from '../shared/RoundClock';
 import { clockSetter, useRoundClock } from '../shared/useRoundClock';
 
 /**
- * Missing link: clues arrive one at a time, rarest first. Pick the link from
- * four options whenever you like: 4 points after one clue, down to 1 after
- * all four. A wrong pick scores nothing and shows the rest.
+ * Missing link: four handcrafted Only Connect-style clues arrive one at a time,
+ * most cryptic first. Pick the link (or switch to Recall to hide the four options
+ * until you want to check!) whenever you dare: 4 points after one clue, down to 1
+ * after all four. A wrong pick scores nothing and shows the rest.
  */
 const boardOf = (g) => `missing-link:${g.daily ? 'daily' : 'random'}`;
 
 export default function MissingLink({ stats, times = {}, onRoundComplete, onExit }) {
-  // Saved so the round survives the app being closed (see src/lib/persist.js).
   const [game, setGame, day] = useDaySave('missing_link');
+  const [recallMode, setRecallMode] = useState(false);
+  const [recallRevealed, setRecallRevealed] = useState(false);
   const entry = gameEntry(stats, 'missing-link');
   const clock = validClock(game?.clock);
-  // Stopped while an answer is showing and on the results.
   const showing = Boolean(game && (game.results.length > game.index || game.index >= game.rounds.length));
   useRoundClock(clock, clockSetter(setGame), showing);
 
   const start = (daily) => {
-    // A random round is not tied to a day, so it leaves the earlier day's address.
     if (!daily) clearDay();
     const date = daily ? day || localDateKey() : localDateKey();
     const seed = daily ? date : `${Date.now()}`;
-    setGame({ daily, date, rounds: buildLinkRounds(data.categories, { seed }), index: 0, shown: 1, results: [], clock: newClock() });
+    setRecallRevealed(false);
+    setGame({ daily, date, rounds: buildLinkRounds(MISSING_LINKS, { seed }), index: 0, shown: 1, results: [], clock: newClock() });
   };
 
   if (!game) {
@@ -43,11 +45,12 @@ export default function MissingLink({ stats, times = {}, onRoundComplete, onExit
         onExit={onExit}
         record={
           <>
-            Four clues, rarest first. Name the link as early as you dare: 4 points after one clue, 1 after all four,
+            Four clues, most cryptic first. Name the link as early as you dare: 4 points after one clue, 1 after all four,
             nothing if wrong. Five rounds.
             {entry.plays ? ` ${entry.plays} played · best ${entry.best}/20.` : ''}
           </>
         }
+        note={`${MISSING_LINKS.length} handcrafted Only Connect-style links: wordplay, Aussie culture, sport and lateral trivia.`}
       >
         <EarlierDays day={day} />
         <div className="setup-actions">
@@ -92,15 +95,21 @@ export default function MissingLink({ stats, times = {}, onRoundComplete, onExit
   const res = done ? results[index] : null;
   const visible = done ? CLUES : shown;
 
-  const pick = (i) => {
+  const commit = (picked, right) => {
     if (done) return;
-    const right = i === r.correctIndex;
-    const next = [...results, { picked: i, points: right ? linkPoints(shown) : 0 }];
+    const next = [...results, { picked, points: right ? linkPoints(shown) : 0 }];
     const last = next.length === rounds.length;
     const time = last && clock ? { ...finishClock(clock), board: boardOf(game) } : null;
+    setRecallRevealed(false);
     setGame({ ...game, results: next, ...(time ? { time } : {}) });
     if (last) {
-      onRoundComplete('missing-link', { day: game.daily ? game.date : null, score: next.reduce((s, x) => s + x.points, 0), total: rounds.length * CLUES, answers: [], ...(time ? { time } : {}) });
+      onRoundComplete('missing-link', {
+        day: game.daily ? game.date : null,
+        score: next.reduce((s, x) => s + x.points, 0),
+        total: rounds.length * CLUES,
+        answers: [],
+        ...(time ? { time } : {})
+      });
     }
   };
 
@@ -109,13 +118,22 @@ export default function MissingLink({ stats, times = {}, onRoundComplete, onExit
       <PlayHead left={`Round ${index + 1} of ${rounds.length}`}>
         {clock && <Pill><ClockPill clock={clock} /></Pill>}
         <Pill variant="accent">{total} pts</Pill>
+        <Chip
+          active={recallMode}
+          onClick={() => {
+            setRecallMode((v) => !v);
+            setRecallRevealed(false);
+          }}
+          title="Hide options and test yourself Only Connect style"
+        >
+          {recallMode ? <><EyeOff size={14} aria-hidden="true" /> Recall</> : <><Eye size={14} aria-hidden="true" /> Options</>}
+        </Chip>
       </PlayHead>
 
       <ol className="ml-clues">
         {r.clues.map((c, i) => (
-          <li key={c.answer} className={i < visible ? 'on' : ''}>
+          <li key={`${r.id}-${i}`} className={i < visible ? 'on' : ''}>
             {i < visible ? c.text : '?'}
-            {/* Once the round is over, a surname clue gets its full name: "Oldman" is Gary Oldman. */}
             {done && c.answer !== c.text && <span className="ml-full">{c.answer}</span>}
           </li>
         ))}
@@ -130,20 +148,55 @@ export default function MissingLink({ stats, times = {}, onRoundComplete, onExit
       )}
 
       <Ask>{done ? 'The link' : `What links them? Worth ${linkPoints(shown)} now`}</Ask>
-      <OptionGrid>
-        {r.options.map((opt, i) => {
-          let state = 'idle';
-          if (done) state = i === r.correctIndex ? 'correct' : i === res.picked ? 'wrong' : 'dim';
-          return (
-            <Option key={opt} letter={'ABCD'[i]} state={state} disabled={done} onClick={() => pick(i)}>
-              {opt}
-            </Option>
-          );
-        })}
-      </OptionGrid>
+
+      {recallMode && !done ? (
+        <div className="recall-box">
+          {!recallRevealed ? (
+            <>
+              <p>Call the connection in your head before peeking.</p>
+              <Button variant="secondary" onClick={() => setRecallRevealed(true)}>
+                <Eye size={17} aria-hidden="true" /> Reveal link
+              </Button>
+            </>
+          ) : (
+            <>
+              <div>
+                <span className="eyebrow">The link</span>
+                <p className="recall-answer">{r.link}</p>
+                {r.note && <p className="explain-text">{r.note}</p>}
+              </div>
+              <div className="recall-grade">
+                <p>Did you have it?</p>
+                <div className="recall-grade-btns">
+                  <Button variant="correct" onClick={() => commit(r.correctIndex, true)}>
+                    <Check size={17} aria-hidden="true" /> Got it ({linkPoints(shown)} pts)
+                  </Button>
+                  <Button variant="wrong" onClick={() => commit(-1, false)}>
+                    <X size={17} aria-hidden="true" /> Missed it
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      ) : (
+        <OptionGrid>
+          {r.options.map((opt, i) => {
+            let state = 'idle';
+            if (done) state = i === r.correctIndex ? 'correct' : i === res.picked ? 'wrong' : 'dim';
+            return (
+              <Option key={opt} letter={'ABCD'[i]} state={state} disabled={done} onClick={() => commit(i, i === r.correctIndex)}>
+                {opt}
+              </Option>
+            );
+          })}
+        </OptionGrid>
+      )}
+
+      {done && r.note && <p className="hl-delta">{r.note}</p>}
 
       {done && (
-        <NextBar onClick={() => setGame({ ...game, index: index + 1, shown: 1 })}>
+        <NextBar onClick={() => { setRecallRevealed(false); setGame({ ...game, index: index + 1, shown: 1 }); }}>
           {index < rounds.length - 1 ? 'Next round' : 'Results'}
         </NextBar>
       )}

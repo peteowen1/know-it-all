@@ -7,6 +7,7 @@ import Button from './Button';
 import { shareText, shareOrCopy, shareDayOf } from '../../lib/share';
 import { markDailyDone } from '../../lib/dailyDone';
 import { getPrefs } from '../../lib/prefs';
+import { playSound } from '../../lib/sound';
 
 // `share` ({ game, url }) adds a "Share result" button for the daily rounds:
 // game, day, score and the squares as 🟩🟥, the NYT way, ready for a chat.
@@ -28,7 +29,9 @@ export default function GameResults({
   const text = share ? shareText({ game: share.game, day: shareDayOf(share.date), score: hero ?? `${score} / ${total}`, squares, rows: shareRows, url: share.url }) : '';
 
   useEffect(() => {
-    if (!perfect || getPrefs().quietMode) return undefined;
+    if (!perfect) return undefined;
+    playSound('win');
+    if (getPrefs().quietMode) return undefined;
     let cancelled = false;
     // Loaded on demand: the library is only needed for a perfect round.
     import('canvas-confetti')

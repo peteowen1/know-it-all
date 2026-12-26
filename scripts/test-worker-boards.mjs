@@ -30,7 +30,7 @@ const test = async (name, fn) => {
 
 try {
   // Migrations, as wrangler applies them. Comments go first: they hold semicolons.
-  for (const f of ['0001_init.sql', '0002_kv_writes.sql', '0003_boards.sql', '0004_one_daily_result.sql', '0005_handoff_source.sql']) {
+  for (const f of ['0001_init.sql', '0002_kv_writes.sql', '0003_boards.sql', '0004_one_daily_result.sql', '0005_handoff_source.sql', '0006_question_stats.sql']) {
     const text = readFileSync(new URL(`worker/migrations/${f}`, ROOT), 'utf8').replace(/--.*$/gm, '');
     for (const q of text.split(';').map((x) => x.trim()).filter(Boolean)) await env.DB.prepare(q).run();
   }
@@ -306,6 +306,22 @@ try {
     assert.equal((await hand(small, { ip: '203.0.113.3' })).status, 429, '500 already waiting');
     await env.DB.prepare('UPDATE handoffs SET expires_at = 1').run();
     assert.equal((await hand(small)).status, 200, 'expired parcels make room');
+  });
+
+  await test('weekly community stats: aggregates anonymous hit rates per week and question', async () => {
+    const post = (body) => call(null, 'POST', 'weekly-stats', body);
+    const get = (w) => call(null, 'GET', `weekly-stats?week=${w}`);
+    assert.equal((await get('bad-date')).status, 400);
+    assert.equal((await post({ week: '2026-12-26', results: [] })).status, 400);
+    const r1 = await post({ week: '2026-12-26', results: [{ id: 'aus_1', ok: true }, { id: 'geo_2', ok: false }] });
+    assert.equal(r1.status, 200);
+    assert.deepEqual(r1.body.stats.aus_1, { plays: 1, correct: 1, pct: 100 });
+    assert.deepEqual(r1.body.stats.geo_2, { plays: 1, correct: 0, pct: 0 });
+    await post({ week: '2026-12-26', results: [{ id: 'aus_1', ok: false }, { id: 'geo_2', ok: false }] });
+    const r2 = await get('2026-12-26');
+    assert.equal(r2.status, 200);
+    assert.deepEqual(r2.body.stats.aus_1, { plays: 2, correct: 1, pct: 50 });
+    assert.deepEqual(r2.body.stats.geo_2, { plays: 2, correct: 0, pct: 0 });
   });
 } finally {
   await dispose();

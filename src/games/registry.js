@@ -35,8 +35,8 @@ export const GAMES = [
     id: 'quiz', section: 'weekend', tab: 'quiz', icon: 'CircleHelp', title: 'Weekend quiz',
     // A literal, not bankStats.json: scripts/test-logic.mjs imports this file in
     // Node, which cannot import JSON without an import attribute. Update it when
-    // the bank passes the next hundred (4,753 on 2026-10-18).
-    blurb: '4,700+ questions. Choose length, categories and difficulty.',
+    // the bank passes the next hundred (4,900 on 2026-12-27).
+    blurb: '4,900+ questions. Choose length, categories and difficulty.',
     recordFormat: (_e, { quizStats }) => (quizStats?.totalQuizzes ? `${quizStats.totalQuizzes} played · best ${quizStats.bestPercentage}%` : null)
   },
   {
@@ -191,5 +191,15 @@ export const GAMES = [
     id: 'scramble', section: 'lab', tab: 'scramble', icon: 'Shuffle', title: 'Scramble',
     blurb: 'Unscramble the letters of a country or a capital city.',
     recordFormat: byPoints(20)
+  },
+  {
+    id: 'close-enough', section: 'lab', tab: 'close-enough', icon: 'Scale', title: 'Close enough',
+    blurb: 'Five surprising numbers a day. Closer guesses score up to 100 each.',
+    recordFormat: byPoints(500)
+  },
+  {
+    id: 'what-comes-4th', section: 'lab', tab: 'what-comes-4th', icon: 'ArrowRight', title: 'What comes 4th?',
+    blurb: 'Three clues in order. Call the 4th item early for 5, 3 or 2 points.',
+    recordFormat: byPoints(25)
   }
 ];
