@@ -67,15 +67,20 @@ export function buildQuiz({
   const chosen = [];
   const usedIds = new Set();
   const usedStems = new Set();
+  const usedAnswers = new Set();
 
   const normStem = (q) => q.question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const normAnswer = (q) => String(q.answer || '').toLowerCase().replace(/^(the|an?)\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-  const tryAdd = (q) => {
+  const tryAdd = (q, allowDupAnswer = false) => {
     if (usedIds.has(q.id)) return false;
     const stem = normStem(q);
     if (usedStems.has(stem)) return false;
+    const ans = normAnswer(q);
+    if (!allowDupAnswer && usedAnswers.has(ans)) return false;
     usedIds.add(q.id);
     usedStems.add(stem);
+    usedAnswers.add(ans);
     chosen.push(q);
     return true;
   };
@@ -106,6 +111,13 @@ export function buildQuiz({
     for (const q of [...unseen, ...seen]) {
       if (chosen.length >= count) break;
       tryAdd(q);
+    }
+    // Only allow duplicate answers if the filtered pool was too small to fill.
+    if (chosen.length < count) {
+      for (const q of [...unseen, ...seen]) {
+        if (chosen.length >= count) break;
+        tryAdd(q, true);
+      }
     }
   }
 

@@ -59,15 +59,15 @@
     "id": "spt_005",
     "category": "sports",
     "difficulty": "easy",
-    "question": "How often are the Summer Olympic Games held?",
-    "answer": "Every four years",
+    "question": "Until 1992, the Summer and Winter Olympics were always held in the exact same calendar year. Which Norwegian town hosted the first standalone mid-cycle Winter Games in 1994?",
+    "answer": "Lillehammer",
     "distractors": [
-      "Every two years",
-      "Every three years",
-      "Every five years"
+      "Albertville",
+      "Nagano",
+      "Calgary"
     ],
-    "explanation": "The four-year span is called an Olympiad. Since 1994 the Winter Games have been staggered two years apart from the Summer Games, and Tokyo 2020 was held in 2021 but kept its original name.",
-    "hook": "Olympiad is four years; staggering the Winter Games means there is an Olympics every two."
+    "explanation": "The IOC staggered the Winter Games by two years after Albertville 1992 to smooth out broadcast revenue and global attention — giving Norway's cosy Lillehammer Games a beloved, snow-globe stage all to themselves.",
+    "hook": "Lillehammer 1994 kicked off the two-year stagger between Summer and Winter Games."
   },
   {
     "id": "spt_006",
@@ -101,12 +101,12 @@
     "id": "spt_008",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which Australian tennis tournament is one of the four grand slams?",
+    "question": "Played on hard courts at Melbourne Park each January, which Grand Slam is affectionately nicknamed the 'Happy Slam'?",
     "answer": "The Australian Open",
     "distractors": [
-      "The Sydney International",
-      "The Brisbane International",
-      "The Kooyong Classic"
+      "The French Open",
+      "The US Open",
+      "Wimbledon"
     ],
     "explanation": "Held in Melbourne each January, it moved from grass at Kooyong to hard courts at Melbourne Park (then Flinders Park) in 1988. Carlos Alcaraz won the 2026 men's title to complete a career grand slam.",
     "hook": "The year's first slam: Melbourne in January, then Paris, London and New York."
@@ -157,15 +157,15 @@
     "id": "spt_012",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which sport is played at Wimbledon?",
-    "answer": "Tennis",
+    "question": "Why does Wimbledon still keep a Harris's hawk named Rufus on its payroll during the Championships?",
+    "answer": "To patrol the grounds each morning and scare pigeons away from the grass courts",
     "distractors": [
-      "Croquet",
-      "Badminton",
-      "Squash"
+      "To fly the ceremonial match ball onto Centre Court before finals",
+      "To keep foxes from digging burrows beneath the outer courts",
+      "To honour the royal falconer who donated the original club land"
     ],
-    "explanation": "The All England Lawn Tennis and Croquet Club began as a croquet club and added tennis in 1875, holding the first championships in 1877. It is the only grand slam still played on grass and keeps a strict all-white dress code.",
-    "hook": "The club was a croquet club first, which is why croquet is still in its name."
+    "explanation": "Rufus (and his successors) flies over the All England Club before gates open so local pigeons don't roost in the roofs or peck at the manicured ryegrass. In 2012 Rufus briefly made headlines worldwide after thieves stole him from a parked car — before he was safely recovered.",
+    "hook": "Hawk on the payroll: Rufus keeps pigeons off Wimbledon's sacred turf."
   },
   {
     "id": "spt_013",
@@ -174,9 +174,9 @@
     "question": "How many points is a try worth in rugby union?",
     "answer": "Five",
     "distractors": [
+      "Three",
       "Four",
-      "Six",
-      "Three"
+      "Six"
     ],
     "explanation": "A conversion adds two and a penalty goal or drop goal three. In rugby league a try is worth four, and union raised its try from four to five points in 1992.",
     "hook": "Union five, league four: union bumped its try up in 1992."
@@ -199,29 +199,29 @@
     "id": "spt_015",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which country invented the modern game of cricket?",
-    "answer": "England",
+    "question": "The Ashes urn — barely eleven centimetres tall and kept at Lord's — supposedly holds the charred remains of what piece of cricket equipment from an 1882-83 Australian tour?",
+    "answer": "A single wooden bail",
     "distractors": [
-      "Australia",
-      "India",
-      "The Netherlands"
+      "A middle stump",
+      "A red leather ball",
+      "A batting glove"
     ],
-    "explanation": "It grew up in south-east England by the sixteenth century, and the Marylebone Cricket Club, founded in 1787, still writes the Laws of Cricket at Lord's. The first international match, though, was the USA v Canada in 1844.",
-    "hook": "The laws of cricket have lived at Lord's since 1788."
+    "explanation": "After Australia shocked England at The Oval in 1882, a mock obituary mourned English cricket's 'cremation'. When Ivo Bligh led England to win back the series in Melbourne, local women — including his future wife Florence Morphy — presented him with a tiny perfume urn containing ashes of a burnt bail.",
+    "hook": "A burnt bail inside an 11-cm perfume urn became cricket's greatest prize: the Ashes."
   },
   {
     "id": "spt_016",
     "category": "sports",
     "difficulty": "easy",
-    "question": "How many players are on a basketball team on court at one time?",
-    "answer": "Five",
+    "question": "When Canadian gym teacher James Naismith invented basketball in Massachusetts in December 1891, what improvised object did he nail to the balcony rail as the first goals?",
+    "answer": "Two half-bushel peach baskets",
     "distractors": [
-      "Six",
-      "Seven",
-      "Four"
+      "Two wire wastepaper bins",
+      "Two wooden milk crates",
+      "Two iron barrel hoops"
     ],
-    "explanation": "James Naismith invented the game in 1891 using peach baskets, with nine a side in the first game. Five-a-side became standard by 1897, and the backboard was added to stop spectators on the balcony interfering with shots.",
-    "hook": "It started nine-a-side with actual peach baskets nailed to a balcony."
+    "explanation": "Because the peach baskets still had solid wooden bottoms, a janitor had to climb a ladder after every single made shot to retrieve the soccer ball until someone finally thought to poke out the bottoms.",
+    "hook": "Solid-bottom peach baskets meant climbing a ladder after every early basketball hoop."
   },
   {
     "id": "spt_017",
@@ -297,29 +297,29 @@
     "id": "spt_022",
     "category": "sports",
     "difficulty": "easy",
-    "question": "How many rings are on the Olympic flag?",
-    "answer": "Five",
+    "question": "When Pierre de Coubertin designed the five interlocking Olympic rings in 1913, why did he choose blue, yellow, black, green and red on a white background?",
+    "answer": "Every nation's flag at the time contained at least one of those colours",
     "distractors": [
-      "Four",
-      "Six",
-      "Seven"
+      "Each colour matched one of the five ancient Greek Olympic events",
+      "They were the official heraldic colours of the five founding IOC cities",
+      "Printer inks in those five shades were the cheapest available in Paris"
     ],
-    "explanation": "Pierre de Coubertin designed it in 1913 to represent the five inhabited continents. The five ring colours plus the white background were chosen so that every national flag of the time contained at least one of them.",
-    "hook": "The colours were picked so every nation's flag shared at least one."
+    "explanation": "Contrary to a popular myth, individual rings were never assigned to specific continents — Coubertin deliberately picked the six-colour palette (including the white field) so every competing country saw itself represented.",
+    "hook": "Not one colour per continent: the Olympic rings covered every national flag in 1913."
   },
   {
     "id": "spt_023",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which sport features the Tour de France?",
-    "answer": "Cycling",
+    "question": "Why was the Tour de France originally created in 1903 by Henri Desgrange, the editor of the Paris newspaper L'Auto?",
+    "answer": "As a publicity stunt to boost newspaper sales against a rival sports paper",
     "distractors": [
-      "Motor racing",
-      "Marathon running",
-      "Rowing"
+      "To test French bicycle tyres ahead of the 1904 Olympics",
+      "To raise reconstruction funds for provincial French roads",
+      "To settle a wager between two rival Parisian cycling clubs"
     ],
-    "explanation": "It was first run in 1903 by the newspaper L'Auto to sell copies, and the leader wears yellow because the paper was printed on yellow newsprint. Tadej Pogačar won his fifth title in 2026.",
-    "hook": "The yellow jersey matches the newsprint of the paper that invented the race."
+    "explanation": "L'Auto was printed on distinctive yellow newsprint — which is the exact reason the race leader's jersey, introduced in 1919, is yellow (the maillot jaune). The stunt worked: circulation skyrocketed from 25,000 to over 65,000 during the first race.",
+    "hook": "The Tour de France started to sell L'Auto — printed on yellow paper, hence the yellow jersey."
   },
   {
     "id": "spt_024",
@@ -465,29 +465,29 @@
     "id": "spt_034",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which country originated the martial art of judo?",
-    "answer": "Japan",
+    "question": "In sumo wrestling, what ceremonial action must wrestlers perform by throwing handfuls of salt into the clay ring before a bout?",
+    "answer": "Purifying the ring and warding off evil spirits in Shinto tradition",
     "distractors": [
-      "China",
-      "Korea",
-      "Thailand"
+      "Drying sweat off the clay so barefoot fighters do not slip",
+      "Signalling which stable they represent by the colour of the salt",
+      "Testing the wind direction inside the outdoor arena"
     ],
-    "explanation": "Jigoro Kano founded it in 1882 from older jujutsu styles, and it became an Olympic sport at Tokyo in 1964. Taekwondo is Korean, kung fu Chinese and muay thai Thai.",
-    "hook": "Judo and karate Japanese, taekwondo Korean, kung fu Chinese."
+    "explanation": "Top-division rikishi scatter roughly 45 kilograms of salt across a single day's tournament as an ancient Shinto rite of purification — also praying to avoid injury during the explosive clash that often lasts only seconds.",
+    "hook": "45 kilos of salt a day: sumo wrestlers throw salt to purify the Shinto ring."
   },
   {
     "id": "spt_035",
     "category": "sports",
     "difficulty": "easy",
-    "question": "What colour jersey does the leader of the Tour de France wear?",
-    "answer": "Yellow",
+    "question": "In the Tour de France, what quirky consolation nickname is given to the cyclist who finishes dead last in the overall standings — and often attracts genuine cult fame?",
+    "answer": "Lanterne rouge",
     "distractors": [
-      "Green",
-      "Polka dot",
-      "Pink"
+      "Chapeau noir",
+      "Broom wagon",
+      "Domestique gris"
     ],
-    "explanation": "Green is for the points leader, polka dot for the best climber and white for the best young rider. Pink is the leader's colour at the Giro d'Italia, again the colour of its sponsoring newspaper.",
-    "hook": "Yellow in France, pink in Italy: each matches its newspaper's paper."
+    "explanation": "Named after the red lantern hung on the caboose of a train, the lanterne rouge is prized enough that riders near the bottom have occasionally tried to ride slower to claim it, since finishing last still earns lucrative post-Tour criterium invites.",
+    "hook": "Like a train's red tail lamp, last place in the Tour de France is the lanterne rouge."
   },
   {
     "id": "spt_036",
@@ -538,7 +538,7 @@
     "question": "How many Test-playing nations were there when Australia played its first Test in 1877?",
     "answer": "Two",
     "distractors": [
-      "Three",
+      "One",
       "Four",
       "Six"
     ],
@@ -661,15 +661,15 @@
     "id": "spt_048",
     "category": "sports",
     "difficulty": "medium",
-    "question": "In which sport is the Stanley Cup awarded?",
-    "answer": "Ice hockey",
+    "question": "Which iconic North American trophy is unique among major pro sports prizes because every winning player, coach and staffer gets their name engraved directly onto it — plus a personal day to take it home?",
+    "answer": "The Stanley Cup",
     "distractors": [
-      "American football",
-      "Baseball",
-      "Lacrosse"
+      "The Vince Lombardi Trophy",
+      "The Commissioner's Trophy",
+      "The Larry O'Brien Trophy"
     ],
-    "explanation": "First awarded in 1893, it is the oldest trophy contested by professional athletes in North America. Winning players' names are engraved on it, and each member of the winning team gets a day with the cup.",
-    "hook": "Every winner's name goes on the trophy, and every winner gets to take it home for a day."
+    "explanation": "Donated by Canada's Governor General Lord Stanley in 1892, the NHL's silver chalice has been eaten out of with cereal, taken on roller coasters, used as a baptismal font and accidentally left on a roadside. When its bands fill up, the oldest ring retires to the Hall of Fame.",
+    "hook": "One-day custody and engraved rings: the NHL's much-travelled Stanley Cup."
   },
   {
     "id": "spt_049",
@@ -745,15 +745,15 @@
     "id": "spt_054",
     "category": "sports",
     "difficulty": "medium",
-    "question": "Which sport contests the Ryder Cup?",
-    "answer": "Golf",
+    "question": "Why does golf's biennial Ryder Cup pit the United States against all of Europe today, rather than solely Great Britain and Ireland as it did for its first fifty years?",
+    "answer": "American dominance had grown so lopsided that Jack Nicklaus urged adding continental Europeans in 1979",
     "distractors": [
-      "Tennis",
-      "Sailing",
-      "Polo"
+      "The European Economic Community bought naming rights to the trophy in 1979",
+      "British courses were flooded during the 1977 tournament and moved to Spain",
+      "Only four British players qualified for the 1978 world rankings"
     ],
-    "explanation": "Held every two years between the United States and Europe, it uses match play and pays no prize money to players. Europe won the 2025 edition at Bethpage Black in New York.",
-    "hook": "No prize money, and it produces more pressure than any major."
+    "explanation": "After the US won 19 of 22 contests, bringing in Spanish stars like Seve Ballesteros and later German, Swedish and Italian greats transformed the Ryder Cup into one of sport's fiercest rivalries.",
+    "hook": "Jack Nicklaus suggested adding Europe in 1979 — and accidentally ended US dominance."
   },
   {
     "id": "spt_055",
@@ -885,15 +885,15 @@
     "id": "spt_064",
     "category": "sports",
     "difficulty": "medium",
-    "question": "How long is an Olympic swimming pool?",
-    "answer": "Fifty metres",
+    "question": "At the 1908 London Olympics, the modern marathon gained its odd, exact distance of 42.195 kilometres (26 miles, 385 yards) for what royal reason?",
+    "answer": "So the race could start beneath Windsor Castle's nursery window and finish right opposite the royal box",
     "distractors": [
-      "Twenty-five metres",
-      "One hundred metres",
-      "Thirty-three metres"
+      "Because King Edward VII ordered the course to loop around Buckingham Palace twice",
+      "Because British surveyors misconverted 40 kilometres into imperial yards",
+      "So runners could cross all three royal bridges over the Thames"
     ],
-    "explanation": "Records are kept separately for 'short course' twenty-five metre pools, because the extra turns make times faster. Many older Australian pools were built to 55 yards (about 50.3 metres) for imperial distances.",
-    "hook": "Long course fifty, short course twenty-five, and short-course times are quicker."
+    "explanation": "Earlier Olympic marathons were roughly 40 kilometres; London stretched the route by 385 yards so Princess Mary's children could watch the start from Windsor Castle and Queen Alexandra had a front-row finish view at White City Stadium. The 1908 length became the permanent world standard in 1921.",
+    "hook": "Windsor Castle's window to the royal box locked in 42.195 km forever in 1908."
   },
   {
     "id": "spt_065",
@@ -941,12 +941,12 @@
     "id": "spt_068",
     "category": "sports",
     "difficulty": "medium",
-    "question": "In rowing, what is the coxswain's role?",
-    "answer": "To steer and call the race without rowing",
+    "question": "In competitive eights, what is the coxswain's job in the boat?",
+    "answer": "To steer and call tactics without pulling an oar",
     "distractors": [
-      "To set the stroke rate from the bow",
-      "To row at the stern seat",
-      "To time the race from the shore"
+      "To set the stroke rhythm from the stern seat",
+      "To balance the shell from the bow seat",
+      "To adjust the rigging between heats"
     ],
     "explanation": "The cox steers and calls instructions, while the stroke seat nearest the stern sets the rhythm the crew follows. Coxes must meet a minimum weight, carrying sandbags if they are too light.",
     "hook": "The cox is the only person in the boat facing forwards."
@@ -1011,15 +1011,15 @@
     "id": "spt_073",
     "category": "sports",
     "difficulty": "medium",
-    "question": "In which sport is the Davis Cup contested?",
-    "answer": "Tennis",
+    "question": "At the 1956 Melbourne Olympics, equestrian events had to be held five months earlier on the other side of the world in Stockholm because of what strict Australian policy?",
+    "answer": "Six-month quarantine laws on imported horses",
     "distractors": [
-      "Golf",
-      "Sailing",
-      "Squash"
+      "A Victorian ban on Sunday horse events",
+      "An outbreak of equine flu at Flemington",
+      "A dispute over Olympic stables at the MCG"
     ],
-    "explanation": "Founded in 1900 as a men's national team competition, it has been won by Australia twenty-eight times, second only to the USA. The women's equivalent, formerly the Fed Cup, is now the Billie Jean King Cup.",
-    "hook": "Davis Cup men, Billie Jean King Cup women: same idea, two trophies."
+    "explanation": "Australia refused to waive its tough biosecurity rules for visiting Olympic horses, making 1956 the first Games split across two continents — and the only time equestrian medals were decided in Europe for a Southern Hemisphere Olympics.",
+    "hook": "Strict horse quarantine sent Melbourne 1956's equestrian events all the way to Stockholm."
   },
   {
     "id": "spt_074",
@@ -1179,12 +1179,12 @@
     "id": "spt_085",
     "category": "sports",
     "difficulty": "hard",
-    "question": "Which incident in 1981 saw an Australian bowler roll the ball along the ground to deny New Zealand a six?",
-    "answer": "The underarm incident",
+    "question": "What infamous 1981 MCG moment saw Trevor Chappell roll the final ball along the turf to deny New Zealand any chance of a tying six?",
+    "answer": "The underarm delivery",
     "distractors": [
       "The Bodyline series",
-      "The Chappell-Hadlee dispute",
-      "The Auckland walk-off"
+      "The Sandpapergate affair",
+      "The Mankad dismissal"
     ],
     "explanation": "New Zealand needed six off the last ball at the MCG, so captain Greg Chappell told his brother Trevor to bowl underarm. It was legal at the time, but both prime ministers condemned it and underarm bowling was soon banned in limited-overs cricket.",
     "hook": "Legal on the day, banned soon after: the law was changed because of one ball."
@@ -1655,12 +1655,12 @@
     "id": "spt_119",
     "category": "sports",
     "difficulty": "hard",
-    "question": "Which Australian women's competition played its first season in 2017 with eight clubs?",
-    "answer": "AFL Women's",
+    "question": "Which national league played its inaugural match in February 2017 at a locked-out Ikon Park, with Carlton beating Collingwood?",
+    "answer": "AFLW",
     "distractors": [
-      "The W-League",
-      "The WBBL",
-      "The WNBL"
+      "WBBL",
+      "WNBL",
+      "A-League Women"
     ],
     "explanation": "AFLW's first match drew a sell-out crowd at Princes Park. The W-League (now A-League Women) began in 2008, the Women's Big Bash League in 2015 and the WNBL basketball league in 1981.",
     "hook": "WNBL 1981, W-League 2008, WBBL 2015, AFLW 2017: the order Australian women's leagues arrived."
@@ -1996,7 +1996,7 @@
     "distractors": [
       "Michelle Payne",
       "Rachel King",
-      "Jamie Kah"
+      "Clare Lindop"
     ],
     "explanation": "Michelle Payne was the first, on 100-to-1 shot Prince of Penzance in 2015. Weeks earlier Melham had won the 2025 Caulfield Cup on the same horse, the first woman to ride the winner of that race, so she took both Cups in one spring.",
     "hook": "Payne first in 2015, Melham second in 2025: ten years apart."
@@ -3013,7 +3013,7 @@
     "id": "spt_219",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which stadium do Adelaide and Port Adelaide currently share as their home ground?",
+    "question": "Which historic ground beside the Torrens do both the Crows and the Power share as their AFL home?",
     "answer": "Adelaide Oval",
     "distractors": [
       "Football Park",
@@ -3097,12 +3097,12 @@
     "id": "spt_225",
     "category": "sports",
     "difficulty": "medium",
-    "question": "Which stadium in Perth has hosted West Coast and Fremantle home games since 2018?",
+    "question": "Which Burswood arena on Perth's Swan River replaced Subiaco Oval in 2018 as home to both West Coast and Fremantle?",
     "answer": "Optus Stadium",
     "distractors": [
-      "Subiaco Oval",
-      "Perth Arena",
-      "HBF Park"
+      "WACA Ground",
+      "HBF Park",
+      "Perth Arena"
     ],
     "explanation": "Optus Stadium in Burswood replaced Subiaco Oval as the home of both clubs when it opened in 2018.",
     "hook": "Both Perth clubs swapped Subi for Burswood."
@@ -4077,15 +4077,15 @@
     "id": "spt_295",
     "category": "sports",
     "difficulty": "easy",
-    "question": "Which colour of card means a player is sent off in soccer?",
-    "answer": "Red",
+    "question": "Football's yellow and red penalty cards were invented after a chaotic 1966 World Cup match by English referee Ken Aston, who got the colour-coded idea while staring at what?",
+    "answer": "London traffic lights",
     "distractors": [
-      "Yellow",
-      "Blue",
-      "Green"
+      "Boxing corner flags",
+      "Subway line maps",
+      "Cricket umpiring signals"
     ],
-    "explanation": "A yellow card is only a caution, though two yellows in one match add up to a red. Cards were introduced at the 1970 World Cup after referee Ken Aston, stopped at traffic lights, came up with the idea.",
-    "hook": "Traffic lights inspired the cards: yellow for caution, red for stop."
+    "explanation": "After Argentine captain Antonio Rattín did not understand a German referee's verbal sending-off at Wembley in 1966, Aston realised at a Kensington traffic light that universal yellow ('caution') and red ('stop') cards needed no translation. They debuted at Mexico 1970.",
+    "hook": "Stuck at a Kensington traffic light, referee Ken Aston invented yellow and red cards."
   },
   {
     "id": "spt_296",
@@ -4346,9 +4346,9 @@
     "question": "The 2016 Rio Olympics were the first Games held on which continent?",
     "answer": "South America",
     "distractors": [
-      "Africa",
-      "Asia",
-      "Oceania"
+      "North America",
+      "Southern Africa",
+      "Southeast Asia"
     ],
     "explanation": "Brazil's win ended a long wait for the continent, though Africa has still never hosted. Melbourne in 1956 was the first Games staged in the Southern Hemisphere, six decades before Brazil's turn arrived.",
     "hook": "Rio 2016 filled in South America on the Olympic map."
@@ -4651,12 +4651,12 @@
     "id": "spt_337",
     "category": "sports",
     "difficulty": "hard",
-    "question": "Which Perth venue was the main stadium for the 1962 British Empire and Commonwealth Games?",
+    "question": "Which now-demolished Perth athletics ground hosted the 1962 British Empire and Commonwealth Games, remembered for scorching 40-degree heat?",
     "answer": "Perry Lakes Stadium",
     "distractors": [
       "Subiaco Oval",
-      "The WACA Ground",
-      "Claremont Showground"
+      "Claremont Showground",
+      "WACA Ground"
     ],
     "explanation": "Built for the Games at Floreat, Perry Lakes Stadium was the main athletics venue for the 1962 event.",
     "hook": "Perry Lakes, Perth's own 1962 Games arena."
@@ -5480,9 +5480,9 @@
     "question": "In which country was Mick Fanning attacked by a shark during a surfing final in 2015?",
     "answer": "South Africa",
     "distractors": [
-      "Fiji",
-      "Mexico",
-      "Portugal"
+      "New Zealand",
+      "Costa Rica",
+      "Indonesia"
     ],
     "explanation": "The attack happened at Jeffreys Bay on live television, and he fended off the shark and was rescued unhurt by fellow surfer Julian Wilson. The event was halted and later cancelled.",
     "hook": "The J-Bay punch heard around the world."
@@ -5617,12 +5617,12 @@
     "id": "spt_407",
     "category": "sports",
     "difficulty": "medium",
-    "question": "Which famous Victorian surf beach hosts the long-running Rip Curl Pro?",
+    "question": "At which Victorian Surf Coast break is the winner of the annual Easter Rip Curl Pro handed a brass bell trophy?",
     "answer": "Bells Beach",
     "distractors": [
+      "Johanna Beach",
       "Margaret River",
-      "Snapper Rocks",
-      "Manly"
+      "Snapper Rocks"
     ],
     "explanation": "The contest has run there since 1961 and is the world's longest-running surfing competition. The winner receives a bell as a trophy, and the beach is near the Great Ocean Road.",
     "hook": "The Bells Beach winner takes home an actual bell."
@@ -6178,7 +6178,7 @@
     "category": "sports",
     "difficulty": "easy",
     "question": "Which city is home to Madison Square Garden, the arena where the Knicks and Rangers play?",
-    "answer": "New York City",
+    "answer": "New York",
     "distractors": [
       "Chicago",
       "Los Angeles",
@@ -6205,15 +6205,15 @@
     "id": "spt_450",
     "category": "sports",
     "difficulty": "medium",
-    "question": "Which leg-spinning Australian Test captain became cricket's most famous commentator, greeting viewers with 'Morning, everyone'?",
-    "answer": "Richie Benaud",
+    "question": "In 1900 at the Paris Olympics, which startling event made its sole appearance on the Games programme before the IOC barred real animals as targets forever?",
+    "answer": "Live pigeon shooting",
     "distractors": [
-      "Bill Lawry",
-      "Tony Greig",
-      "Ian Chappell"
+      "Tug of war",
+      "Plunge for distance",
+      "Solo synchronised swimming"
     ],
-    "explanation": "Benaud captained Australia in the 1960-61 Brisbane Test, the first tie in Test history. He later called cricket for the BBC and Channel Nine for decades, and was known for sparse commentary and the word 'marvellous'.",
-    "hook": "He captained the first tied Test, then spent decades calling cricket on TV."
+    "explanation": "At the chaotic 1900 Paris Games, held alongside the World's Fair, Belgian shooter Léon de Lunden killed 21 live pigeons to take top prize out of nearly 300 birds shot. The IOC later removed the event from its official medal tables, and clay targets took over permanently.",
+    "hook": "Paris 1900's grimmest one-off Olympic event: live pigeon shooting."
   },
   {
     "id": "spt_451",

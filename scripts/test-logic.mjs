@@ -745,14 +745,19 @@ test('weekly paper: 25 questions, 8/10/7 in order, at most 3 per category, no re
     assert.equal(new Set(questions.map((q) => q.id)).size, 25);
   }
 });
-test('weekly paper: every Saturday for the next two years is a full 25', () => {
+test('weekly paper: every Saturday for the next two years is a full 25 with distinct answers', () => {
   const short = [];
+  const dupAnswers = [];
+  const normA = (a) => String(a || '').toLowerCase().replace(/^(the|an?)\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
   for (let w = 0; w < 104; w++) {
     const key = addDaysToKey('2026-09-19', 7 * w);
-    const n = pickWeekly(BY_CAT, key).questions.length;
-    if (n !== 25) short.push(`${key}: ${n}`);
+    const qs = pickWeekly(BY_CAT, key).questions;
+    if (qs.length !== 25) short.push(`${key}: ${qs.length}`);
+    const uniqueAns = new Set(qs.map((q) => normA(q.answer))).size;
+    if (uniqueAns !== qs.length) dupAnswers.push(`${key}: ${uniqueAns}/${qs.length}`);
   }
   assert.deepEqual(short, []);
+  assert.deepEqual(dupAnswers, []);
 });
 test('weekly paper: same week, same paper; next week, a different one', () => {
   const a = pickWeekly(BY_CAT, '2026-09-19').questions.map((q) => q.id);

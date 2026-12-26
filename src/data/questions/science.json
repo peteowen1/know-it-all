@@ -3,15 +3,15 @@
     "id": "sci_001",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the chemical symbol for gold?",
-    "answer": "Au",
+    "question": "Why does pure gold stay bright and untarnished even after sitting at the bottom of the ocean for centuries?",
+    "answer": "It is one of the least chemically reactive metals and resists oxygen and water",
     "distractors": [
-      "Ag",
-      "Go",
-      "Gd"
+      "Saltwater coats it in a clear, self-healing protective layer of chloride",
+      "Deep-sea bacteria consume any oxide film before it can form",
+      "Its dense crystal lattice blocks water molecules from touching its surface"
     ],
-    "explanation": "It comes from the Latin aurum. Ag is silver (argentum), and Pb for lead (plumbum) and Fe for iron (ferrum) are the other Latin-derived symbols quiz-setters love.",
-    "hook": "Au! is what you'd shout if a gold bar landed on your foot."
+    "explanation": "Relativistic effects in gold's heavy atoms tightly hold onto its outer electrons, making it a 'noble metal' that refuses to rust or tarnish in air or seawater. That chemical aloofness is also why ancient gold coins emerge from shipwrecks gleaming.",
+    "hook": "Gold is too chemically aloof to rust — even after centuries underwater."
   },
   {
     "id": "sci_002",
@@ -31,15 +31,15 @@
     "id": "sci_003",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which planet is closest to the Sun?",
-    "answer": "Mercury",
+    "question": "Despite orbiting closest to the Sun, Mercury is NOT the hottest planet in our solar system. Which planet holds that fiery record?",
+    "answer": "Venus",
     "distractors": [
-      "Venus",
       "Mars",
-      "Earth"
+      "Jupiter",
+      "Io"
     ],
-    "explanation": "Mercury is closest but not hottest: Venus's thick carbon dioxide atmosphere traps heat and makes it the hottest planet at about 465 degrees. Mercury has almost no atmosphere, so its night side drops below minus 170.",
-    "hook": "Mercury, the winged messenger, runs the shortest lap round the Sun: a year of just 88 days."
+    "explanation": "Mercury has almost no atmosphere to trap heat, so its night side plunges to -180 °C. Venus is wrapped in a crushing blanket of carbon dioxide that creates a runaway greenhouse effect, baking its surface at roughly 465 °C — hot enough to melt lead.",
+    "hook": "Thick CO2 beats proximity: Venus out-bakes Mercury at 465 °C."
   },
   {
     "id": "sci_004",
@@ -73,85 +73,85 @@
     "id": "sci_006",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which planet is known as the Red Planet?",
-    "answer": "Mars",
+    "question": "What gives Mars its unmistakable rusty-red colour when seen from Earth?",
+    "answer": "Iron oxide dust blanketing its surface",
     "distractors": [
-      "Jupiter",
-      "Venus",
-      "Mercury"
+      "Red algae fossilised in ancient lake beds",
+      "Sunlight refracted through neon-rich clouds",
+      "Exposed deposits of red cinnabar mercury ore"
     ],
-    "explanation": "Iron oxide dust gives Mars its colour. It also has Olympus Mons, the solar system's tallest volcano at about 22 kilometres, roughly two and a half Everests, and two tiny moons, Phobos and Deimos.",
-    "hook": "Mars is rusty: the whole planet is coated in iron oxide."
+    "explanation": "Billions of years ago, iron-rich rocks on Mars oxidised — essentially rusted — and winds ground that iron oxide into fine dust that coats the plains and even tints the Martian sky butterscotch pink.",
+    "hook": "Mars is the Red Planet because it is literally covered in rust."
   },
   {
     "id": "sci_007",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the hardest naturally occurring substance?",
-    "answer": "Diamond",
+    "question": "Diamonds and the soft grey graphite inside a lead pencil are both made entirely of which single element?",
+    "answer": "Carbon",
     "distractors": [
-      "Quartz",
-      "Corundum",
-      "Titanium"
+      "Silicon",
+      "Boron",
+      "Sulfur"
     ],
-    "explanation": "Diamond tops the Mohs scale at 10 because every carbon atom is locked to four others. Graphite, the same element in flat sheets, is soft enough to write with; corundum (ruby and sapphire) is 9.",
-    "hook": "Diamond and pencil lead are both pure carbon: only the arrangement differs."
+    "explanation": "It is all about atomic architecture: in graphite, carbon atoms form flat slippery sheets that rub off onto paper, while extreme pressure deep in Earth's mantle locks the exact same atoms into diamond's rigid 3D tetrahedral crystal.",
+    "hook": "Pencil lead and engagement rings are both pure carbon arranged differently."
   },
   {
     "id": "sci_008",
     "category": "science",
     "difficulty": "easy",
-    "question": "How many chambers does the human heart have?",
-    "answer": "Four",
+    "question": "Which bizarre marine creature circulates blue copper-based blood using three separate hearts — two just for its gills and one for the rest of its body?",
+    "answer": "An octopus",
     "distractors": [
-      "Two",
-      "Three",
-      "Six"
+      "A horseshoe crab",
+      "A seahorse",
+      "A manta ray"
     ],
-    "explanation": "Two atria receive blood and two ventricles pump it out. The left ventricle has the thickest wall because it pushes blood round the whole body; fish hearts have two chambers and most reptiles three.",
-    "hook": "Atria collect, ventricles eject: two of each."
+    "explanation": "Copper-based haemocyanin carries oxygen more efficiently than iron-based haemoglobin in cold, low-oxygen deep water. Curiously, the octopus's main systemic heart actually pauses while it swims, which is one reason it prefers crawling.",
+    "hook": "Blue copper blood and three hearts: the octopus (whose main heart pauses when swimming)."
   },
   {
     "id": "sci_009",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the chemical formula for water?",
-    "answer": "H2O",
+    "question": "Unlike almost every other common liquid, water expands when it freezes into ice. What crucial consequence does this quirk have for life on Earth?",
+    "answer": "Ice floats on top of lakes and oceans, insulating the liquid water below",
     "distractors": [
-      "CO2",
-      "H2O2",
-      "NaCl"
+      "Raindrops freeze before reaching the ground whenever temperatures dip below 10 °C",
+      "Oceans cannot freeze below a depth of ten metres regardless of temperature",
+      "Saltwater boils at a lower temperature than freshwater at sea level"
     ],
-    "explanation": "Two hydrogens bond to one oxygen at about 104.5 degrees, and that bent shape makes water polar and an excellent solvent. H2O2 is hydrogen peroxide, a bleach, despite differing by only one oxygen atom.",
-    "hook": "Add one O to H2O and you get hair bleach, not drinking water."
+    "explanation": "Hydrogen bonds lock freezing water molecules into an open hexagonal crystal that is about nine per cent less dense than liquid water. If ice sank instead of floating, polar lakes and seas would freeze solid from the bottom up.",
+    "hook": "Water's rare expansion on freezing lets ice float and keeps aquatic life alive underneath."
   },
   {
     "id": "sci_010",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which is the largest planet in the solar system?",
-    "answer": "Jupiter",
+    "question": "Which colossal storm on Jupiter has been raging for at least two centuries and is still wider than the entire Earth?",
+    "answer": "The Great Red Spot",
     "distractors": [
-      "Saturn",
-      "Neptune",
-      "Uranus"
+      "The Cassini Vortex",
+      "The Jovian Hexagon",
+      "The Great Dark Eye"
     ],
-    "explanation": "Jupiter is more than twice as massive as all the other planets combined. Its Great Red Spot is a storm wider than Earth that has been watched continuously since at least 1830.",
-    "hook": "Jupiter, king of the gods, is king of the planets: bigger than all the rest put together."
+    "explanation": "First reliably recorded in the 1830s (and possibly spotted by Cassini in 1665), the Great Red Spot is a high-pressure anticyclone with winds topping 400 km/h. Observations show it has gradually been shrinking from three Earths wide down to just over one.",
+    "hook": "Wider than Earth and blowing for centuries: Jupiter's Great Red Spot."
   },
   {
     "id": "sci_011",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of crows?",
-    "answer": "A murder",
+    "question": "Which metal is so soft at room temperature that you can slice it with a butter knife, yet bursts into flame the moment it touches water?",
+    "answer": "Sodium",
     "distractors": [
-      "A parliament",
-      "A charm",
-      "A murmuration"
+      "Magnesium",
+      "Aluminium",
+      "Titanium"
     ],
-    "explanation": "The term comes from fifteenth-century 'terms of venery', fanciful group names compiled for gentlemen. A parliament is owls, a charm is goldfinches and a murmuration is starlings.",
-    "hook": "Crows in black, gathered like a gang at a crime scene: a murder."
+    "explanation": "An alkali metal with just one loosely held outer electron, sodium reacts furiously with water to produce hydrogen gas and enough heat to ignite it. It is stored submerged in mineral oil to keep even humid air away from its shiny grey surface.",
+    "hook": "Soft as cold butter, furious in water: sodium lives under oil."
   },
   {
     "id": "sci_012",
@@ -199,15 +199,15 @@
     "id": "sci_015",
     "category": "science",
     "difficulty": "easy",
-    "question": "How many planets are in the solar system?",
-    "answer": "Eight",
+    "question": "In August 2006 the International Astronomical Union trimmed the solar system's official planet count from nine to eight by demoting Pluto to which new category?",
+    "answer": "Dwarf planet",
     "distractors": [
-      "Nine",
-      "Seven",
-      "Ten"
+      "Minor moon",
+      "Kuiper asteroid",
+      "Ice planetoid"
     ],
-    "explanation": "The International Astronomical Union demoted Pluto to dwarf planet in 2006 because it has not cleared its orbital neighbourhood. The trigger was the 2005 discovery of Eris, a body more massive than Pluto.",
-    "hook": "My Very Educated Mother Just Served Us Noodles: eight words, eight planets, no Pizza for Pluto."
+    "explanation": "Astronomers drew up a three-part rule after discovering Eris, a distant icy world roughly Pluto's size: a full planet must orbit the Sun, be round, and have cleared its orbital neighbourhood. Pluto failed test three — inspiring the verb 'to pluto' (to demote).",
+    "hook": "Pluto failed 'clearing its orbit' in 2006 and became a dwarf planet."
   },
   {
     "id": "sci_016",
@@ -227,15 +227,15 @@
     "id": "sci_017",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the centre of an atom called?",
-    "answer": "The nucleus",
+    "question": "If an atom were scaled up to the size of the Melbourne Cricket Ground, roughly how big would its dense central nucleus be?",
+    "answer": "About the size of a marble or pea at centre pitch",
     "distractors": [
-      "The nucleolus",
-      "The core",
-      "The proton shell"
+      "Roughly the size of the whole grass oval",
+      "About the size of a cricket pitch strip",
+      "Roughly the size of a beach ball"
     ],
-    "explanation": "The nucleus holds the protons and neutrons and nearly all the atom's mass in about a hundred-thousandth of its width. Ernest Rutherford, the New Zealander, discovered it in 1911 by firing alpha particles at gold foil.",
-    "hook": "If an atom were a stadium, the nucleus would be a pea on the centre spot."
+    "explanation": "An atomic nucleus packs more than 99.9 per cent of an atom's mass into roughly one hundred-thousandth of its diameter. Ernest Rutherford shocked physics in 1911 when alpha particles bounced backwards off gold foil, proving atoms are mostly empty space.",
+    "hook": "Scale an atom to the MCG and the nucleus is just a pea in the middle."
   },
   {
     "id": "sci_018",
@@ -255,15 +255,15 @@
     "id": "sci_019",
     "category": "science",
     "difficulty": "easy",
-    "question": "What does DNA stand for?",
-    "answer": "Deoxyribonucleic acid",
+    "question": "Which Cambridge X-ray crystallographer captured 'Photo 51' in 1952 — the crisp diffraction image that proved DNA had a double-helix structure?",
+    "answer": "Rosalind Franklin",
     "distractors": [
-      "Dinucleic acid",
-      "Diribonucleic acid",
-      "Deoxyribose nuclear acid"
+      "Dorothy Hodgkin",
+      "Barbara McClintock",
+      "Lise Meitner"
     ],
-    "explanation": "Watson and Crick published the double helix in 1953, relying on Photo 51, an X-ray image made in Rosalind Franklin's lab by her student Raymond Gosling. Its cousin RNA, ribonucleic acid, has one more oxygen on its sugar.",
-    "hook": "'Deoxy' means one oxygen short: DNA's sugar is missing one that RNA's has."
+    "explanation": "Working at King's College London alongside graduate student Raymond Gosling, Franklin produced Photo 51, which Maurice Wilkins showed to James Watson without her knowledge. She died of ovarian cancer in 1958, four years before the 1962 Nobel Prize was awarded.",
+    "hook": "Rosalind Franklin's Photo 51 revealed DNA's X-shaped double helix."
   },
   {
     "id": "sci_020",
@@ -297,15 +297,15 @@
     "id": "sci_022",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the study of fossils called?",
-    "answer": "Palaeontology",
+    "question": "In 1993 researchers found microscopic amber-preserved insects, yet why can scientists NOT actually clone a dinosaur like Jurassic Park from mosquito blood?",
+    "answer": "DNA breaks down completely within a few million years, far short of 66 million",
     "distractors": [
-      "Archaeology",
-      "Geology",
-      "Anthropology"
+      "Mosquitoes had not yet evolved during the Cretaceous period",
+      "Tree resin dissolves red blood cells before it hardens into amber",
+      "Dinosaur cells lacked the chromosomes needed for cell division"
     ],
-    "explanation": "Palaeontology studies ancient life through fossils, while archaeology studies human remains and artefacts. The classic trap is dinosaurs: they are palaeontology, never archaeology.",
-    "hook": "Dinosaurs go to palaeontologists; pottery goes to archaeologists."
+    "explanation": "Studies on subfossil moa bones showed DNA has a half-life of roughly 521 years even under cool conditions, meaning readable sequences vanish after a few million years at best. Non-avian dinosaurs died out 66 million years ago.",
+    "hook": "DNA degrades in a few million years — leaving Jurassic Park 60 million years too late."
   },
   {
     "id": "sci_023",
@@ -325,15 +325,15 @@
     "id": "sci_024",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the collective noun for a group of lions?",
-    "answer": "A pride",
+    "question": "Which big cat is the only one that cannot roar, purring and chirping instead because of a rigid bone in its voice box?",
+    "answer": "The cheetah",
     "distractors": [
-      "A pack",
-      "A herd",
-      "A troop"
+      "The jaguar",
+      "The leopard",
+      "The snow leopard"
     ],
-    "explanation": "A pride is built round related females, who do most of the hunting, with a few males who hold it for a few years. Lions are the only truly social big cat.",
-    "hook": "Pride of lions, pack of wolves, troop of baboons."
+    "explanation": "Lions, tigers, leopards and jaguars have a flexible ligament in their hyoid apparatus that lets them bellow across kilometres. Cheetahs (and cougars) have a fully ossified hyoid like house cats, so they purr continuously and chirp like birds.",
+    "hook": "Cheetahs trade a roar for a high-pitched chirp and a house-cat purr."
   },
   {
     "id": "sci_025",
@@ -367,15 +367,15 @@
     "id": "sci_027",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which planet has the most prominent ring system?",
-    "answer": "Saturn",
+    "question": "Saturn's dazzling rings stretch over 280,000 kilometres across, yet how thick are the main rings on average?",
+    "answer": "Only about ten to thirty metres",
     "distractors": [
-      "Jupiter",
-      "Uranus",
-      "Neptune"
+      "Roughly two kilometres",
+      "About fifty kilometres",
+      "Nearly five hundred metres"
     ],
-    "explanation": "Saturn's main rings are mostly water ice, span about 280,000 kilometres, and are often only tens of metres thick. All four giant planets have rings, but the others are faint and dark.",
-    "hook": "Rings as wide as most of the Earth-Moon gap, yet thinner than a city block."
+    "explanation": "Proportionally, Saturn's main rings are far thinner than a sheet of tissue paper — made of billions of tumbling water-ice chunks ranging from dust specks to house-sized boulders. When Earth crosses Saturn's ring plane every 15 years, the rings briefly seem to vanish.",
+    "hook": "280,000 km wide, barely a house tall: Saturn's razor-thin ice rings."
   },
   {
     "id": "sci_028",
@@ -437,15 +437,15 @@
     "id": "sci_032",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the chemical symbol for sodium?",
-    "answer": "Na",
+    "question": "The Latin name 'natrium', which gives sodium its chemical symbol Na, traces back to natron — a salty mineral ancient Egyptians used for what purpose?",
+    "answer": "Drying out bodies during mummification",
     "distractors": [
-      "So",
-      "Sd",
-      "S"
+      "Dyeing royal linen deep purple",
+      "Hardening bronze spear tips",
+      "Sweetening temple beer"
     ],
-    "explanation": "Na comes from the Latin natrium, from the mineral natron used in Egyptian mummification. S is sulfur, and potassium's K comes from kalium the same way.",
-    "hook": "Na from natrium, K from kalium: the pair that trip everyone up."
+    "explanation": "Harvested from dried desert lake beds like Wadi El Natrun, natural sodium carbonate absorbed moisture and fats from bodies packed in it for roughly forty days. It was also mixed into early glassmaking and soap.",
+    "hook": "Na comes from natron, the desert salt that dried out Egyptian mummies."
   },
   {
     "id": "sci_033",
@@ -521,29 +521,29 @@
     "id": "sci_038",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the SI unit of electrical resistance?",
-    "answer": "The ohm",
+    "question": "Why does a thick copper power cable heat up far less than a thin tungsten lightbulb filament carrying the exact same electric current?",
+    "answer": "Copper has much lower electrical resistance than thin tungsten",
     "distractors": [
-      "The volt",
-      "The ampere",
-      "The watt"
+      "Copper reflects infrared heat back into the wire insulation",
+      "Tungsten attracts extra electrons from surrounding air",
+      "Thick copper slows electrons down to near zero speed"
     ],
-    "explanation": "Ohm's law states voltage equals current times resistance. The volt measures potential difference, the ampere current and the watt power, and the ohm's symbol is the Greek capital omega.",
-    "hook": "V = IR: volts equal amps times ohms."
+    "explanation": "Electrical heating rises in direct proportion to resistance (measured in ohms). By squeezing current through a hair-thin coil of high-resistance tungsten, a classic incandescent bulb heats the metal past 2,500 °C until it glows white-hot.",
+    "hook": "Low-resistance copper stays cool; high-resistance thin tungsten glows white-hot."
   },
   {
     "id": "sci_039",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which element has the atomic number 1?",
+    "question": "Which element makes up roughly three-quarters of all normal matter in the universe — and yet is so light that free molecules of it steadily escape Earth's gravity into space?",
     "answer": "Hydrogen",
     "distractors": [
       "Helium",
-      "Carbon",
-      "Lithium"
+      "Oxygen",
+      "Nitrogen"
     ],
-    "explanation": "Hydrogen is the lightest and most abundant element, about three quarters of ordinary matter by mass. Helium, atomic number 2, is second, and together they make up about 98 per cent.",
-    "hook": "Hydrogen is number one on the table and number one in the universe."
+    "explanation": "Forged minutes after the Big Bang, single-proton hydrogen fuels every star through nuclear fusion. On Earth it stays locked inside water and organic molecules because any loose hydrogen gas drifts upward and leaks away into space.",
+    "hook": "Three-quarters of normal cosmic matter, yet too light to stay free on Earth: hydrogen."
   },
   {
     "id": "sci_040",
@@ -633,15 +633,15 @@
     "id": "sci_046",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the collective noun for a group of jellyfish?",
-    "answer": "A smack",
+    "question": "Which tiny Mediterranean jellyfish, Turritopsis dohrnii, has earned the nickname 'the immortal jellyfish' for its startling survival trick?",
+    "answer": "When stressed or old, it can revert its cells back to a juvenile polyp stage",
     "distractors": [
-      "A shiver",
-      "A pod",
-      "A shoal"
+      "It can survive being frozen solid in Antarctic ice for decades",
+      "It splits into two identical adults whenever a predator bites it",
+      "It stops metabolising completely for up to ten years without food"
     ],
-    "explanation": "Smack is the traditional term; scientists call a sudden population surge a bloom. A shiver is sharks, a pod is dolphins or whales and a shoal is fish.",
-    "hook": "A smack of jellyfish, which is what a sting feels like."
+    "explanation": "Through a cellular reset called transdifferentiation, an injured or ageing Turritopsis dohrnii sinks to the seafloor and turns back into a blob of baby polyps — essentially rewinding its own life cycle. Predators and disease can still kill it, though.",
+    "hook": "Stressed? The immortal jellyfish rewinds itself back into a baby polyp."
   },
   {
     "id": "sci_047",
@@ -773,29 +773,29 @@
     "id": "sci_056",
     "category": "science",
     "difficulty": "medium",
-    "question": "Which planet has a day longer than its year?",
-    "answer": "Venus",
+    "question": "Which planet rolls around the Sun almost completely on its side, tilted at 98 degrees so each pole endures 42 straight years of sunlight followed by 42 years of darkness?",
+    "answer": "Uranus",
     "distractors": [
-      "Mercury",
-      "Mars",
-      "Neptune"
+      "Neptune",
+      "Saturn",
+      "Mercury"
     ],
-    "explanation": "Venus takes about 243 Earth days to spin once but only 225 to orbit the Sun. It also spins backwards, so the Sun rises in the west.",
-    "hook": "On Venus you'd celebrate a birthday before the day was out."
+    "explanation": "Astronomers think one or more giant impacts early in the solar system's history knocked Uranus sideways, bringing its faint rings and moons along for the tilt. Its 84-year orbit gives it the most extreme seasons of any planet.",
+    "hook": "Tilted 98 degrees on its side, Uranus rolls through 42-year polar summers."
   },
   {
     "id": "sci_057",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the scientific name for the voice box?",
-    "answer": "The larynx",
+    "question": "Why does your own recorded voice almost always sound strangely high-pitched and unfamiliar when played back to you?",
+    "answer": "When you speak, vibrations through your skull bones add deeper bass only you can hear",
     "distractors": [
-      "The pharynx",
-      "The trachea",
-      "The oesophagus"
+      "Phone microphones compress low vocal frequencies to save bandwidth",
+      "Your eardrums dampen your own speech by half an octave while you talk",
+      "Room walls echo higher consonants back faster than deep vowel sounds"
     ],
-    "explanation": "The larynx houses the vocal folds, and its cartilage forms the Adam's apple. The pharynx is the throat above it, the trachea the windpipe below and the oesophagus the food pipe behind.",
-    "hook": "Laryngitis loses your voice, pharyngitis gives you a sore throat."
+    "explanation": "Other people hear your voice solely through air conduction, whereas you hear a richer blend of air sound plus internal bone conduction resonating through your jaw and skull. Recordings strip away that warm skull bass.",
+    "hook": "Skull bone conduction gives you private bass — recordings play only the air track."
   },
   {
     "id": "sci_058",
@@ -843,15 +843,15 @@
     "id": "sci_061",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the powerhouse of the cell?",
-    "answer": "The mitochondrion",
+    "question": "Why do humans inherit their mitochondrial DNA almost exclusively from their mother rather than equally from both parents?",
+    "answer": "A sperm's few mitochondria are normally destroyed after fertilising the egg",
     "distractors": [
-      "The ribosome",
-      "The nucleus",
-      "The Golgi apparatus"
+      "Sperm cells contain no mitochondria at all",
+      "Mitochondrial genes are carried only on the X chromosome",
+      "Paternal mitochondria shut down once the embryo implants"
     ],
-    "explanation": "Mitochondria make ATP, the cell's energy currency. They carry their own DNA, inherited only from the mother, a clue that they began as free-living bacteria swallowed by an ancestral cell.",
-    "hook": "Mitochondria are ex-bacteria that moved in and never left."
+    "explanation": "An egg cell carries hundreds of thousands of mitochondria, while a sperm's tail packs around a hundred that get tagged for destruction upon fertilisation. That maternal chain lets geneticists trace human ancestry back to 'Mitochondrial Eve'.",
+    "hook": "Egg mitochondria survive, sperm mitochondria get cleared — giving us a maternal genetic clock."
   },
   {
     "id": "sci_062",
@@ -927,15 +927,15 @@
     "id": "sci_067",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the study of the weather called?",
-    "answer": "Meteorology",
+    "question": "Why do clouds — which can easily weigh hundreds of tonnes of liquid water droplets — float effortlessly high in the sky instead of crashing to the ground?",
+    "answer": "Their droplets are so tiny that rising air currents easily hold them up",
     "distractors": [
-      "Climatology",
-      "Astrology",
-      "Hydrology"
+      "Cloud water is actually warm steam, which is lighter than air",
+      "Static electricity repels clouds upward from the Earth's surface",
+      "Low air pressure at altitude makes liquid droplets weightless"
     ],
-    "explanation": "The name comes from Aristotle's Meteorologica, from the Greek for 'things high in the air'. Climatology studies long-term averages; Australia's Bureau of Meteorology was founded in 1908.",
-    "hook": "Nothing to do with meteors: the Greek root just means 'things up high'."
+    "explanation": "An average cumulus cloud weighs roughly 500 tonnes, spread across billions of microscopic droplets only a few hundredths of a millimetre wide. Their huge surface-area-to-weight ratio means gentle updrafts keep them aloft until they merge into heavy raindrops.",
+    "hook": "500 tonnes of water stay aloft because every cloud droplet is microscopic."
   },
   {
     "id": "sci_068",
@@ -955,15 +955,15 @@
     "id": "sci_069",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the chemical symbol for potassium?",
-    "answer": "K",
+    "question": "Bananas are famous for containing potassium, which also gives them a tiny, completely harmless dose of what — enough to inspire an informal radiation unit?",
+    "answer": "Natural radioactivity",
     "distractors": [
-      "P",
-      "Po",
-      "Pt"
+      "Static magnetism",
+      "Bioluminescence",
+      "Ultraviolet fluorescence"
     ],
-    "explanation": "K comes from the Latin kalium, from the Arabic for plant ash. P is phosphorus, Po polonium (named by Marie Curie after Poland) and Pt platinum.",
-    "hook": "K from kalium, and P was already taken by phosphorus."
+    "explanation": "Roughly one in every 8,500 potassium atoms on Earth is the naturally radioactive isotope potassium-40. Physicists jokingly measure tiny radiation doses in 'Banana Equivalent Doses' — you would need to eat about 10 million bananas at once for a lethal dose.",
+    "hook": "Potassium-40 gives every banana a playful unit: the Banana Equivalent Dose."
   },
   {
     "id": "sci_070",
@@ -1039,15 +1039,15 @@
     "id": "sci_075",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the SI unit of force?",
-    "answer": "The newton",
+    "question": "If you drop a bowling ball and a feather together inside a giant vacuum chamber with all the air pumped out, what happens?",
+    "answer": "They accelerate at the exact same rate and hit the floor together",
     "distractors": [
-      "The joule",
-      "The pascal",
-      "The watt"
+      "The bowling ball still lands first because gravity pulls harder on greater mass",
+      "The feather floats weightlessly because there is no air pressure pushing it down",
+      "The feather lands first because it experiences less inertia"
     ],
-    "explanation": "One newton accelerates one kilogram at one metre per second squared, about the weight of a small apple. The joule measures energy, the pascal pressure and the watt power.",
-    "hook": "A newton is about one apple's weight, fittingly."
+    "explanation": "Galileo reasoned this out four centuries ago, and Apollo 15 astronaut David Scott famously proved it live on the airless Moon in 1971 by dropping a falcon feather and a geological hammer simultaneously.",
+    "hook": "No air, no drag: on the Moon, a hammer and a falcon feather tie."
   },
   {
     "id": "sci_076",
@@ -1067,15 +1067,15 @@
     "id": "sci_077",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the collective noun for a group of owls?",
-    "answer": "A parliament",
+    "question": "Why can an owl swoop down on a mouse in near-total silence while a pigeon's wingbeats sound like noisy clapping?",
+    "answer": "Comb-like serrations on its wing edges break up air turbulence",
     "distractors": [
-      "A murder",
-      "A gaggle",
-      "A convocation"
+      "Its feathers are coated in a waxy oil that blocks sound waves",
+      "It glides exclusively without flapping during the final fifty metres",
+      "Its hollow bones absorb vibration from its flight muscles"
     ],
-    "explanation": "The phrase suggests a gathering of wise elders, fitting owls' bookish reputation. C.S. Lewis used it for the owls' council in The Silver Chair; a convocation is eagles and a gaggle is geese on the ground.",
-    "hook": "Wise old owls sit in parliament."
+    "explanation": "Owls combine broad, slow-flapping wings with serrated leading edges, fringed trailing edges and velvety down across their feathers, shredding noisy air eddies into tiny silent micro-currents. Engineers now copy owl wings to quieten wind turbines.",
+    "hook": "Serrated combs and velvet down turn an owl's wings into stealth gear."
   },
   {
     "id": "sci_078",
@@ -1193,15 +1193,15 @@
     "id": "sci_086",
     "category": "science",
     "difficulty": "hard",
-    "question": "Which enzyme unwinds the DNA double helix during replication?",
-    "answer": "Helicase",
+    "question": "In 1983 biochemist Kary Mullis dreamed up PCR — the DNA-copying method behind modern COVID tests and forensics — using a heat-proof enzyme borrowed from bacteria living where?",
+    "answer": "Boiling Yellowstone hot springs",
     "distractors": [
-      "Polymerase",
-      "Ligase",
-      "Primase"
+      "Deep-sea Antarctic ice shelves",
+      "The acidic stomach of camels",
+      "Radioactive uranium mine tailings"
     ],
-    "explanation": "Helicase separates the two strands, primase lays short RNA primers, DNA polymerase builds the new strands and ligase seals the gaps. PCR tests skip helicase and use heat to separate strands instead.",
-    "hook": "Helicase unzips the helix, primase starts, polymerase builds, ligase glues."
+    "explanation": "Standard enzymes fall apart when you boil DNA strands apart, so PCR only became fast and automatic once scientists switched to Taq polymerase from Thermus aquaticus, a microbe discovered thriving in 70 °C Yellowstone geysers.",
+    "hook": "Yellowstone hot-spring microbes gave science Taq polymerase and modern PCR."
   },
   {
     "id": "sci_087",
@@ -1515,15 +1515,15 @@
     "id": "sci_109",
     "category": "science",
     "difficulty": "hard",
-    "question": "What is the collective noun for a group of ferrets?",
-    "answer": "A business",
+    "question": "In 2020 museum biologists shining an ultraviolet torch on specimens made a glowing discovery about the Australian platypus: what happens to its brown fur under UV light?",
+    "answer": "It glows bright blue-green",
     "distractors": [
-      "A skulk",
-      "A leap",
-      "A cete"
+      "It turns completely invisible on camera",
+      "It flashes ultraviolet stripes along its tail",
+      "It shifts from brown to deep crimson"
     ],
-    "explanation": "The term probably comes from 'busyness', describing ferrets' constant scurrying. A skulk is foxes, a leap is leopards and a cete is badgers.",
-    "hook": "Ferrets are always busy: a business."
+    "explanation": "Scientists at Northland College noticed that platypus pelts absorb UV wavelengths and re-emit visible cyan-green light — a trait called biofluorescence, soon spotted in wombats, bilbies and bandicoots too. Because platypuses hunt at dusk with eyes shut, researchers still debate why they glow.",
+    "hook": "Shine UV light on a platypus and its brown fur glows blue-green."
   },
   {
     "id": "sci_110",
@@ -1767,7 +1767,7 @@
     "id": "sci_127",
     "category": "science",
     "difficulty": "hard",
-    "question": "Which theory explains the movement of the Earth's lithospheric plates?",
+    "question": "Which unifying geological theory, accepted in the 1960s, explains earthquakes, ocean trenches and drifting continents as the motion of rigid crustal slabs?",
     "answer": "Plate tectonics",
     "distractors": [
       "Continental drift",
@@ -1851,15 +1851,15 @@
     "id": "sci_133",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which element has the chemical symbol Fe?",
-    "answer": "Iron",
+    "question": "Why does human blood turn bright cherry red in arteries but dark burgundy in veins — yet never actually turn blue inside your body?",
+    "answer": "Oxygenated iron in haemoglobin absorbs different light wavelengths than deoxygenated iron",
     "distractors": [
-      "Fluorine",
-      "Fermium",
-      "Lead"
+      "Veins carry dissolved carbon dioxide bubbles that darken the plasma",
+      "Red blood cells shrink by half once they unload their oxygen",
+      "Blue skin pigments filter oxygen out of blood near the wrist"
     ],
-    "explanation": "Fe comes from the Latin ferrum, which also gives 'ferrous' and 'ferric'. Iron is the most common element in Earth by mass because of the core, and Australia is the world's biggest iron ore exporter, mostly from WA's Pilbara.",
-    "hook": "Ferrum, ferrous, ferry-to-the-Pilbara: Fe is iron."
+    "explanation": "Human blood is always red; veins only look bluish through pale skin because shorter blue light wavelengths bounce back from shallow tissue while longer red wavelengths penetrate deeper and get absorbed.",
+    "hook": "Blood is always red — veins look blue purely from how skin scatters light."
   },
   {
     "id": "sci_134",
@@ -2075,15 +2075,15 @@
     "id": "sci_149",
     "category": "science",
     "difficulty": "hard",
-    "question": "Which Tasmanian-born scientist shared the 2009 Nobel Prize for discovering telomerase?",
-    "answer": "Elizabeth Blackburn",
+    "question": "Why does a freshly cut onion make your eyes sting, rather than simply smelling strong?",
+    "answer": "It releases a volatile sulfur gas that forms mild sulfuric acid on your eye",
     "distractors": [
-      "Suzanne Cory",
-      "Fiona Wood",
-      "Ruby Payne-Scott"
+      "Its juice contains tiny needle-shaped calcium crystals that scratch the cornea",
+      "Its skin vents trapped ammonia built up from soil fertiliser",
+      "Its cells spray a capsaicin-like compound that triggers pain nerves"
     ],
-    "explanation": "Telomerase rebuilds telomeres, the protective caps on chromosome ends that shorten as cells age. Blackburn, born in Hobart, was the first Australian woman to win a Nobel.",
-    "hook": "Telomeres are like the plastic tips on shoelaces, and Blackburn found what rebuilds them."
+    "explanation": "Slicing an onion ruptures cells so an enzyme converts amino acid sulfoxides into syn-propanethial-S-oxide, a gas that drifts upward and reacts with the water film on your eye to form a trace of sulfuric acid. Chilling the onion first slows the enzyme down.",
+    "hook": "Cutting an onion brews a tiny puff of sulfuric acid right on your tears."
   },
   {
     "id": "sci_150",
@@ -2551,15 +2551,15 @@
     "id": "sci_183",
     "category": "science",
     "difficulty": "hard",
-    "question": "What is the SI unit of magnetic flux density?",
-    "answer": "The tesla",
+    "question": "In 2010 physicists Andre Geim and Konstantin Novoselov won the Nobel Prize for isolating graphene — a one-atom-thick sheet of carbon — using what hilariously low-tech lab tool?",
+    "answer": "Sticky tape",
     "distractors": [
-      "The weber",
-      "The gauss",
-      "The henry"
+      "A kitchen blender",
+      "A pencil sharpener",
+      "An espresso machine"
     ],
-    "explanation": "A fridge magnet is about five thousandths of a tesla, and an MRI scanner uses one of a few tesla. The weber measures total magnetic flux and the gauss is an older unit, one ten-thousandth of a tesla.",
-    "hook": "MRI machines are rated in tesla, and a 3-tesla scanner has twice the field of a 1.5-tesla one."
+    "explanation": "During their famous 'Friday evening experiments' in Manchester, they pressed ordinary Scotch tape onto graphite flakes, peeled layers apart repeatedly until a single atomic sheet remained, and changed materials science overnight. Geim had also earlier won an Ig Nobel for levitating a frog.",
+    "hook": "Ordinary sticky tape peeled away graphite to win the 2010 Physics Nobel."
   },
   {
     "id": "sci_184",
@@ -2678,11 +2678,11 @@
     "category": "science",
     "difficulty": "easy",
     "question": "What shape of connection lets the hip swing in almost every direction?",
-    "answer": "Ball and socket",
+    "answer": "Ball-and-socket",
     "distractors": [
-      "Hinge",
-      "Pivot",
-      "Saddle"
+      "Hinge joint",
+      "Pivot joint",
+      "Saddle joint"
     ],
     "explanation": "The rounded head of the thigh bone sits in a cup in the pelvis, and the shoulder works the same way. Knees and elbows are hinges, which bend mainly in one plane.",
     "hook": "Ball and socket: the joint that can spin."
@@ -3433,15 +3433,15 @@
     "id": "sci_248",
     "category": "science",
     "difficulty": "easy",
-    "question": "Which element has the chemical symbol Pb?",
-    "answer": "Lead",
+    "question": "Ancient Roman plumbers shaped water pipes from soft, malleable lead — giving English both the word 'plumber' and which two-letter chemical symbol from Latin 'plumbum'?",
+    "answer": "Pb",
     "distractors": [
-      "Phosphorus",
-      "Platinum",
-      "Palladium"
+      "Ld",
+      "Pm",
+      "Pl"
     ],
-    "explanation": "The symbol comes from the Latin plumbum, which also gave us the word plumber, because Roman water pipes were made of the metal. Its use in pipes and paint was later phased out because it is toxic.",
-    "hook": "Plumbum made the plumber."
+    "explanation": "Romans called lead plumbum and a lead-worker a plumbarius, leaving their stamp on 'plumbing', 'plumb line' and the periodic table's Pb. Luckily for Romans, hard mineral scale quickly lined their aqueduct pipes, limiting lead leaching.",
+    "hook": "Latin 'plumbum' gave us plumbers, plumb lines and lead's symbol Pb."
   },
   {
     "id": "sci_249",
@@ -3772,9 +3772,9 @@
     "question": "A drawn bow, ready to fire an arrow, stores what kind of energy?",
     "answer": "Elastic potential",
     "distractors": [
-      "Kinetic",
-      "Nuclear",
-      "Thermal"
+      "Kinetic energy",
+      "Thermal energy",
+      "Chemical energy"
     ],
     "explanation": "The bent limbs of the bow hold energy that is released the instant you let go, turning into the arrow's kinetic energy. Springs, trampolines and stretched rubber bands store energy in the same way.",
     "hook": "Pulled back is potential; let go and it's motion."
@@ -3993,7 +3993,7 @@
     "id": "sci_288",
     "category": "science",
     "difficulty": "medium",
-    "question": "Which Italian physicist built the first electric battery, the voltaic pile, around 1800?",
+    "question": "Which Italian physicist stacked alternating zinc and copper discs soaked in brine around 1800 to build the world's first electric battery?",
     "answer": "Alessandro Volta",
     "distractors": [
       "Luigi Galvani",
@@ -4203,15 +4203,15 @@
     "id": "sci_303",
     "category": "science",
     "difficulty": "easy",
-    "question": "What is the main cause of the seasons?",
-    "answer": "The tilt of the planet's axis",
+    "question": "Why are flamingos born grey and white rather than pink?",
+    "answer": "Their pink colour comes from carotenoid pigments in the algae and brine shrimp they eat",
     "distractors": [
-      "Changes in distance from the Sun",
-      "The Moon's gravity",
-      "Bursts of solar flares"
+      "Sunlight bleaches a dark pigment in their juvenile feathers into pink over two years",
+      "They rub iron-rich red mud from salt lakes into their plumage to block UV rays",
+      "Hormones released at breeding age switch on a pink protein in their follicles"
     ],
-    "explanation": "The axis is tilted about 23.4 degrees, so each hemisphere leans toward the Sun for half the year and away for the other half. Earth is actually closest to the Sun in early January, in the middle of the southern summer and northern winter.",
-    "hook": "Seasons come from the lean, not the distance."
+    "explanation": "Flamingo feathers get their colour from beta-carotene and related pigments in blue-green algae and brine shrimp, broken down in the liver and deposited into growing feathers. Zoo flamingos fed a pigment-free diet turn pale white.",
+    "hook": "Flamingos literally eat their colour — no pink algae or shrimp, no pink feathers."
   },
   {
     "id": "sci_304",
@@ -5478,7 +5478,7 @@
     "category": "science",
     "difficulty": "medium",
     "question": "Which large flightless bird of Queensland's tropical rainforests wears a bony helmet on its head?",
-    "answer": "Southern cassowary",
+    "answer": "Cassowary",
     "distractors": [
       "Emu",
       "Brolga",
@@ -5590,11 +5590,11 @@
     "category": "science",
     "difficulty": "medium",
     "question": "Which Australian marsupial, taken to New Zealand for the fur trade, is now a major pest there?",
-    "answer": "Common brushtail possum",
+    "answer": "Brushtail possum",
     "distractors": [
       "Ringtail possum",
       "Sugar glider",
-      "Koala"
+      "Spotted quoll"
     ],
     "explanation": "With few predators and plenty of leaves, possums multiplied across New Zealand and eat native forest. They also spread bovine tuberculosis to cattle, so the country runs large-scale trapping and poisoning programs.",
     "hook": "Native to Australia, public enemy across the Tasman."
@@ -6093,12 +6093,12 @@
     "id": "sci_439",
     "category": "science",
     "difficulty": "hard",
-    "question": "Which kind of insect holds the record for the longest, at over half a metre with legs outstretched?",
+    "question": "Which master of twig-like camouflage holds the record for the longest hexapod on Earth, stretching past half a metre with legs extended?",
     "answer": "Stick insect",
     "distractors": [
       "Praying mantis",
-      "Dragonfly",
-      "Hercules beetle"
+      "Goliath beetle",
+      "Atlas moth"
     ],
     "explanation": "Giant stick insects of the genus Phobaeticus from Borneo are among the longest insects known, with some specimens over 50 centimetres. Many stick insects can also reproduce without mating.",
     "hook": "The longest insect looks like a twig."
@@ -6194,9 +6194,9 @@
     "question": "Which tiny nectar-feeding birds are famous for hovering and even flying backwards?",
     "answer": "Hummingbirds",
     "distractors": [
-      "Finches",
-      "Swifts",
-      "Wrens"
+      "Kingfishers",
+      "Woodpeckers",
+      "Sunbirds"
     ],
     "explanation": "Their wings beat dozens of times a second and rotate in a figure-of-eight pattern, which lets them hover and reverse. They live only in the Americas, and the bee hummingbird of Cuba is the smallest bird in the world.",
     "hook": "Wings in a figure eight: few birds hover, and fewer still reverse."
@@ -6303,15 +6303,15 @@
     "id": "sci_454",
     "category": "science",
     "difficulty": "medium",
-    "question": "What is the traditional collective noun for a group of flamingos?",
-    "answer": "A flamboyance",
+    "question": "How do migrating monarch butterflies — separated by four generations from the ancestors who flew south — find their way back to the exact same Mexican mountain forests?",
+    "answer": "They combine an internal sun compass with an antenna-based circadian clock and magnetic sensing",
     "distractors": [
-      "A pride",
-      "A gaggle",
-      "A pageant"
+      "Older veteran butterflies lead each autumn swarm down the Rockies",
+      "They follow scent trails left on milkweed leaves by the spring generation",
+      "They track prevailing Pacific jet-stream temperatures south"
     ],
-    "explanation": "The word fits the birds' bright pink plumage and their synchronised group displays. Their colour comes from carotenoid pigments in the shrimp and algae they eat.",
-    "hook": "Pink and showy: flamingos come in a flamboyance."
+    "explanation": "No single monarch lives long enough to make the round trip, yet the autumn 'super-generation' flies up to 4,800 kilometres from Canada to oyamel fir groves in Michoacán using light-sensing clocks in their antennae that compensate for the Sun's movement.",
+    "hook": "Four generations later, antenna sun-clocks still guide monarchs back to Mexico."
   },
   {
     "id": "sci_455",
@@ -6359,15 +6359,15 @@
     "id": "sci_458",
     "category": "science",
     "difficulty": "hard",
-    "question": "What is the traditional collective noun for a group of rhinoceroses?",
-    "answer": "A crash",
+    "question": "What surprising material is a rhinoceros horn actually made of, rather than bone or ivory?",
+    "answer": "Tightly packed keratin, the same protein as human fingernails and hair",
     "distractors": [
-      "A stampede",
-      "A rampage",
-      "A horde"
+      "Calcified cartilage hardened by mineral-rich mud",
+      "Fused upper incisor teeth growing through the snout",
+      "Hollow skull bone coated in dense enamel"
     ],
-    "explanation": "Rhinos are usually solitary, but a group seen together is called a crash, a word that suits their size and weight. Other odd collective nouns include a tower of giraffes and a bloat of hippos.",
-    "hook": "A crash of rhinos: you can hear the name coming."
+    "explanation": "Unlike elephant tusks (ivory teeth) or deer antlers (bone), a rhino's horn has no bony core and sits directly on the skin, growing continuously throughout life like a compressed tuft of hair — which means a trimmed horn slowly regrows.",
+    "hook": "No bone, no ivory: a rhino horn is pure compressed fingernail keratin."
   },
   {
     "id": "sci_459",

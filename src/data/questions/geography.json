@@ -3,57 +3,57 @@
     "id": "geo_001",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which is the largest country in the world by land area?",
-    "answer": "Russia",
+    "question": "If you fly due south from Detroit, Michigan, which foreign country do you cross into first?",
+    "answer": "Canada",
     "distractors": [
-      "Canada",
-      "China",
-      "The United States"
+      "Mexico",
+      "Cuba",
+      "Bahamas"
     ],
-    "explanation": "Russia covers about 17.1 million square kilometres, roughly 1.7 times second-placed Canada and more than Antarctica, spread across eleven time zones. The next favourite follow-up is the second-largest country, Canada, which beats the US and China only because of its vast area of lakes.",
-    "hook": "Russia is so wide that when Kaliningrad has breakfast, Kamchatka is already having dinner."
+    "explanation": "Windsor, Ontario curves underneath Detroit on the south bank of the Detroit River, making it one of the quirkier tricks of North American borders. More than half of Canada's population lives south of Seattle's latitude.",
+    "hook": "Look south from Detroit across the river and you are staring straight into Canada."
   },
   {
     "id": "geo_002",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which river is the longest in Africa?",
-    "answer": "The Nile",
+    "question": "Which European capital is split down the middle by the Danube, uniting hilly Buda on one bank with flat Pest on the other in 1873?",
+    "answer": "Budapest",
     "distractors": [
-      "The Congo",
-      "The Niger",
-      "The Zambezi"
+      "Vienna",
+      "Belgrade",
+      "Bratislava"
     ],
-    "explanation": "Running about 6,650 kilometres from the Great Lakes to the Mediterranean, its basin touches eleven countries. It is usually ranked the world's longest river, but some Brazilian surveys make the Amazon longer, and the Amazon carries far more water either way; the Congo, the usual wrong answer, is Africa's deepest and second-longest.",
-    "hook": "Nile is long, Congo is deep, Amazon is heavy."
+    "explanation": "Buda, Pest and the older town of Óbuda merged into one city in 1873, connected by the iconic Széchenyi Chain Bridge. Today the castle district still crowns the Buda hills while the grand parliament sits on the flat Pest side.",
+    "hook": "Buda on the hills plus Pest on the flats equals Budapest."
   },
   {
     "id": "geo_003",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital city of Canada?",
-    "answer": "Ottawa",
+    "question": "Which Nordic country is nicknamed 'the Land of a Thousand Lakes' — a wild understatement for a nation with roughly 188,000 lakes and over three million saunas?",
+    "answer": "Finland",
     "distractors": [
-      "Toronto",
-      "Montreal",
-      "Vancouver"
+      "Sweden",
+      "Norway",
+      "Estonia"
     ],
-    "explanation": "Queen Victoria chose Ottawa in 1857 as a compromise between English-speaking Toronto and French-speaking Montreal (and Quebec City), and because it sat further from the American border. Toronto is the largest city, which is why it is the most common wrong answer.",
-    "hook": "Ottawa sits on the river between Ontario and Quebec, splitting the English–French difference."
+    "explanation": "Retreating Ice Age glaciers scraped shallow basins across Finland's granite bedrock, leaving lakes covering about ten per cent of the country. With around 5.6 million people and over three million saunas, there are more saunas than passenger cars.",
+    "hook": "188,000 lakes and more saunas than cars: unmistakably Finland."
   },
   {
     "id": "geo_004",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which mountain is the highest above sea level?",
-    "answer": "Mount Everest",
+    "question": "Measured from its submerged base on the Pacific seafloor to its volcanic summit, which peak is taller than Mount Everest by more than a kilometre?",
+    "answer": "Mauna Kea",
     "distractors": [
-      "K2",
-      "Kangchenjunga",
-      "Denali"
+      "Mount Fuji",
+      "Kilimanjaro",
+      "Aconcagua"
     ],
-    "explanation": "Everest's official height, agreed by Nepal and China in 2020, is 8,848.86 metres, on the Nepal–Tibet border. K2 is second at 8,611 metres and Kangchenjunga third; measured base to summit Hawaii's Mauna Kea is taller, and measured from Earth's centre Ecuador's Chimborazo wins.",
-    "hook": "Everest, K2, Kangchenjunga: E, K, K, the top three in order."
+    "explanation": "Hawaii's Mauna Kea rises 4,207 metres above sea level, yet nearly six kilometres more sit underwater, giving a base-to-peak height of about 10,210 metres. Its dry, clear summit hosts some of the world's largest optical telescopes.",
+    "hook": "From ocean floor to summit, Hawaii's Mauna Kea tops ten kilometres."
   },
   {
     "id": "geo_005",
@@ -73,29 +73,29 @@
     "id": "geo_006",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Japan?",
-    "answer": "Tokyo",
+    "question": "Before the Meiji Emperor moved his court east and renamed it in 1868, what was Tokyo called during the centuries of shogun rule?",
+    "answer": "Edo",
     "distractors": [
       "Kyoto",
       "Osaka",
-      "Yokohama"
+      "Kamakura"
     ],
-    "explanation": "It became the imperial capital in 1868–69 when the Meiji emperor moved from Kyoto, and its name means 'eastern capital'. For decades it was the world's largest urban area, but the UN's 2025 estimates put it third behind Jakarta and Dhaka.",
-    "hook": "Kyoto and Tokyo are anagrams, and one replaced the other as capital."
+    "explanation": "Tokugawa Ieyasu turned the quiet fishing town of Edo into the de facto seat of Japan in 1603, and by 1720 it was already one of the world's largest cities. Its new name Tokyo literally means 'Eastern Capital', contrasting with imperial Kyoto.",
+    "hook": "Shogun-era Edo became 'Eastern Capital' Tokyo in 1868."
   },
   {
     "id": "geo_007",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which ocean is the largest?",
-    "answer": "The Pacific",
+    "question": "If you sailed in a straight line from the Atlantic end of the Panama Canal to the Pacific end, which compass direction would you mostly travel?",
+    "answer": "Southeast",
     "distractors": [
-      "The Atlantic",
-      "The Indian",
-      "The Southern"
+      "Southwest",
+      "Due west",
+      "Northwest"
     ],
-    "explanation": "It covers about a third of Earth's surface, more than all the land combined, and contains the Mariana Trench, the deepest point in any ocean. Ferdinand Magellan named it 'peaceful' after an unusually calm crossing in 1520–21; the Atlantic is second and the Arctic the smallest.",
-    "hook": "Magellan called it peaceful after one lucky calm voyage; the name stuck despite the typhoons."
+    "explanation": "The Isthmus of Panama twists sideways like an S-bend, placing the Atlantic entrance at Colón roughly 40 kilometres west of the Pacific entrance at Panama City. Travellers crossing to the Pacific actually watch the sun rise over the Pacific Ocean.",
+    "hook": "Panama's S-bend sends ships southeast to reach the Pacific."
   },
   {
     "id": "geo_008",
@@ -115,57 +115,57 @@
     "id": "geo_009",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which sea separates Europe from Africa?",
-    "answer": "The Mediterranean",
+    "question": "Which narrow Turkish waterway divides Istanbul between Europe and Asia, linking the Black Sea to the Sea of Marmara?",
+    "answer": "The Bosphorus",
     "distractors": [
-      "The Black Sea",
-      "The Red Sea",
-      "The Adriatic"
+      "The Dardanelles",
+      "The Kerch Strait",
+      "The Strait of Otranto"
     ],
-    "explanation": "Its Latin name means 'in the middle of the land'. It meets the Atlantic through the 14-kilometre Strait of Gibraltar and reaches the Red Sea via the Suez Canal; the Red Sea, the common wrong answer, separates Africa from Asia instead.",
-    "hook": "Medi-terranean: 'middle of the lands', which is exactly how the Romans saw it."
+    "explanation": "At its tightest pinch the Bosphorus is only about 700 metres wide, yet thousands of cargo ships and commuter ferries thread through it daily. Three suspension bridges and the Marmaray rail tunnel carry commuters between two continents.",
+    "hook": "Istanbul commutes across two continents over the Bosphorus."
   },
   {
     "id": "geo_010",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of New Zealand?",
+    "question": "Which New Zealand city sits so close to Cook Strait's roaring winds that it earned the unofficial nickname 'Windy' and claims the world's highest average wind speed for a capital?",
     "answer": "Wellington",
     "distractors": [
       "Auckland",
-      "Christchurch",
-      "Dunedin"
+      "Dunedin",
+      "Christchurch"
     ],
-    "explanation": "It replaced Auckland in 1865 after a commission of three Australians picked it for its central position on Cook Strait, partly to calm South Island talk of separation. Auckland is far larger, and Wellington is the southernmost capital of any sovereign state.",
-    "hook": "Australians chose New Zealand's capital, and they picked the windy middle."
+    "explanation": "Cook Strait acts as a giant funnel for the Roaring Forties sweeping across the Tasman Sea, giving Wellington regular gales and a famous motto: 'You can't beat Wellington on a good day.' It became New Zealand's capital in 1865 for its central spot.",
+    "hook": "Cook Strait's wind tunnel makes Wellington the windiest capital on Earth."
   },
   {
     "id": "geo_011",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which continent contains the Amazon rainforest?",
-    "answer": "South America",
+    "question": "Which huge South American river carries more freshwater than the next seven largest rivers on Earth combined — yet has not a single road bridge crossing its main channel?",
+    "answer": "The Amazon",
     "distractors": [
-      "Africa",
-      "Asia",
-      "North America"
+      "The Orinoco",
+      "The Paraná",
+      "The Magdalena"
     ],
-    "explanation": "The rainforest spans nine countries and territories, about sixty per cent of it in Brazil, and covers roughly 5.5 million square kilometres. The river was named by Spanish explorer Francisco de Orellana after fierce women warriors he reported fighting, echoing the Amazons of Greek myth.",
-    "hook": "Named after Greek warrior women by a Spaniard who thought he'd met some."
+    "explanation": "During the wet season the Amazon swells up to 40 kilometres wide in places, and soft muddy banks plus sparse road networks along its length mean ferries do the work instead. Only its tributary the Rio Negro has a major bridge, at Manaus.",
+    "hook": "Immense volume, zero bridges across its main stem: the Amazon."
   },
   {
     "id": "geo_012",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Egypt?",
-    "answer": "Cairo",
+    "question": "Which ancient Egyptian city, founded by Alexander the Great in 331 BCE, was once home to both a legendary library and one of the Seven Wonders of the Ancient World?",
+    "answer": "Alexandria",
     "distractors": [
-      "Alexandria",
       "Luxor",
-      "Giza"
+      "Memphis",
+      "Aswan"
     ],
-    "explanation": "Founded in 969 CE by the Fatimids, it sits at the head of the Nile Delta and is the largest city in the Arab world. Ministries have been moving to a purpose-built New Administrative Capital to the east, and Alexandria was the capital in Ptolemaic and Roman times.",
-    "hook": "The pyramids are at Giza, just across the river, so Giza is the classic trap."
+    "explanation": "Standing on the Mediterranean edge of the Nile Delta, Alexandria boasted the Pharos lighthouse — whose mirror and fire guided ships for centuries — alongside the Great Library. Earthquakes eventually toppled the lighthouse into the harbour.",
+    "hook": "Alexandria paired the Great Library with the Pharos lighthouse."
   },
   {
     "id": "geo_013",
@@ -199,15 +199,15 @@
     "id": "geo_015",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the smallest country in the world by area?",
-    "answer": "Vatican City",
+    "question": "Which tiny alpine principality is one of only two doubly landlocked countries in the world, meaning you must cross at least two borders to reach an open ocean?",
+    "answer": "Liechtenstein",
     "distractors": [
-      "Monaco",
+      "Andorra",
       "San Marino",
-      "Nauru"
+      "Luxembourg"
     ],
-    "explanation": "It covers less than half a square kilometre inside Rome and has fewer than a thousand residents. Monaco is second at about two square kilometres, Nauru third, and Tuvalu fourth.",
-    "hook": "You could walk the Vatican's whole border in under an hour, and that includes a coffee stop."
+    "explanation": "Wedged between landlocked Switzerland and landlocked Austria, Liechtenstein shares the doubly landlocked club only with Uzbekistan in Central Asia. It is also the world's largest exporter of false teeth.",
+    "hook": "Two borders to the sea: Liechtenstein (and Uzbekistan) are doubly landlocked."
   },
   {
     "id": "geo_016",
@@ -227,29 +227,29 @@
     "id": "geo_017",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which country is shaped like a boot?",
-    "answer": "Italy",
+    "question": "Which Italian city is built across more than 100 small marshy islands linked by over 400 footbridges, with boats replacing cars on its main thoroughfare?",
+    "answer": "Venice",
     "distractors": [
-      "Greece",
-      "Portugal",
-      "Croatia"
+      "Naples",
+      "Genoa",
+      "Ravenna"
     ],
-    "explanation": "The peninsula's outline has Calabria as the toe, Puglia as the heel and Sicily as the ball being kicked. Italy also completely surrounds two independent countries, San Marino and Vatican City.",
-    "hook": "The boot kicks Sicily, and it's carrying two tiny countries in its pocket."
+    "explanation": "Refugees fleeing mainland invasions in the fifth century drove millions of alder and oak pilings into the lagoon mud, where oxygen-free water petrified the timber instead of rotting it. The S-shaped Grand Canal remains its main street.",
+    "hook": "Millions of submerged wooden stilts still hold Venice above its lagoon."
   },
   {
     "id": "geo_018",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Spain?",
+    "question": "Inside which Spanish city's Puerta del Sol square sits 'Kilometre Zero', the brass plaque from which all six of Spain's radial national highways are measured?",
     "answer": "Madrid",
     "distractors": [
-      "Barcelona",
+      "Toledo",
       "Seville",
       "Valencia"
     ],
-    "explanation": "Philip II moved his court there in 1561, helped by its position near the centre of the Iberian Peninsula. A plaque in the Puerta del Sol marks Kilometre Zero, the point from which Spain's national roads are measured; Barcelona is the second city and Catalonia's capital.",
-    "hook": "Every Spanish road distance is counted from one paving stone in central Madrid."
+    "explanation": "King Philip II moved the royal court to Madrid in 1561 largely because it sat near the dead centre of the Iberian Peninsula. The Km 0 slab outside the old post office is also where Spaniards gather to eat twelve grapes at New Year's midnight.",
+    "hook": "Madrid's Puerta del Sol is literally Spain's Kilometre Zero."
   },
   {
     "id": "geo_019",
@@ -297,15 +297,15 @@
     "id": "geo_022",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Argentina?",
+    "question": "Which South American metropolis sits on the muddy Rio de la Plata estuary and is named in Spanish for 'Fair Winds'?",
     "answer": "Buenos Aires",
     "distractors": [
-      "Córdoba",
-      "Rosario",
-      "Montevideo"
+      "Montevideo",
+      "Valparaíso",
+      "Rosario"
     ],
-    "explanation": "The name means 'good airs', and locals are called porteños, 'people of the port', on the Río de la Plata estuary. Montevideo, the capital of Uruguay, sits across the same estuary, which is why it is often confused.",
-    "hook": "Two capitals stare at each other across one river mouth, and only one is Argentine."
+    "explanation": "Spanish sailors in 1536 dedicated the settlement to Nuestra Señora del Buen Ayre, patron saint of navigators, hoping for smooth crossings. Its broad avenues and Belle Époque cafés earned it the nickname 'the Paris of South America'.",
+    "hook": "Buenos Aires translates straight to 'Fair Winds' on the Rio de la Plata."
   },
   {
     "id": "geo_023",
@@ -325,29 +325,29 @@
     "id": "geo_024",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which country spans the most time zones once overseas territories are counted?",
+    "question": "Which European nation shares its single longest international land border not in Europe at all, but in South America with Brazil?",
     "answer": "France",
     "distractors": [
-      "Russia",
-      "The United States",
-      "The United Kingdom"
+      "Spain",
+      "Portugal",
+      "Netherlands"
     ],
-    "explanation": "Counting overseas departments and territories from French Polynesia to Réunion and New Caledonia, France spans twelve time zones, thirteen with its Antarctic claim. Russia has the most in one continuous landmass with eleven, and the US also has eleven counting its territories.",
-    "hook": "France wins on islands, not land: the sun never sets on the French Republic."
+    "explanation": "French Guiana is an integral overseas department of France, giving Paris a 730-kilometre rainforest border with Brazil — longer than its European border with Spain. It is also where Europe launches its Ariane rockets from Kourou.",
+    "hook": "Thanks to French Guiana, France's longest border is with Brazil."
   },
   {
     "id": "geo_025",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Kenya?",
+    "question": "Which East African capital is the only major capital city on Earth with a fenced wildlife national park full of lions, rhinos and giraffes right on its urban boundary?",
     "answer": "Nairobi",
     "distractors": [
-      "Mombasa",
       "Kampala",
-      "Dar es Salaam"
+      "Kigali",
+      "Addis Ababa"
     ],
-    "explanation": "It began as a depot on the Uganda Railway in 1899, and its name comes from a Maasai phrase meaning 'cool water'. Nairobi National Park lies within the city limits, so giraffes and lions can be photographed against office towers; Mombasa is the main port.",
-    "hook": "Nairobi is the rare capital where lions share the skyline."
+    "explanation": "Nairobi National Park sits just seven kilometres from the city's office towers, giving photographers surreal views of giraffes silhouetted against glass skyscrapers. The city itself began in 1899 as a railway supply depot on the Uganda Railway.",
+    "hook": "Lions with a skyline backdrop: Nairobi National Park borders the CBD."
   },
   {
     "id": "geo_026",
@@ -381,15 +381,15 @@
     "id": "geo_028",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Brazil?",
+    "question": "Built from scratch in the central highlands in just 41 months and inaugurated in 1960, which planned capital is laid out from the air in the shape of an aeroplane?",
     "answer": "Brasília",
     "distractors": [
-      "Rio de Janeiro",
-      "São Paulo",
-      "Salvador"
+      "Canberra",
+      "Islamabad",
+      "Naypyidaw"
     ],
-    "explanation": "Purpose-built on the central plateau and inaugurated in 1960, it was planned by Lúcio Costa with buildings by Oscar Niemeyer. Salvador was the colonial capital until 1763, then Rio de Janeiro until Brasília replaced it.",
-    "hook": "From the air the city plan looks like an aeroplane: Brasília was built to fly the capital inland."
+    "explanation": "Urban planner Lúcio Costa drew the airplane-like Plano Piloto while architect Oscar Niemeyer designed its sweeping white modernist landmarks. The city was carved out of red savannah to pull Brazil's growth inland from Rio de Janeiro.",
+    "hook": "Lúcio Costa and Oscar Niemeyer shaped Brasília like a jet plane."
   },
   {
     "id": "geo_029",
@@ -423,15 +423,15 @@
     "id": "geo_031",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of South Korea?",
+    "question": "Which bustling East Asian megacity sits just 56 kilometres south of one of the world's most heavily fortified borders, the Demilitarized Zone?",
     "answer": "Seoul",
     "distractors": [
       "Busan",
       "Incheon",
-      "Pyongyang"
+      "Daegu"
     ],
-    "explanation": "It has been a capital since the Joseon dynasty chose it in 1394 and lies only about fifty kilometres from the Demilitarised Zone. Busan is the second city and main port, and Pyongyang is North Korea's capital.",
-    "hook": "Seoul simply means 'capital' in Korean."
+    "explanation": "Chosen by the Joseon dynasty in 1394 for its protective ring of mountains and the Han River, Seoul ended up close to the 38th parallel after Korea's 1945 partition. Its metro area today holds roughly half of South Korea's entire population.",
+    "hook": "Half of South Korea lives around Seoul, an hour's drive from the DMZ."
   },
   {
     "id": "geo_032",
@@ -479,29 +479,29 @@
     "id": "geo_035",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Portugal?",
+    "question": "Devastated by a catastrophic earthquake, tsunami and fire on All Saints' Day in 1755, which European capital was rebuilt with some of the world's first earthquake-resistant grids?",
     "answer": "Lisbon",
     "distractors": [
-      "Porto",
-      "Coimbra",
-      "Braga"
+      "Naples",
+      "Athens",
+      "Dublin"
     ],
-    "explanation": "It sits on the Tagus estuary and was largely rebuilt after the earthquake, tsunami and fire of 1 November 1755. Coimbra was the capital in the Middle Ages, and Porto gave the country and port wine their names.",
-    "hook": "Porto named the country; Lisbon runs it."
+    "explanation": "The Marquis of Pombal rebuilt downtown Lisbon using flexible wooden 'Pombaline cages' inside masonry walls, tested by having troops march rhythmically around scale models. The quake also shocked Enlightenment thinkers like Voltaire.",
+    "hook": "After the 1755 quake, Lisbon pioneered earthquake-proof street grids."
   },
   {
     "id": "geo_036",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Colombia?",
+    "question": "Sitting 2,640 metres up in an Andean plateau, which South American capital closes more than 120 kilometres of major roads to cars every Sunday for its famous Ciclovía?",
     "answer": "Bogotá",
     "distractors": [
+      "Quito",
       "Medellín",
-      "Cali",
-      "Cartagena"
+      "Lima"
     ],
-    "explanation": "It sits on an Andean plateau at about 2,640 metres, so it is cool all year despite being only four degrees north of the equator. Among South American capitals only La Paz, Quito and Sucre are higher.",
-    "hook": "Near the equator but jumper weather all year: altitude beats latitude."
+    "explanation": "Launched in 1974 by cycling advocates, Bogotá's weekly Ciclovía turns multi-lane arteries into a giant linear park for over a million cyclists, runners and skaters. Cities worldwide — from Mexico City to Melbourne — have copied the idea.",
+    "hook": "Every Sunday, Bogotá hands 120 km of city highways over to bicycles."
   },
   {
     "id": "geo_037",
@@ -549,15 +549,15 @@
     "id": "geo_040",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Switzerland?",
-    "answer": "Bern",
+    "question": "Which European country technically has no constitutionally named capital, instead designating Bern simply as its 'federal city'?",
+    "answer": "Switzerland",
     "distractors": [
-      "Zurich",
-      "Geneva",
-      "Basel"
+      "Belgium",
+      "Austria",
+      "Denmark"
     ],
-    "explanation": "Swiss law names no capital; Bern is the 'federal city' and seat of government. Zurich is the largest city and financial centre, and Geneva hosts the UN's European headquarters, which is why both are common wrong answers.",
-    "hook": "Bern is named after a bear, and live bears still have a park there."
+    "explanation": "When Swiss cantons federated in 1848, they avoided elevating any single city above the others, making Bern the Bundesstadt (federal city) while placing the Supreme Court in Lausanne. Zurich remains far larger and wealthier.",
+    "hook": "Switzerland calls Bern its 'federal city' rather than an official capital."
   },
   {
     "id": "geo_041",
@@ -577,15 +577,15 @@
     "id": "geo_042",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which country has Vientiane as its capital?",
+    "question": "Which Southeast Asian nation is the only country in the region with no coastline at all, hemmed in by five neighbours along the Mekong?",
     "answer": "Laos",
     "distractors": [
       "Cambodia",
       "Myanmar",
-      "Vietnam"
+      "Thailand"
     ],
-    "explanation": "Vientiane sits on the Mekong, looking across at Thailand, and Laos is the only landlocked country in South-East Asia. It is also the most heavily bombed country per person in history because of US air raids during the Vietnam War.",
-    "hook": "The only South-East Asian country with no beach."
+    "explanation": "Bordered by China, Vietnam, Cambodia, Thailand and Myanmar, Laos relies heavily on Mekong River transport and cross-border rail links to reach ports. Its capital Vientiane sits right across the Mekong from Thailand.",
+    "hook": "Laos is Southeast Asia's sole landlocked nation."
   },
   {
     "id": "geo_043",
@@ -605,15 +605,15 @@
     "id": "geo_044",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Morocco?",
-    "answer": "Rabat",
+    "question": "Which North African kingdom is the only African country with coastlines on both the Atlantic Ocean and the Mediterranean Sea?",
+    "answer": "Morocco",
     "distractors": [
-      "Casablanca",
-      "Marrakesh",
-      "Fez"
+      "Algeria",
+      "Tunisia",
+      "Libya"
     ],
-    "explanation": "Casablanca is far larger and famous from the 1942 film, but the royal palace and government are in Rabat on the Atlantic coast. Fez, Marrakesh, Meknes and Rabat are Morocco's four historic imperial cities.",
-    "hook": "Casablanca got the film; Rabat got the king."
+    "explanation": "At the Strait of Gibraltar, northern Morocco sits just 14 kilometres from southern Spain, guarding the mouth of the Mediterranean. Its administrative capital is coastal Rabat, though Casablanca and Marrakesh are more famous abroad.",
+    "hook": "Only Morocco touches both the Atlantic and the Mediterranean in Africa."
   },
   {
     "id": "geo_045",
@@ -647,15 +647,15 @@
     "id": "geo_047",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Vietnam?",
+    "question": "Which Asian capital's Old Quarter still names its narrow streets after the medieval guild trades — silk, silver, herbal medicine, tin — once sold on each block?",
     "answer": "Hanoi",
     "distractors": [
-      "Ho Chi Minh City",
-      "Hue",
-      "Da Nang"
+      "Bangkok",
+      "Phnom Penh",
+      "Yangon"
     ],
-    "explanation": "Hanoi became capital of the reunified country in 1976, having been North Vietnam's capital since 1954. Ho Chi Minh City, formerly Saigon, is larger and the commercial hub, and Hue was the imperial capital under the Nguyen dynasty.",
-    "hook": "The North won the war, so the capital stayed in the North."
+    "explanation": "Known as the 36 Streets, Hanoi's Old Quarter uses the prefix 'Hàng' (merchandise) on street signs like Hàng Bạc (Silver Street) and Hàng Gai (Silk Street). Founded over a thousand years ago as Thăng Long, it sits on the Red River delta.",
+    "hook": "Hanoi's 36 Streets still carry the names of the trades once sold there."
   },
   {
     "id": "geo_048",
@@ -689,15 +689,15 @@
     "id": "geo_050",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Nigeria?",
-    "answer": "Abuja",
+    "question": "Replaced by purpose-built Abuja in 1991, which sprawling lagoon metropolis remains Nigeria's commercial powerhouse and Africa's most populous city?",
+    "answer": "Lagos",
     "distractors": [
-      "Lagos",
       "Kano",
-      "Ibadan"
+      "Ibadan",
+      "Accra"
     ],
-    "explanation": "Abuja was built in the centre of the country and replaced Lagos as capital in 1991, partly to sit on neutral ground between the main ethnic regions. Lagos remains the largest city in Africa by most estimates.",
-    "hook": "The capital moved inland to be nobody's home turf."
+    "explanation": "Built across islands and mainland shores along the Gulf of Guinea, Lagos grew so crowded and geographically lopsided that Nigeria moved its federal capital inland to central Abuja in December 1991. Lagos still drives Nigeria's tech and Nollywood booms.",
+    "hook": "Abuja took the capital title, but Lagos stayed Africa's biggest city."
   },
   {
     "id": "geo_051",
@@ -731,15 +731,15 @@
     "id": "geo_053",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Chile?",
-    "answer": "Santiago",
+    "question": "Stretching roughly 4,300 kilometres from the arid Atacama to icy Cape Horn while averaging only 177 kilometres wide, which country is the longest north-to-south ribbon on Earth?",
+    "answer": "Chile",
     "distractors": [
-      "Valparaíso",
-      "Concepción",
-      "Antofagasta"
+      "Argentina",
+      "Norway",
+      "Vietnam"
     ],
-    "explanation": "Santiago sits in a valley beneath the Andes, but the national congress has met in the port of Valparaíso since 1990. Chile is about 4,300 kilometres long but averages under 180 kilometres wide.",
-    "hook": "The government sits in Santiago, the parliament by the sea in Valparaíso."
+    "explanation": "Pinned between the towering Andes and the Pacific Ocean, Chile spans 38 degrees of latitude — equivalent to stretching from Darwin to south of Tasmania, and then some. Its width at one point narrows to barely 90 kilometres.",
+    "hook": "Over 4,300 km long and barely 177 km wide: Chile is Earth's ribbon."
   },
   {
     "id": "geo_054",
@@ -773,15 +773,15 @@
     "id": "geo_056",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of the Republic of Ireland?",
+    "question": "Through which European capital does the River Liffey flow, spanned by the delicate white cast-iron Ha'penny Bridge opened in 1816?",
     "answer": "Dublin",
     "distractors": [
       "Belfast",
       "Cork",
-      "Galway"
+      "Edinburgh"
     ],
-    "explanation": "Founded by Vikings around 841 on the River Liffey, its name comes from the Irish 'dubh linn', 'black pool'. Belfast is the capital of Northern Ireland, which remains part of the United Kingdom.",
-    "hook": "Dubh linn, 'black pool', which is also why the stout is dark."
+    "explanation": "Officially the Liffey Bridge, Dublin's pedestrian arch earned its nickname from the half-penny toll pedestrians paid to cross until 1919. James Joyce immortalised the city's streets and Liffey banks on a single June day in Ulysses.",
+    "hook": "The Liffey and the Ha'penny Bridge run right through the heart of Dublin."
   },
   {
     "id": "geo_057",
@@ -815,15 +815,15 @@
     "id": "geo_059",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Turkey?",
+    "question": "In 1923 Mustafa Kemal Atatürk moved Turkey's capital inland from imperial Istanbul to which central Anatolian city, once famous for its silky long-haired goats?",
     "answer": "Ankara",
     "distractors": [
-      "Istanbul",
       "Izmir",
-      "Antalya"
+      "Bursa",
+      "Konya"
     ],
-    "explanation": "Atatürk made Ankara the capital in 1923 to break with the Ottoman past and to sit safely in the Anatolian heartland. Istanbul is far larger and straddles Europe and Asia; since 2022 the country has asked the UN to call it Türkiye.",
-    "hook": "The famous city straddles two continents; the capital is the quieter inland one."
+    "explanation": "Formerly known in English as Angora — which gave its name to angora wool, rabbits and cats — Ankara was a dusty railway town of around 30,000 when Atatürk made it the republic's capital for strategic safety away from foreign navies.",
+    "hook": "Ankara was once Angora, home of the wool, before Atatürk made it Turkey's capital."
   },
   {
     "id": "geo_060",
@@ -857,15 +857,15 @@
     "id": "geo_062",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Norway?",
+    "question": "Before reverting to its medieval Norse name in 1925, Norway's capital spent three centuries named Christiania after a Danish-Norwegian king. What is it called today?",
     "answer": "Oslo",
     "distractors": [
       "Bergen",
       "Trondheim",
       "Stavanger"
     ],
-    "explanation": "It was called Christiania (later Kristiania) from 1624 until 1925, after the Danish-Norwegian king Christian IV who rebuilt it after a fire. Bergen and Trondheim were both capitals of medieval Norway.",
-    "hook": "For three hundred years Oslo wore a Danish king's name."
+    "explanation": "After a disastrous fire in 1624, King Christian IV rebuilt the town closer to Akershus Fortress and modestly named it Christiania (later Kristiania). Independent Norway restored the original name Oslo on 1 January 1925.",
+    "hook": "Three hundred years as Christiania, then back to Oslo in 1925."
   },
   {
     "id": "geo_063",
@@ -899,15 +899,15 @@
     "id": "geo_065",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Peru?",
+    "question": "Which desert-edge South American capital receives less than two centimetres of rain a year, yet sits beneath a persistent winter sea-fog locals call 'la garúa'?",
     "answer": "Lima",
     "distractors": [
-      "Cusco",
-      "Arequipa",
-      "Trujillo"
+      "Santiago",
+      "La Paz",
+      "Guayaquil"
     ],
-    "explanation": "Francisco Pizarro founded it in 1535 as the City of Kings, on the coast rather than in the Inca capital Cusco. It sits in coastal desert, and after Cairo it is often called the second-largest desert city in the world.",
-    "hook": "Grey sky all winter but almost no rain: locals call the cloud 'the donkey's belly'."
+    "explanation": "Cooled by the icy Humboldt Current offshore, Lima is one of the driest major capitals on Earth — drier than parts of the Sahara — yet cloudy and damp for half the year. Ancient pre-Inca adobe pyramids still survive right inside its suburbs.",
+    "hook": "Almost zero rain, endless coastal mist: Lima on the Humboldt Current."
   },
   {
     "id": "geo_066",
@@ -941,15 +941,15 @@
     "id": "geo_068",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Sweden?",
+    "question": "Spreading across 14 islands where Lake Mälaren meets the Baltic Sea, which Nordic capital hands out every Nobel Prize except the Peace Prize?",
     "answer": "Stockholm",
     "distractors": [
-      "Gothenburg",
-      "Malmö",
-      "Uppsala"
+      "Copenhagen",
+      "Helsinki",
+      "Oslo"
     ],
-    "explanation": "Built across fourteen islands where Lake Mälaren meets the Baltic, it hosts the Nobel Prize ceremonies for every prize except peace, which is awarded in Oslo. Uppsala was the older religious and royal centre.",
-    "hook": "All the Nobels are handed out in Stockholm except peace, which goes to Oslo."
+    "explanation": "Alfred Nobel's will split the ceremonies between two capitals of what was then the union of Sweden and Norway: Stockholm awards physics, chemistry, medicine, literature and economics, while Oslo handles Peace.",
+    "hook": "Fourteen islands and five Nobel Prizes: Stockholm (Oslo keeps Peace)."
   },
   {
     "id": "geo_069",
@@ -983,15 +983,15 @@
     "id": "geo_071",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of the Philippines?",
+    "question": "Which sprawling Southeast Asian metropolis takes its name from 'may-nilad', a Tagalog phrase meaning 'there are nilad mangroves here'?",
     "answer": "Manila",
     "distractors": [
-      "Quezon City",
-      "Cebu City",
-      "Davao City"
+      "Cebu",
+      "Jakarta",
+      "Davao"
     ],
-    "explanation": "Manila is the capital within the wider Metro Manila region, and it is one of the most densely populated cities on Earth. Neighbouring Quezon City was officially the capital from 1948 to 1976 and still has more people.",
-    "hook": "The capital isn't even the biggest city in its own metro area."
+    "explanation": "Before Spanish conquistador Miguel López de Legazpi claimed the Pasig River settlement in 1571, white-flowering nilad shrubs lined its marshy bay. Today Metro Manila packs more than 14 million people into one of Earth's densest urban areas.",
+    "hook": "Manila comes from 'may-nilad' — the flowering mangrove once lining its bay."
   },
   {
     "id": "geo_072",
@@ -1025,15 +1025,15 @@
     "id": "geo_074",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Austria?",
+    "question": "Which European capital is unique among major world capitals for producing substantial commercial wine from vineyards growing right inside its official city limits?",
     "answer": "Vienna",
     "distractors": [
-      "Salzburg",
-      "Graz",
-      "Innsbruck"
+      "Prague",
+      "Zurich",
+      "Munich"
     ],
-    "explanation": "The Habsburg capital for centuries, it now hosts OPEC, the International Atomic Energy Agency and a UN office, and often tops global liveability rankings. Salzburg, Mozart's birthplace, is the usual wrong answer.",
-    "hook": "Mozart was born in Salzburg but died in Vienna."
+    "explanation": "Roughly 600 to 700 hectares of vineyards cloak Vienna's northern hills in districts like Grinzing and Nussdorf, pouring crisp Wiener Gemischter Satz at cosy Heuriger taverns. You can take a suburban tram straight to the vines.",
+    "hook": "Catch a city tram to the vineyards: Vienna grows its own wine inside city limits."
   },
   {
     "id": "geo_075",
@@ -1053,15 +1053,15 @@
     "id": "geo_076",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Hungary?",
-    "answer": "Budapest",
+    "question": "Which northernmost capital of a sovereign state pipes volcanic geothermal water directly beneath its downtown pavements to melt winter snow and heat nearly every home?",
+    "answer": "Reykjavík",
     "distractors": [
-      "Bratislava",
-      "Belgrade",
-      "Bucharest"
+      "Oslo",
+      "Helsinki",
+      "Tórshavn"
     ],
-    "explanation": "It was formed in 1873 by merging hilly Buda and Óbuda on one bank of the Danube with flat Pest on the other. Its parliament building is one of the largest in Europe, and the city sits on more than a hundred thermal springs.",
-    "hook": "Buda on the hills, Pest on the flats, and the Danube in between."
+    "explanation": "Lying just below the Arctic Circle at 64 degrees north, Reykjavík taps underground volcanic reservoirs to run cheap heating, heated footpaths and year-round outdoor swimming pools. Its Old Norse name means 'Smoky Bay', inspired by steam rising from hot springs.",
+    "hook": "Iceland's 'Smoky Bay', Reykjavík, heats its winter pavements with volcanic water."
   },
   {
     "id": "geo_077",
@@ -1095,15 +1095,15 @@
     "id": "geo_079",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Indonesia?",
+    "question": "Indonesia is carving a planned new capital called Nusantara out of Borneo's rainforest, yet its Constitutional Court confirmed in 2026 that which sinking megacity still legally holds the title?",
     "answer": "Jakarta",
     "distractors": [
       "Surabaya",
-      "Nusantara",
-      "Bandung"
+      "Bandung",
+      "Medan"
     ],
-    "explanation": "Indonesia is building a new capital, Nusantara, on Borneo because Jakarta is overcrowded and sinking, but the move needs a presidential decree that had still not been issued by mid-2026. Indonesia's Constitutional Court confirmed in May 2026 that Jakarta remains the capital until then.",
-    "hook": "Nusantara is still being built and is not yet the capital, so Jakarta keeps the title for now."
+    "explanation": "Heavy groundwater pumping has caused parts of northern Jakarta to sink several metres over recent decades, prompting plans to relocate government to Nusantara. Until a formal presidential decree completes the transfer, Jakarta remains the capital.",
+    "hook": "Until the decree transfers power to Nusantara, sinking Jakarta keeps the capital title."
   },
   {
     "id": "geo_080",
@@ -1137,15 +1137,15 @@
     "id": "geo_082",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Ethiopia?",
+    "question": "Sitting at 2,355 metres above sea level and hosting the headquarters of the African Union, which capital's Amharic name means 'New Flower'?",
     "answer": "Addis Ababa",
     "distractors": [
       "Asmara",
-      "Khartoum",
-      "Mogadishu"
+      "Kampala",
+      "Kigali"
     ],
-    "explanation": "The name means 'new flower' in Amharic, and at around 2,350 metres it is one of the highest capitals in Africa. It hosts the African Union headquarters, and Asmara is the capital of neighbouring Eritrea.",
-    "hook": "'New flower' and Africa's diplomatic capital."
+    "explanation": "Empress Taytu Betul picked the hot-spring valley site in 1886 and named it Addis Ababa ('New Flower'), persuading Emperor Menelik II to move down from the frigid Entoto hills. It is Africa's highest national capital.",
+    "hook": "Addis Ababa means 'New Flower' and hosts the African Union at 2,355 metres."
   },
   {
     "id": "geo_083",
@@ -1179,15 +1179,15 @@
     "id": "geo_085",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Finland?",
+    "question": "Which European capital lies just 80 kilometres across a narrow gulf from Tallinn, Estonia, making them one of the closest pairs of national capitals separated by sea?",
     "answer": "Helsinki",
     "distractors": [
-      "Tampere",
-      "Turku",
-      "Tallinn"
+      "Riga",
+      "Stockholm",
+      "Vilnius"
     ],
-    "explanation": "It became capital in 1812 under Russian rule, replacing Turku, which was seen as too close to Sweden. It lies about eighty kilometres across the Gulf of Finland from Tallinn, Estonia's capital, the usual trap answer.",
-    "hook": "Helsinki and Tallinn face each other across eighty kilometres of Baltic water."
+    "explanation": "Fast passenger ferries zip between Helsinki and Tallinn in two hours, carrying millions of weekend commuters and shoppers across the Gulf of Finland each year. Both countries also share the same melodic tune for their national anthems.",
+    "hook": "Two hours by ferry across the Gulf of Finland: Helsinki and Tallinn."
   },
   {
     "id": "geo_086",
@@ -1221,15 +1221,15 @@
     "id": "geo_088",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Cuba?",
+    "question": "Along which Caribbean capital's eight-kilometre Malecón seawall do vintage 1950s American convertibles still cruise past pastel colonial facades?",
     "answer": "Havana",
     "distractors": [
-      "Santiago de Cuba",
       "Santo Domingo",
-      "San Juan"
+      "San Juan",
+      "Kingston"
     ],
-    "explanation": "Founded in 1519 on its present site, it was the gathering point for Spanish treasure fleets, which is why it was so heavily fortified. Santo Domingo and San Juan are the capitals of the Dominican Republic and Puerto Rico.",
-    "hook": "The treasure fleets gathered at Havana, so the fortress walls went up."
+    "explanation": "The US trade embargo cut off new American car imports after 1960, turning Cuba's streets into a rolling museum of Chevys, Buicks and Fords kept running with ingenious home-made repairs. The Malecón doubles as Havana's open-air living room.",
+    "hook": "Vintage 1950s cars cruising the Malecón seawall: unmistakable Havana."
   },
   {
     "id": "geo_089",
@@ -1361,15 +1361,15 @@
     "id": "geo_098",
     "category": "geography",
     "difficulty": "hard",
-    "question": "What is the capital of Kazakhstan?",
+    "question": "Renamed Nur-Sultan for three years in 2019 before switching back in 2022, which futuristic steppe city has been Kazakhstan's capital since 1997?",
     "answer": "Astana",
     "distractors": [
       "Almaty",
       "Tashkent",
       "Bishkek"
     ],
-    "explanation": "The capital moved from Almaty in 1997; the city was renamed Nur-Sultan in 2019 after the first president and changed back to Astana in 2022. Its name simply means 'capital' in Kazakh, and Almaty remains the largest city.",
-    "hook": "Akmola, Astana, Nur-Sultan, Astana: check the date on the question."
+    "explanation": "Before 1997 the town had already been called Akmolinsk, Tselinograd and Akmola; 'Astana' itself simply means 'capital' in Kazakh. Temperatures there swing from +35 °C in summer down to -40 °C in winter.",
+    "hook": "Astana literally means 'capital' in Kazakh — and got its name back in 2022."
   },
   {
     "id": "geo_099",
@@ -1529,15 +1529,15 @@
     "id": "geo_110",
     "category": "geography",
     "difficulty": "hard",
-    "question": "Which mountain's summit is the furthest point from the centre of the Earth?",
-    "answer": "Chimborazo",
+    "question": "Which remote South Atlantic territory, a tiny British volcanic island, is home to Edinburgh of the Seven Seas — the most isolated permanent settlement on Earth?",
+    "answer": "Tristan da Cunha",
     "distractors": [
-      "Everest",
-      "Mauna Kea",
-      "Aconcagua"
+      "Saint Helena",
+      "Ascension Island",
+      "South Georgia"
     ],
-    "explanation": "The Ecuadorian volcano is only 6,263 metres above sea level, but it sits on the equatorial bulge, so its peak is about two kilometres further from Earth's core than Everest's. Mauna Kea is the tallest measured from its base on the sea floor.",
-    "hook": "The Earth is fat at the waist, so Chimborazo stands on the belly."
+    "explanation": "Lying more than 2,400 kilometres from Saint Helena and 2,800 kilometres from South Africa, Tristan da Cunha has no airport and only about 250 residents sharing fewer than a dozen surnames. Reaching it requires a six-day voyage from Cape Town.",
+    "hook": "No airport, six days by ship: Tristan da Cunha is Earth's loneliest village."
   },
   {
     "id": "geo_111",
@@ -1613,7 +1613,7 @@
     "id": "geo_116",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which desert runs along the Atlantic coast of Namibia?",
+    "question": "Which coastal desert of towering red dunes, reckoned the oldest on Earth, meets the cold Benguela Current along south-western Africa's Skeleton Coast?",
     "answer": "The Namib",
     "distractors": [
       "The Kalahari",
@@ -1823,8 +1823,8 @@
     "id": "geo_131",
     "category": "geography",
     "difficulty": "easy",
-    "question": "In which Australian state or territory is Uluru?",
-    "answer": "The Northern Territory",
+    "question": "Uluru and Kata Tjuta rise from the red plains of which Australian jurisdiction?",
+    "answer": "Northern Territory",
     "distractors": [
       "South Australia",
       "Western Australia",
@@ -1921,29 +1921,29 @@
     "id": "geo_138",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Papua New Guinea?",
+    "question": "Which national capital, named after a 19th-century British naval captain's father, has no road link connecting it to the rest of its own country's main highway network?",
     "answer": "Port Moresby",
     "distractors": [
-      "Lae",
-      "Honiara",
-      "Mount Hagen"
+      "Nuku'alofa",
+      "Port Vila",
+      "Honiara"
     ],
-    "explanation": "It is on the south coast of New Guinea facing Australia, and was named in 1873 by Captain John Moresby after his father. PNG became independent from Australia in 1975, and Lae is its second city and main industrial port.",
-    "hook": "Captain Moresby named the harbour after his dad."
+    "explanation": "Rugged Owen Stanley mountain ridges cut Papua New Guinea's capital off from the Highlands Highway and second city Lae, so flights and coastal ships carry almost all domestic freight. Captain John Moresby named the harbour after his father, Admiral Sir Fairfax Moresby, in 1873.",
+    "hook": "Mountains cut Port Moresby off from Papua New Guinea's main road network."
   },
   {
     "id": "geo_139",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Fiji?",
+    "question": "In 1877 colonial officials shifted Fiji's capital from steep, hemmed-in Levuka on Ovalau Island to which rain-soaked harbour city on Viti Levu?",
     "answer": "Suva",
     "distractors": [
       "Nadi",
       "Lautoka",
       "Apia"
     ],
-    "explanation": "It is on the south-east coast of Viti Levu, Fiji's largest island, and is the largest city in the South Pacific outside Australia and New Zealand. Most tourists fly into Nadi on the other side of the island, which is why Nadi is the usual wrong answer.",
-    "hook": "You land in Nadi, but the government is in Suva."
+    "explanation": "Levuka was squeezed tightly between sea and cliffs with no room to grow, so administrators moved to Suva's broad peninsula on Fiji's largest island. Although tourists mostly fly into sunny Nadi on the dry western coast, Suva runs the country.",
+    "hook": "Tourists fly into dry Nadi, but Fiji moved its capital to wet Suva in 1877."
   },
   {
     "id": "geo_140",
@@ -2173,43 +2173,43 @@
     "id": "geo_156",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of the Northern Territory?",
+    "question": "Which Australian city has been rebuilt almost from scratch twice in modern history — first after 1942 Japanese air raids and again after Cyclone Tracy on Christmas Eve 1974?",
     "answer": "Darwin",
     "distractors": [
-      "Alice Springs",
-      "Katherine",
-      "Palmerston"
+      "Broome",
+      "Townsville",
+      "Cairns"
     ],
-    "explanation": "Darwin was named Port Darwin in 1839 by Commander John Clements Wickham of HMS Beagle, after Charles Darwin, who had sailed on the Beagle's earlier voyage. It was bombed by Japan in 1942 and flattened by Cyclone Tracy on Christmas Day 1974, then rebuilt.",
-    "hook": "Darwin the city carries the name of Darwin the naturalist, and it has been rebuilt from ruins twice."
+    "explanation": "Before becoming Darwin in 1911, the harbour settlement was officially named Palmerston after a British prime minister. Cyclone Tracy flattened more than 70 per cent of its homes and forced the airlift of over 30,000 residents south.",
+    "hook": "Rebuilt after 1942 bombs and Cyclone Tracy: resilient Darwin."
   },
   {
     "id": "geo_157",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of Scotland?",
+    "question": "Which British city's medieval Old Town and Georgian New Town are divided by a drained lake bed now filled with public gardens and a major railway station?",
     "answer": "Edinburgh",
     "distractors": [
       "Glasgow",
-      "Aberdeen",
-      "Dundee"
+      "York",
+      "Bath"
     ],
-    "explanation": "The city sits around an extinct volcano topped by its castle, and the Scottish Parliament meets at Holyrood. Glasgow is Scotland's largest city.",
-    "hook": "Edinburgh governs and Glasgow outnumbers: the capital is the smaller of the two big cities."
+    "explanation": "The marshy Nor Loch once served as both castle moat and open sewer until it was drained in the late eighteenth century to create Princes Street Gardens and Waverley Station. Edinburgh Castle still looms above on an extinct volcanic plug.",
+    "hook": "Edinburgh drained its smelly Nor Loch to build Princes Street Gardens."
   },
   {
     "id": "geo_158",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of Greece?",
+    "question": "When Greece won independence from the Ottoman Empire in the 1830s, which famed ancient city had shrunk to a dusty village of barely 4,000 people before being restored as capital?",
     "answer": "Athens",
     "distractors": [
       "Thessaloniki",
-      "Patras",
-      "Heraklion"
+      "Corinth",
+      "Sparta"
     ],
-    "explanation": "The city is named after the goddess Athena and is crowned by the Acropolis and the Parthenon. It has been inhabited for roughly 3,000 years, and Thessaloniki is the country's second city.",
-    "hook": "Athena gave Athens its name after winning a contest with Poseidon."
+    "explanation": "Nafplio briefly served as modern Greece's first capital until King Otto moved the seat to Athens in 1834 out of reverence for its classical heritage. Bavarian architects then laid out grand neoclassical avenues beneath the Acropolis.",
+    "hook": "Modern Athens started again in 1834 as a village of just 4,000 people."
   },
   {
     "id": "geo_159",
@@ -2257,15 +2257,15 @@
     "id": "geo_162",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of Germany?",
+    "question": "Which European capital boasts roughly 960 bridges — more than Venice — spanning its Spree and Havel rivers and network of canals?",
     "answer": "Berlin",
     "distractors": [
-      "Munich",
+      "Amsterdam",
       "Hamburg",
-      "Frankfurt"
+      "Prague"
     ],
-    "explanation": "The city became the capital of reunified Germany in 1990, though the government did not finish moving there until 1999. Bonn had been the capital of West Germany from 1949.",
-    "hook": "Berlin was split by a wall for 28 years and is now the capital of the whole country."
+    "explanation": "Built on sandy marshland threaded by waterways, Berlin has more than double Venice's bridge count, though Hamburg tops Germany overall with over 2,400. Boat tours through Berlin's Landwehr Canal pass straight past the Reichstag and Museum Island.",
+    "hook": "More than twice Venice's bridge count: Berlin sits on nearly 1,000 bridges."
   },
   {
     "id": "geo_163",
@@ -2439,15 +2439,15 @@
     "id": "geo_175",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which city is the capital of Texas?",
+    "question": "Every summer dusk, up to 1.5 million Mexican free-tailed bats pour out from beneath Congress Avenue Bridge in which Texas city, forming North America's largest urban bat colony?",
     "answer": "Austin",
     "distractors": [
+      "San Antonio",
       "Dallas",
-      "Houston",
-      "San Antonio"
+      "Houston"
     ],
-    "explanation": "The city was named after Stephen F. Austin, known as the Father of Texas, and became the capital of the independent Republic of Texas in 1839. Houston is bigger and Dallas better known, so both are common wrong answers.",
-    "hook": "The biggest cities in Texas are all wrong; the capital is named for the founder."
+    "explanation": "A 1980 bridge renovation accidentally created narrow concrete crevices ideal for roosting bats. Initial panic gave way to pride once conservationists showed the colony devours tonnes of crop-eating insects every night.",
+    "hook": "1.5 million bats stream out at sunset under Austin's Congress Avenue Bridge."
   },
   {
     "id": "geo_176",
@@ -2551,15 +2551,15 @@
     "id": "geo_183",
     "category": "geography",
     "difficulty": "hard",
-    "question": "Which Pacific nation has Apia as its capital?",
+    "question": "Scottish writer Robert Louis Stevenson spent his final years at Vailima, an estate in the hills above Apia, in which South Pacific nation where locals called him 'Tusitala' (Teller of Tales)?",
     "answer": "Samoa",
     "distractors": [
       "Tonga",
-      "Vanuatu",
-      "Solomon Islands"
+      "Tahiti",
+      "Vanuatu"
     ],
-    "explanation": "In 2011 the nation moved west of the International Date Line, so 30 December simply never happened that year. The shift aligned its calendar with trading partners Australia and New Zealand.",
-    "hook": "A whole nation skipped a day in 2011 to trade better with Australia."
+    "explanation": "Seeking warm air for his failing lungs, Stevenson settled on Upolu in 1890, championed local chiefs against colonial meddling and lies buried atop Mount Vaea overlooking Apia. His Vailima villa is now a museum.",
+    "hook": "Samoa honoured Robert Louis Stevenson as 'Tusitala' — Teller of Tales."
   },
   {
     "id": "geo_184",
@@ -2593,15 +2593,15 @@
     "id": "geo_186",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of Belgium?",
+    "question": "Which European capital is home to Manneken Pis, a tiny 61-centimetre bronze statue of a peeing boy that owns a museum wardrobe of more than 1,000 miniature costumes?",
     "answer": "Brussels",
     "distractors": [
       "Antwerp",
       "Ghent",
-      "Bruges"
+      "Luxembourg"
     ],
-    "explanation": "Brussels is officially bilingual in French and Dutch and forms its own region inside Flemish Belgium. It also houses the European Commission and the Council of the EU, so it is often called the unofficial capital of Europe.",
-    "hook": "Same name as the sprout, and the same city that runs Europe's paperwork."
+    "explanation": "Cast in 1619, Brussels' irreverent mascot is dressed up several times a week as everything from Elvis and Mozart to a Wallabies rugby player. In 1987 locals added a female counterpart, Jeanneke Pis, in an alley nearby.",
+    "hook": "Over 1,000 tiny outfits for one cheeky 61-cm statue: Brussels' Manneken Pis."
   },
   {
     "id": "geo_187",
@@ -2663,15 +2663,15 @@
     "id": "geo_191",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of Jamaica?",
+    "question": "Before a devastating 1692 earthquake plunged much of pirate haven Port Royal beneath the Caribbean Sea, settlers moved across the harbour to found which Jamaican city?",
     "answer": "Kingston",
     "distractors": [
       "Montego Bay",
-      "Ocho Rios",
-      "Negril"
+      "Spanish Town",
+      "Ocho Rios"
     ],
-    "explanation": "Kingston was founded in 1692 for survivors of the earthquake that sank much of nearby Port Royal, and it sits on one of the largest natural harbours in the Western Hemisphere. It is also the heart of reggae, with Bob Marley's old home turned into a museum.",
-    "hook": "Reggae's capital began as an earthquake refuge."
+    "explanation": "Port Royal had been dubbed 'the wickedest city on Earth' for its buccaneers and rum taverns until the June 1692 quake liquefied its sandspit and sank two-thirds of the town. Survivors crossed the bay and laid out Kingston's grid.",
+    "hook": "When pirate Port Royal sank in 1692, survivors crossed the bay to build Kingston."
   },
   {
     "id": "geo_192",
@@ -2733,15 +2733,15 @@
     "id": "geo_196",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which city is the capital of Croatia?",
+    "question": "Which Central European capital is home to the world's original Museum of Broken Relationships, filled with donated mementos from failed romances?",
     "answer": "Zagreb",
     "distractors": [
-      "Split",
-      "Dubrovnik",
-      "Rijeka"
+      "Ljubljana",
+      "Belgrade",
+      "Sarajevo"
     ],
-    "explanation": "Zagreb lies near the Sava River beneath the wooded Medvednica mountain, far from the sea. Tourists flock to coastal Split and Dubrovnik, but Zagreb has been Croatia's capital since independence in 1991 and is its largest city.",
-    "hook": "Zagreb keeps its feet dry while the coast gets the fame."
+    "explanation": "Started by two Croatian artists after their own four-year relationship ended in 2006, the Zagreb museum displays everything from a wedding dress in a jar to an axe used on an ex's furniture, each paired with an anonymous heartbreak note.",
+    "hook": "Heartbreak turned museum piece: Zagreb's Museum of Broken Relationships."
   },
   {
     "id": "geo_197",
@@ -2803,15 +2803,15 @@
     "id": "geo_201",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which city is the capital of the Central American country that abolished its army in 1948?",
-    "answer": "San José",
+    "question": "In 1948 which Central American country abolished its standing army altogether, redirecting the defence budget into schools, healthcare and national parks?",
+    "answer": "Costa Rica",
     "distractors": [
-      "Alajuela",
-      "Heredia",
-      "Limón"
+      "Panama",
+      "Belize",
+      "Uruguay"
     ],
-    "explanation": "Costa Rica's president José Figueres Ferrer scrapped the military after a brief civil war, putting the money into schools and health instead. The capital sits in the Central Valley, over a kilometre above sea level, with a mild climate.",
-    "hook": "No army, a mild climate, and a capital named for Saint Joseph."
+    "explanation": "After a brief 44-day civil war, President José Figueres Ferrer famously smashed a wall of the Bellavista army barracks with a sledgehammer and handed the building over to become the National Museum. Costa Rica now runs almost entirely on renewable electricity.",
+    "hook": "No army since 1948: Costa Rica turned its main barracks into a museum."
   },
   {
     "id": "geo_202",
@@ -2971,29 +2971,29 @@
     "id": "geo_213",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Cambodia, where the Mekong meets the Tonlé Sap river?",
-    "answer": "Phnom Penh",
+    "question": "In Cambodia, which huge lake reverses the flow of its connecting river every monsoon season, swelling to roughly four times its dry-season size?",
+    "answer": "Tonlé Sap",
     "distractors": [
-      "Siem Reap",
-      "Battambang",
-      "Kampot"
+      "Lake Toba",
+      "Inle Lake",
+      "Lake Taal"
     ],
-    "explanation": "The city grew up where the Mekong, the Tonlé Sap and the Bassac rivers meet. Tourists often head instead to Siem Reap, the gateway to the temples of Angkor, which is why it is the usual wrong answer.",
-    "hook": "Phnom Penh is the river junction; Siem Reap is where the temples are."
+    "explanation": "When summer monsoon rains engorge the Mekong at Phnom Penh, water is forced backwards up the Tonlé Sap River into the lake, creating one of Earth's richest freshwater fisheries. In November the river flips direction and drains back to the sea.",
+    "hook": "Every monsoon the Mekong pushes Cambodia's Tonlé Sap River into reverse."
   },
   {
     "id": "geo_214",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Saudi Arabia?",
+    "question": "Which sprawling desert capital, whose Arabic name means 'The Gardens', grew around an oasis in central Arabia and now counts more than seven million residents?",
     "answer": "Riyadh",
     "distractors": [
       "Jeddah",
-      "Mecca",
-      "Medina"
+      "Doha",
+      "Muscat"
     ],
-    "explanation": "It sits in the middle of the Najd plateau, far from the coast. Jeddah on the Red Sea is the country's gateway for pilgrims, while Mecca and Medina are its two holiest cities, which makes them tempting wrong answers.",
-    "hook": "Riyadh is the desert heart; the other three are coast and pilgrimage."
+    "explanation": "Named for the fertile wadi gardens that once dotted the dry Najd plateau, Riyadh was a walled mud-brick town of barely 30,000 in 1930 before Saudi oil wealth transformed it into a glassy metropolis.",
+    "hook": "Riyadh means 'The Gardens' — an oasis town turned desert megacity."
   },
   {
     "id": "geo_215",
@@ -3013,15 +3013,15 @@
     "id": "geo_216",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Iran?",
+    "question": "Backed by the snow-capped Alborz Mountains — where residents can ski less than an hour from the subway — which Middle Eastern capital replaced Isfahan and Shiraz in 1786?",
     "answer": "Tehran",
     "distractors": [
-      "Isfahan",
       "Tabriz",
-      "Shiraz"
+      "Mashhad",
+      "Baghdad"
     ],
-    "explanation": "It lies at the foot of the Alborz mountains and has been the capital since the late 1700s. Isfahan was the grand Persian capital under the Safavids, which is why it is often guessed wrongly.",
-    "hook": "Tehran sits under snowy peaks; Isfahan was the old showpiece."
+    "explanation": "Qajar founder Agha Mohammad Khan chose the then-small town of Tehran in 1786 for its strategic crossroads below the Caspian passes. Today cable cars whisk Tehranis straight from northern suburbs up Mount Tochal's 3,900-metre ridge.",
+    "hook": "Catch a cable car straight from Tehran's suburbs to ski the Alborz peaks."
   },
   {
     "id": "geo_217",
@@ -3041,15 +3041,15 @@
     "id": "geo_218",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Pakistan, a planned city begun in 1961 beside the Margalla Hills?",
+    "question": "Designed by Greek modernist planner Constantinos Doxiadis beside the Margalla Hills in 1960, which purpose-built capital replaced coastal Karachi?",
     "answer": "Islamabad",
     "distractors": [
-      "Karachi",
       "Lahore",
-      "Faisalabad"
+      "Rawalpindi",
+      "Peshawar"
     ],
-    "explanation": "The Greek architect Constantinos Doxiadis drew up its grid of numbered sectors. Karachi, the largest city, had been the first capital, but the government wanted a cooler and safer site inland.",
-    "hook": "A capital built from scratch, with sectors named like a grid."
+    "explanation": "Pakistan built Islamabad on a tidy grid of numbered and lettered sectors (F-6, G-7) right next to military garrison city Rawalpindi. Its giant four-minaret Faisal Mosque, shaped like a Bedouin tent, is among the largest in the world.",
+    "hook": "Grid sectors and a tent-shaped mosque: Islamabad replaced Karachi in the 1960s."
   },
   {
     "id": "geo_219",
@@ -3069,15 +3069,15 @@
     "id": "geo_220",
     "category": "geography",
     "difficulty": "easy",
-    "question": "What is the capital of Ghana, on the Gulf of Guinea?",
+    "question": "Which West African capital is famed worldwide for its Ga craftspeople who carve whimsical 'fantasy coffins' shaped like fish, cars, chilli peppers or aeroplanes?",
     "answer": "Accra",
     "distractors": [
-      "Kumasi",
-      "Takoradi",
-      "Tamale"
+      "Lagos",
+      "Dakar",
+      "Abidjan"
     ],
-    "explanation": "Ghana won independence from Britain in 1957, among the earliest sub-Saharan African countries to do so. Kumasi, the old Ashanti capital, is its second city, and is often chosen by mistake.",
-    "hook": "Accra for the coast, Kumasi for the Ashanti."
+    "explanation": "In the Teshie and Nungua suburbs of Accra, workshops have carved bespoke figural coffins since the 1950s to celebrate a person's trade or dream in the afterlife. Several now sit in international contemporary art museums.",
+    "hook": "Carved fish, aeroplanes and chillies: Accra's famous fantasy coffins."
   },
   {
     "id": "geo_221",
@@ -3097,15 +3097,15 @@
     "id": "geo_222",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Bangladesh?",
+    "question": "Which South Asian capital on the Buriganga River is nicknamed the 'Rickshaw Capital of the World', with hundreds of thousands of brightly painted cycle-rickshaws threading its lanes?",
     "answer": "Dhaka",
     "distractors": [
-      "Rajshahi",
-      "Khulna",
-      "Sylhet"
+      "Kolkata",
+      "Karachi",
+      "Colombo"
     ],
-    "explanation": "It became the capital of the new country after independence from Pakistan in 1971. Known for its cycle rickshaws, it is among the most densely populated cities on Earth.",
-    "hook": "Dhaka is rickshaw city."
+    "explanation": "Hand-painted rickshaw art from Dhaka — bursting with cinema stars, tigers and mosques — was added to UNESCO's Intangible Cultural Heritage list in 2023. The city was also once famed globally for ultra-fine muslin cloth.",
+    "hook": "UNESCO-listed rickshaw art rolls through the lanes of Dhaka."
   },
   {
     "id": "geo_223",
@@ -3125,15 +3125,15 @@
     "id": "geo_224",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Zambia?",
-    "answer": "Lusaka",
+    "question": "Which southern African nation was known as Northern Rhodesia until independence in 1964, taking its new name from the mighty river that forms its southern border?",
+    "answer": "Zambia",
     "distractors": [
-      "Ndola",
-      "Kitwe",
-      "Livingstone"
+      "Zimbabwe",
+      "Malawi",
+      "Botswana"
     ],
-    "explanation": "It replaced Livingstone as the colonial capital in 1935, when the country was Northern Rhodesia, because it was more central. Livingstone remains the tourist hub for nearby Victoria Falls.",
-    "hook": "Lusaka took over from Livingstone, the Victoria Falls town."
+    "explanation": "Named after the Zambezi — which plunges over Victoria Falls along its border with Zimbabwe — Zambia is one of the world's great Copperbelt producers. Its capital Lusaka began in 1905 as a humble railway siding named after a local headman.",
+    "hook": "Northern Rhodesia became Zambia in 1964, named for the Zambezi River."
   },
   {
     "id": "geo_225",
@@ -3167,57 +3167,57 @@
     "id": "geo_227",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Angola, founded by the Portuguese in 1576?",
+    "question": "Founded by Portuguese explorer Paulo Dias de Novais in 1576 as São Paulo da Assunção, which Atlantic port city grew into one of the world's most expensive expat capitals during its 2000s oil boom?",
     "answer": "Luanda",
     "distractors": [
-      "Benguela",
-      "Huambo",
-      "Lobito"
+      "Maputo",
+      "Kinshasa",
+      "Windhoek"
     ],
-    "explanation": "It is a major Atlantic port and oil-industry centre. Angola gained independence from Portugal in 1975 and then endured a long civil war that lasted until 2002.",
-    "hook": "Luanda: Portugal's 1576 port on the Atlantic."
+    "explanation": "Angola's coastal capital endured decades of civil war after 1975 before surging oil prices triggered a skyscraper boom where imported groceries and apartments briefly outpriced Tokyo and Geneva.",
+    "hook": "Angola's oil boom briefly made coastal Luanda pricier for expats than Tokyo."
   },
   {
     "id": "geo_228",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Algeria, whose old Casbah is a World Heritage site?",
+    "question": "Nicknamed 'El-Bahdja' ('The Radiant') and 'The White City' for its terraced whitewashed buildings climbing from the Mediterranean, which North African capital's historic Casbah is a UNESCO site?",
     "answer": "Algiers",
     "distractors": [
-      "Oran",
-      "Constantine",
-      "Annaba"
+      "Tunis",
+      "Tripoli",
+      "Tangier"
     ],
-    "explanation": "The city rises in white terraces above the Mediterranean, and its Casbah was listed by UNESCO in 1992. Oran is the second city and a major port in the west.",
-    "hook": "Algiers, the white city above the Mediterranean."
+    "explanation": "The winding medieval lanes of Algiers' Casbah tumbled down toward the harbour long before French colonial boulevards lined the waterfront — and starred in Gillo Pontecorvo's landmark 1966 film The Battle of Algiers.",
+    "hook": "Whitewashed terraces and its famous Casbah define Algiers."
   },
   {
     "id": "geo_229",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Qatar?",
+    "question": "Which Persian Gulf capital built an entire artificial island district called The Pearl and opened I. M. Pei's geometric Museum of Islamic Art on its own offshore pier?",
     "answer": "Doha",
     "distractors": [
       "Manama",
-      "Dubai",
-      "Kuwait City"
+      "Kuwait City",
+      "Abu Dhabi"
     ],
-    "explanation": "It lies on the east coast of the Qatar peninsula, which juts into the Persian Gulf. It is the country's largest city and the seat of government.",
-    "hook": "Doha is on the thumb of land sticking into the Gulf."
+    "explanation": "Once a modest pearling and fishing port, Qatar's capital exploded into a skyline of futuristic towers on liquefied natural gas wealth, hosting the 2022 FIFA World Cup final at nearby Lusail.",
+    "hook": "The Pearl and I. M. Pei's waterside museum anchor Qatar's capital, Doha."
   },
   {
     "id": "geo_230",
     "category": "geography",
     "difficulty": "medium",
-    "question": "What is the capital of Samoa, on the island of Upolu?",
-    "answer": "Apia",
+    "question": "Which South Pacific nation jumped across the International Date Line at midnight on 29 December 2011, skipping 30 December altogether to align its business week with Australia and New Zealand?",
+    "answer": "Samoa",
     "distractors": [
-      "Pago Pago",
-      "Nuku'alofa",
-      "Papeete"
+      "Tonga",
+      "Fiji",
+      "Vanuatu"
     ],
-    "explanation": "In 2011 Samoa moved across the International Date Line and skipped 30 December entirely, to line up with trading partners such as Australia and New Zealand. Pago Pago is the capital of neighbouring American Samoa.",
-    "hook": "Apia lost a whole day in 2011."
+    "explanation": "In 1892 Samoa had shifted to the American side of the Date Line to suit Californian traders, leaving it 21 hours behind Sydney. Jumping back west in 2011 meant Friday 30 December simply never happened there — though anyone due a birthday still got paid for the day.",
+    "hook": "Samoa deleted 30 December 2011 to get on the same weekday as Sydney."
   },
   {
     "id": "geo_231",
@@ -3268,9 +3268,9 @@
     "question": "Which Colombo suburb is Sri Lanka's official legislative capital, home to its parliament?",
     "answer": "Sri Jayawardenepura Kotte",
     "distractors": [
-      "Dehiwala",
-      "Moratuwa",
-      "Mount Lavinia"
+      "Dehiwala-Mount Lavinia",
+      "Anuradhapura",
+      "Nuwara Eliya"
     ],
     "explanation": "Parliament moved there in 1982, and the name means 'resplendent city of victory'. Colombo remains the commercial centre and where most of the government's other offices stay.",
     "hook": "A parliament in the suburbs, with a name longer than the commute."
@@ -3335,57 +3335,57 @@
     "id": "geo_239",
     "category": "geography",
     "difficulty": "hard",
-    "question": "What is the capital of Tonga, on the island of Tongatapu?",
-    "answer": "Nuku'alofa",
+    "question": "Which Pacific island kingdom is the only nation in Polynesia never to have lost its indigenous monarchy or been formally colonised by a European power?",
+    "answer": "Tonga",
     "distractors": [
-      "Neiafu",
-      "Apia",
-      "Funafuti"
+      "Samoa",
+      "Fiji",
+      "Tuvalu"
     ],
-    "explanation": "Tonga is the only Pacific island monarchy never fully colonised, though it was a British protectorate from 1900 to 1970. Neiafu on Vava'u is its second main town.",
-    "hook": "Nuku'alofa, capital of the kingdom that kept its crown."
+    "explanation": "King George Tupou I unified the archipelago in 1845 and later negotiated a treaty of friendship with Britain that preserved Tonga's internal sovereignty. Captain James Cook nicknamed it the 'Friendly Islands' — unaware local chiefs had nearly plotted to ambush him.",
+    "hook": "Never formally colonised, the Kingdom of Tonga kept its monarchy intact."
   },
   {
     "id": "geo_240",
     "category": "geography",
     "difficulty": "hard",
-    "question": "What is the capital of the Cook Islands, found on Rarotonga?",
-    "answer": "Avarua",
+    "question": "In the South Pacific, which self-governing archipelago of 15 islands uses the New Zealand dollar, grants its people New Zealand citizenship, and is centred on lush volcanic Rarotonga?",
+    "answer": "Cook Islands",
     "distractors": [
-      "Papeete",
-      "Nouméa",
-      "Pago Pago"
+      "Pitcairn Islands",
+      "Chatham Islands",
+      "Norfolk Island"
     ],
-    "explanation": "The Cook Islands govern themselves in free association with New Zealand, and its people hold New Zealand citizenship. Most of the 15 islands' people live on Rarotonga.",
-    "hook": "Avarua: the capital of the Kiwi-linked islands."
+    "explanation": "In free association with New Zealand since 1965, the Cook Islands cover nearly two million square kilometres of ocean despite having a total land area smaller than Canberra. Aitutaki's turquoise lagoon is often cited as the Pacific's prettiest.",
+    "hook": "Rarotonga and Aitutaki anchor the Cook Islands, in free association with NZ."
   },
   {
     "id": "geo_241",
     "category": "geography",
     "difficulty": "hard",
-    "question": "What is the capital of Vanuatu, on the island of Efate?",
-    "answer": "Port Vila",
+    "question": "Before gaining independence in 1980, which Melanesian archipelago was ruled jointly by Britain and France as the 'Condominium of the New Hebrides' — joked about as the 'Pandemonium'?",
+    "answer": "Vanuatu",
     "distractors": [
-      "Luganville",
-      "Nouméa",
-      "Honiara"
+      "New Caledonia",
+      "Solomon Islands",
+      "Fiji"
     ],
-    "explanation": "The country was the New Hebrides, ruled jointly by Britain and France as a condominium, until independence in 1980. Luganville on Espiritu Santo is its second town.",
-    "hook": "Port Vila, the capital Britain and France once shared."
+    "explanation": "For 74 years Britain and France ran duplicate police forces, courts, currencies and schools side by side in Port Vila, even driving on different sides of the road early on. Today Vanuatu is also famous for Pentecost Island's land diving, the forerunner of bungee jumping.",
+    "hook": "Anglo-French 'Pandemonium' gave way to independent Vanuatu in 1980."
   },
   {
     "id": "geo_242",
     "category": "geography",
     "difficulty": "hard",
-    "question": "What is the capital of the Solomon Islands, on Guadalcanal?",
-    "answer": "Honiara",
+    "question": "In 1568 Spanish explorer Álvaro de Mendaña named which Melanesian archipelago after the famously wealthy ancient Israelite king whose legendary gold mines he believed he had found?",
+    "answer": "Solomon Islands",
     "distractors": [
-      "Gizo",
-      "Auki",
-      "Munda"
+      "Marshall Islands",
+      "Gilbert Islands",
+      "Caroline Islands"
     ],
-    "explanation": "The city grew after the Second World War, partly on the roads and airfield the Americans built during the 1942 battle for Guadalcanal. It replaced Tulagi as the capital in 1952. Henderson Field, fought over in the Guadalcanal campaign of 1942-43, lies about 11 km east of the city centre.",
-    "hook": "Honiara: a capital built on American wartime roads."
+    "explanation": "Mendaña spotted flecks of fool's gold in stream beds on Guadalcanal and named the archipelago Islas Salomón, though no legendary mines existed. Nearly four centuries later, Guadalcanal became one of the decisive battlegrounds of the Pacific War.",
+    "hook": "Fool's gold convinced Spanish explorers they had found the Solomon Islands."
   },
   {
     "id": "geo_243",
@@ -3408,9 +3408,9 @@
     "question": "Which Australian state is officially nicknamed the Sunshine State?",
     "answer": "Queensland",
     "distractors": [
-      "Western Australia",
-      "New South Wales",
-      "South Australia"
+      "Victoria",
+      "South Australia",
+      "Western Australia"
     ],
     "explanation": "Queensland earned the nickname for its warm climate and strong tourism pitch, and it appears in the state's promotion. Brisbane is its capital, though the Gold Coast and Cairns draw many of the visitors.",
     "hook": "Queensland gets the sun, and the slogan to prove it."
@@ -3531,12 +3531,12 @@
     "id": "geo_253",
     "category": "geography",
     "difficulty": "medium",
-    "question": "The Mornington Peninsula curls between Port Phillip and which other Victorian bay?",
+    "question": "Victoria's Mornington Peninsula separates Port Phillip from which neighbouring bay, home to Phillip Island?",
     "answer": "Western Port",
     "distractors": [
       "Corner Inlet",
-      "Moreton Bay",
-      "Botany Bay"
+      "Anderson Inlet",
+      "Gippsland Lakes"
     ],
     "explanation": "The peninsula lies south-east of Melbourne with the sheltered Port Phillip on one side and Bass Strait's open ocean on the other. Western Port holds French Island, and Phillip Island sits at its mouth.",
     "hook": "Peninsula in the middle, Port Phillip one side, Western Port the other."
@@ -3713,12 +3713,12 @@
     "id": "geo_267",
     "category": "geography",
     "difficulty": "hard",
-    "question": "Which Pilbara port, mainly shipping iron ore, was Australia's largest by tonnage in 2024-25?",
+    "question": "Which Pilbara harbour, shipping vast tonnages of iron ore to Asia, was Australia's busiest maritime terminal by tonnage in 2024-25?",
     "answer": "Port Hedland",
     "distractors": [
-      "Dampier",
-      "Newcastle",
-      "Hay Point"
+      "Port Walcott",
+      "Port Kembla",
+      "Port Dampier"
     ],
     "explanation": "Port Hedland handled 577.7 million tonnes in 2024-25, more than any other Australian port, and the Pilbara Ports Authority calls it the world's largest bulk export port. Trains carry ore from inland mines such as Mount Whaleback at Newman, and the town has some of the world's largest tides.",
     "hook": "Hedland is the Pilbara's iron ore pipe to the world."
@@ -3867,11 +3867,11 @@
     "id": "geo_278",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which place is the westernmost point of mainland Australia?",
+    "question": "Which wind-blasted headland in Shark Bay is the westernmost tip of mainland Australia?",
     "answer": "Steep Point",
     "distractors": [
       "Cape Leeuwin",
-      "Cape Naturaliste",
+      "Point Cloates",
       "North West Cape"
     ],
     "explanation": "It lies in the Shark Bay region of Western Australia and can only be reached by four-wheel drive. Cape Leeuwin is the south-western corner, which is why it is often mistaken for the westernmost point.",
@@ -4206,9 +4206,9 @@
     "question": "Which Himalayan peak, on the Nepal-India border, is the world's third-highest mountain?",
     "answer": "Kangchenjunga",
     "distractors": [
-      "Lhotse",
-      "Makalu",
-      "Cho Oyu"
+      "Dhaulagiri",
+      "Annapurna",
+      "Nanga Parbat"
     ],
     "explanation": "At 8,586 metres, it was thought to be the highest mountain on Earth until surveys in the 1850s showed that Everest was taller. Its name is usually translated as the five treasures of the snows, for its five summits.",
     "hook": "Five peaks, five treasures: Kangchenjunga is number three."
@@ -4301,12 +4301,12 @@
     "id": "geo_310",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Along the crest of which mountain range does the Continental Divide of North America mostly run?",
+    "question": "North America's Continental Divide, parting rivers bound for the Pacific from those bound for the Atlantic, runs mostly along which spine?",
     "answer": "The Rocky Mountains",
     "distractors": [
       "The Sierra Nevada",
-      "The Cascades",
-      "The Alaska Range"
+      "The Cascade Range",
+      "The Appalachian Mountains"
     ],
     "explanation": "Rain falling east of the Great Divide drains towards the Atlantic and Gulf of Mexico, while rain falling to the west drains to the Pacific. The Rockies stretch about 4,800 kilometres from British Columbia to New Mexico.",
     "hook": "The Rockies are the roof where raindrops choose an ocean."
@@ -4470,11 +4470,11 @@
     "category": "geography",
     "difficulty": "hard",
     "question": "The Eiger, Mönch and Jungfrau tower over which Swiss region of the Alps?",
-    "answer": "The Bernese Oberland",
+    "answer": "Bernese Oberland",
     "distractors": [
-      "The Engadine",
-      "Ticino",
-      "Appenzell"
+      "Upper Engadine",
+      "Valais Alps",
+      "Ticino Valley"
     ],
     "explanation": "The Eiger's 1,800 metre north face, first climbed in 1938, is a notorious test for climbers, and a railway tunnels through the Eiger and Mönch to Jungfraujoch at 3,454 metres. The Bernese Oberland includes the resort town of Interlaken.",
     "hook": "Ogre, Monk and Maiden: the Oberland trio."
@@ -5396,9 +5396,9 @@
     "question": "Which Middle Eastern kingdom is named after the royal family that founded it in 1932?",
     "answer": "Saudi Arabia",
     "distractors": [
-      "Jordan",
-      "Kuwait",
-      "Oman"
+      "United Arab Emirates",
+      "Hashemite Jordan",
+      "Sultanate of Oman"
     ],
     "explanation": "Abdulaziz ibn Saud united the Najd and Hejaz regions and renamed his realm in 1932, taking the family name of the House of Saud. It is one of very few countries in the world named for the dynasty that rules it.",
     "hook": "The family business became the national brand."
@@ -5617,15 +5617,15 @@
     "id": "geo_404",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which city is the capital of the US state of California?",
+    "question": "Which California city began as a Gold Rush supply town at the confluence of two rivers, and still has a whole sunken layer of original 1850s streets buried beneath its raised footpaths?",
     "answer": "Sacramento",
     "distractors": [
-      "Los Angeles",
-      "San Francisco",
-      "San Diego"
+      "Fresno",
+      "Bakersfield",
+      "Stockton"
     ],
-    "explanation": "It sits where the American and Sacramento rivers meet, and became the capital in 1854 after the Gold Rush brought thousands of settlers inland. Los Angeles and San Francisco are far bigger, which is why they are the usual wrong guesses.",
-    "hook": "Gold Rush money moved the capital to the river, not the coast."
+    "explanation": "After catastrophic floods drowned the low-lying city in 1861-62, residents literally jacked up brick buildings and hauled in wagonloads of dirt to raise downtown streets by up to three metres, turning former ground floors into ghostly basements.",
+    "hook": "After the 1862 floods, Sacramento raised its entire downtown onto stilts."
   },
   {
     "id": "geo_405",
@@ -5715,15 +5715,15 @@
     "id": "geo_411",
     "category": "geography",
     "difficulty": "medium",
-    "question": "Which city is the capital of the Canadian province of Saskatchewan?",
+    "question": "Originally dubbed 'Pile of Bones' by fur traders after the heaps of bison skulls stacked beside Wascana Creek, which Canadian prairie capital was tactfully renamed in 1882 to honour Queen Victoria?",
     "answer": "Regina",
     "distractors": [
-      "Saskatoon",
       "Winnipeg",
-      "Calgary"
+      "Saskatoon",
+      "Edmonton"
     ],
-    "explanation": "It was named in honour of Queen Victoria (regina is Latin for queen) in 1882 and sits on flat prairie. Saskatoon is the larger of the two big cities in the province, which makes it the common mistake.",
-    "hook": "Queen city on the prairie: Regina is Latin for queen."
+    "explanation": "Princess Louise — Queen Victoria's daughter and wife of Canada's Governor General — suggested 'Regina' (Latin for Queen) to replace the gruesome frontier nickname. Today it is also home to the Royal Canadian Mounted Police training academy.",
+    "hook": "Fur traders' 'Pile of Bones' was renamed Regina ('Queen') for Victoria."
   },
   {
     "id": "geo_412",
@@ -5883,15 +5883,15 @@
     "id": "geo_423",
     "category": "geography",
     "difficulty": "hard",
-    "question": "Which city is the capital of Canada's Yukon Territory?",
+    "question": "Which Canadian northern capital takes its name from turbulent Yukon River rapids that reminded Klondike gold-seekers of the flowing manes of charging horses?",
     "answer": "Whitehorse",
     "distractors": [
       "Yellowknife",
       "Dawson City",
       "Iqaluit"
     ],
-    "explanation": "It became the capital in 1953, replacing Dawson City, which had been the hub of the Klondike Gold Rush. Most of the territory's people live there, on the Yukon River.",
-    "hook": "The gold rush town lost the capital to the one on the road."
+    "explanation": "Named for the frothy White Horse Rapids — now submerged beneath a hydroelectric dam — the railway terminus overtook boomtown Dawson City to become Yukon's capital in 1953. It also boasts one of the cleanest air records of any city on Earth.",
+    "hook": "Foaming Klondike rapids gave Yukon's capital, Whitehorse, its name."
   },
   {
     "id": "geo_424",
@@ -6037,22 +6037,22 @@
     "id": "geo_434",
     "category": "geography",
     "difficulty": "easy",
-    "question": "Which ancient Roman amphitheatre, famous for gladiator contests, stands near the Roman Forum in Italy's capital?",
-    "answer": "The Colosseum",
+    "question": "Which European country is the only one in the world to have a national flag that is a perfect square, apart from Vatican City?",
+    "answer": "Switzerland",
     "distractors": [
-      "The Pantheon",
-      "The Circus Maximus",
-      "The Baths of Caracalla"
+      "Liechtenstein",
+      "San Marino",
+      "Luxembourg"
     ],
-    "explanation": "Emperor Vespasian began it around AD 70 and his son Titus opened it in AD 80, with seating for roughly 50,000 spectators. Its name probably comes from a giant statue of Nero that once stood nearby.",
-    "hook": "Colosseum: named after a colossal statue, not its size."
+    "explanation": "Switzerland's white cross on a red square evolved from medieval battle banners of the Canton of Schwyz and became the federal flag in 1848. Even at the United Nations, where most flags follow a standard rectangular ratio, Switzerland's flies square.",
+    "hook": "Only two sovereign flags are square: Vatican City and Switzerland."
   },
   {
     "id": "geo_435",
     "category": "geography",
     "difficulty": "easy",
     "question": "Which city is nicknamed the Big Apple?",
-    "answer": "New York City",
+    "answer": "New York",
     "distractors": [
       "Los Angeles",
       "Boston",
