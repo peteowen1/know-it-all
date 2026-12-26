@@ -1332,6 +1332,7 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   gap: var(--s-2);
+  flex-shrink: 0;
 }
 .round-banner {
   display: flex;
@@ -1796,4 +1797,10 @@ button { cursor: pointer; }
 .seq-fourth.on {
   border-style: solid;
   border-color: var(--correct);
+}
+
+.today-head-right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
 }

@@ -24,6 +24,7 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   }, []);
 
   const [coffeeShared, setCoffeeShared] = useState(null);
+  const [todayShared, setTodayShared] = useState(null);
 
   const ctx = { quizStats, vaultDue, weeklyScore: weeklyScores?.[saturdayKey()], gameStats };
   // Today's rounds, NYT style: every game with a round that is the same for
@@ -54,6 +55,16 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
     const res = await shareOrCopy(text);
     setCoffeeShared(res);
     setTimeout(() => setCoffeeShared(null), 2500);
+  };
+
+  const shareTodaySummary = async () => {
+    const lines = today.map((g) => `${isDone(g) ? '✅' : '⬜'} ${g.tab === 'weekly' ? 'Saturday paper' : g.title}`);
+    const host = typeof window !== 'undefined' ? window.location.origin.replace(/^https?:\/\//, '') : 'know-it-all.fyi';
+    const streakLine = quizStats?.streak ? ` · 🔥 ${quizStats.streak}-day streak` : '';
+    const text = `Know-It-All · ${shareDay()}\n${doneCount} / ${today.length} dailies done${streakLine}\n${lines.join('\n')}\n${host}`;
+    const res = await shareOrCopy(text);
+    setTodayShared(res);
+    setTimeout(() => setTodayShared(null), 2500);
   };
 
   return (
@@ -144,7 +155,14 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
       <section className="today-row" aria-labelledby="today-title">
         <div className="today-head">
           <h2 id="today-title">Today</h2>
-          <p>{doneCount === today.length ? 'All done. Back tomorrow.' : `${doneCount} of ${today.length} done`}</p>
+          <div className="today-head-right">
+            <p>{doneCount === today.length ? 'All done. Back tomorrow.' : `${doneCount} of ${today.length} done`}</p>
+            {doneCount >= 2 && (
+              <Button variant="secondary" size="sm" onClick={shareTodaySummary}>
+                {todayShared === 'copied' ? <><Check size={14} aria-hidden="true" /> Copied</> : <><Share2 size={14} aria-hidden="true" /> Share today</>}
+              </Button>
+            )}
+          </div>
         </div>
         <div className="today-chips">
           {today.map((g) => (

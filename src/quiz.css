@@ -361,9 +361,16 @@
   border-radius: var(--r-control);
 }
 .weekly-row[data-current='true'] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
-.weekly-when { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); min-width: 0; }
+.weekly-when { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); min-width: 0; flex: 1; }
+.weekly-title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); }
 .weekly-when strong { font-weight: 600; }
 .weekly-date { font-size: var(--fs-sm); color: var(--ink-2); }
+.weekly-pills { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.weekly-pills .pill { white-space: normal; text-align: left; }
+@media (max-width: 560px) {
+  .weekly-row { flex-direction: column; align-items: stretch; }
+  .weekly-row-actions { justify-content: flex-end; }
+}
 
 /* ---- Flashcards ---- */
 .deck-picker {

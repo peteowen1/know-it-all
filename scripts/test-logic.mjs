@@ -54,6 +54,8 @@ import { ESTIMATIONS } from '../src/data/estimations.js';
 import { buildEstimateRounds, scoreEstimate } from '../src/games/estimate/estimateLogic.js';
 import { SEQUENCES } from '../src/data/sequences.js';
 import { buildSequenceRounds, sequencePoints } from '../src/games/sequence/sequenceLogic.js';
+import { ODD_ONES } from '../src/data/oddOnes.js';
+import { buildOddRounds as buildCuratedOddRounds } from '../src/games/oddone/oddLogic.js';
 import { finishAccepts, sharedForms } from './lib/listAccept.mjs';
 import { staleReasons, entryFaults, reviewChecks, RECHECK_DAYS } from './lib/factChecks.mjs';
 import { leftOutByRule } from './lib/famousRules.mjs';
@@ -2123,6 +2125,22 @@ test('what comes 4th: 80 handcrafted sequences with 3 clues, valid 4th answer, a
   const daily = buildSequenceRounds(SEQUENCES, { seed: '2026-12-27' });
   assert.equal(daily.length, 5);
   assert.equal(daily[0].options.length, 4);
+});
+
+test('odd one out: 120 handcrafted rounds with 4 distinct options and clear explanations', () => {
+  assert.ok(ODD_ONES.length >= 120);
+  const ids = new Set();
+  for (const o of ODD_ONES) {
+    assert.ok(!ids.has(o.id), `dup ${o.id}`);
+    ids.add(o.id);
+    assert.equal(o.three.length, 3, o.id);
+    assert.equal(new Set([...o.three, o.odd].map((x) => x.toLowerCase())).size, 4, o.id);
+    assert.ok(o.link && o.why, o.id);
+  }
+  const rounds = buildCuratedOddRounds(ODD_ONES, { seed: '2026-12-27' });
+  assert.equal(rounds.length, 5);
+  assert.equal(rounds[0].options.length, 4);
+  assert.equal(rounds[0].options[rounds[0].oddIndex], rounds[0].odd);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

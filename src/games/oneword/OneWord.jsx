@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import data from '../../data/oneWord.json';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
@@ -38,10 +38,62 @@ function Tiles({ word, marks, solved }) {
 const Legend = () => (
   <ul className="oneword-legend">
     <li><span className="oneword-tile oneword-key" data-mark="right" aria-hidden="true">A</span>Right spot</li>
-    <li><span className="oneword-tile oneword-key" data-mark="elsewhere" aria-hidden="true">A</span>In the word, wrong spot</li>
-    <li><span className="oneword-tile oneword-key" data-mark="absent" aria-hidden="true">A</span>Not in the word</li>
+    <li><span className="oneword-tile oneword-key" data-mark="elsewhere" aria-hidden="true">A</span>Wrong spot</li>
+    <li><span className="oneword-tile oneword-key" data-mark="absent" aria-hidden="true">A</span>Not in word</li>
   </ul>
 );
+
+/**
+ * The guess, one box a letter, lined up under the clue. A real text field lies
+ * unseen over the boxes, so the phone keyboard and a screen reader work as usual.
+ */
+function GuessRow({ value, onChange }) {
+  const at = Math.min(value.length, LENGTH - 1);
+  return (
+    <div className="oneword-row oneword-guess">
+      {Array.from({ length: LENGTH }, (_, i) => (
+        <span key={i} className="oneword-tile oneword-slot" data-active={i === at || undefined} data-full={value[i] ? true : undefined} aria-hidden="true">
+          {(value[i] || '').toUpperCase()}
+        </span>
+      ))}
+      <TextInput
+        label="Your word, five letters"
+        className="oneword-input"
+        maxLength={LENGTH}
+        enterKeyHint="go"
+        value={value}
+        onChange={(e) => onChange(tidy(e.target.value).slice(0, LENGTH))}
+        autoFocus
+      />
+    </div>
+  );
+}
+
+/**
+ * On a phone the keyboard covers whatever is under the text field. Scroll just
+ * enough that the buttons under the guess stay in view while it is open.
+ */
+function useKeepInView(ref, on) {
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!on || !view) return undefined;
+    const check = () => {
+      const el = ref.current;
+      if (!el || !el.contains(document.activeElement)) return;
+      const over = el.getBoundingClientRect().bottom + 12 - (view.offsetTop + view.height);
+      if (over > 0) window.scrollBy({ top: over });
+    };
+    view.addEventListener('resize', check);
+    const el = ref.current;
+    el?.addEventListener('focusin', check);
+    const t = setTimeout(check, 400);
+    return () => {
+      view.removeEventListener('resize', check);
+      el?.removeEventListener('focusin', check);
+      clearTimeout(t);
+    };
+  }, [ref, on]);
+}
 
 const plural = (n) => `${n} point${n === 1 ? '' : 's'}`;
 const triesText = (r) => (!r.solved ? 'shown · 0 points' : `${r.misses === 0 ? 'first try' : `${r.misses + 1} tries`} · ${plural(pointsFor(r))}`);
@@ -63,6 +115,9 @@ export default function OneWord({ stats, times = {}, onRoundComplete, onExit }) 
   const [guess, setGuess] = useState('');
   const words = useMemo(() => unpackWords(data.words), []);
   const entry = gameEntry(stats, 'one-word');
+  const formRef = useRef(null);
+  const guessing = Boolean(game && !showing);
+  useKeepInView(formRef, guessing ? game.index + 1 : 0);
 
   const start = (daily) => {
     // A random round is not tied to a day, so it leaves the earlier day's address.
@@ -198,23 +253,14 @@ export default function OneWord({ stats, times = {}, onRoundComplete, onExit }) 
       <p className="eyebrow">{done ? 'The clue and the answer' : `Only one word fits · worth ${Math.max(1, MAX_POINTS - tried.length)} now`}</p>
       <Tiles word={r.clue} marks={r.marks} />
       {done && <Tiles word={r.answer} solved={res.solved} />}
-      {!done && <Legend />}
-
-      {!done && tried.length > 0 && (
-        <p className="oneword-tried">Tried: {tried.map((w) => w.toUpperCase()).join(', ')}</p>
-      )}
 
       {!done && (
-        <form className="oneword-form" onSubmit={submit}>
-          <TextInput
-            label="Your word"
-            className="oneword-input"
-            placeholder="Five letters"
-            maxLength={LENGTH}
-            value={guess}
-            onChange={(e) => setGuess(e.target.value)}
-            autoFocus
-          />
+        <form className="oneword-form" onSubmit={submit} ref={formRef}>
+          <GuessRow key={index} value={guess} onChange={setGuess} />
+          <Legend />
+          {tried.length > 0 && (
+            <p className="oneword-tried">Tried: {tried.map((w) => w.toUpperCase()).join(', ')}</p>
+          )}
           <div className="play-grade">
             <SubmitButton disabled={tidy(guess).length !== LENGTH} />
             <Button type="button" variant="tertiary" icon="Eye" onClick={() => finish(false)}>

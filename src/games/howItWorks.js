@@ -131,8 +131,8 @@ export const HOW_IT_WORKS = {
   },
   'odd-one-out': {
     play: 'Four answers: three share a link and one does not. Pick the odd one out.',
-    score: 'One point per right pick. The answer shows the link and where the odd one belongs.',
-    source: 'The Obscure-est categories (countries, capitals, songs, films), using well-known answers only. Each round is checked so that no other category groups a different three.'
+    score: 'One point per right pick. The answer shows the link and why the odd one does not fit.',
+    source: '120 handcrafted Good Weekend-style odd-one-out puzzles across Australian trivia, science, food, geography, sport and wordplay.'
   },
   'twin-flags': {
     play: 'Two flags that look almost the same. Pick the one for the country named.',
