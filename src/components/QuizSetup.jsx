@@ -1,16 +1,26 @@
-import React, { useState } from 'react';
-import { Play, SlidersHorizontal, LayoutGrid } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Compass, EyeOff, Flame, LayoutGrid, Play, SlidersHorizontal, Target } from 'lucide-react';
 import { CATEGORY_LIST, DIFFICULTIES } from '../data/categories';
 import { Button, CategoryIcon, Chip } from './ui';
 
 const LENGTHS = [10, 25, 50];
 const fmt = (n) => n.toLocaleString('en-AU');
 
-export default function QuizSetup({ setup, onStart, bankStats }) {
+export default function QuizSetup({ setup, onStart, bankStats, categoryStats = {} }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(setup);
 
   const selectedCats = draft.categories === 'all' ? [] : [].concat(draft.categories);
+
+  const weakestThree = useMemo(() => {
+    const rated = CATEGORY_LIST.map((c) => {
+      const s = categoryStats[c.id];
+      return s && s.total >= 3 ? { id: c.id, rate: s.correct / s.total } : null;
+    })
+      .filter(Boolean)
+      .sort((a, b) => a.rate - b.rate);
+    return rated.length >= 3 ? rated.slice(0, 3).map((x) => x.id) : [];
+  }, [categoryStats]);
 
   const toggleCategory = (id) => {
     const next = selectedCats.includes(id)
@@ -19,8 +29,7 @@ export default function QuizSetup({ setup, onStart, bankStats }) {
     setDraft({ ...draft, categories: next.length ? next : 'all' });
   };
 
-  // How many questions the current filters actually leave available, so the
-  // user isn't silently given a shorter quiz than they asked for.
+  // How many questions the current category filter leaves available.
   const available =
     draft.categories === 'all'
       ? bankStats?.total ?? 0
@@ -29,10 +38,19 @@ export default function QuizSetup({ setup, onStart, bankStats }) {
   const categoryCount = Object.keys(bankStats?.byCategory ?? {}).length || CATEGORY_LIST.length;
 
   const summary = [
-    `${draft.count} questions`,
+    draft.suddenDeath ? 'Sudden death' : `${draft.count} questions`,
     draft.categories === 'all' ? 'all categories' : `${selectedCats.length} ${selectedCats.length === 1 ? 'category' : 'categories'}`,
-    draft.difficulty === 'all' ? 'mixed difficulty' : draft.difficulty
-  ].join(' · ');
+    draft.difficulty === 'all' ? 'mixed difficulty' : draft.difficulty,
+    draft.unseenOnly ? 'unseen only' : null,
+    draft.aussieOnly ? 'Australian focus' : null
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  const isWeakestSelected =
+    weakestThree.length === 3 &&
+    selectedCats.length === 3 &&
+    weakestThree.every((id) => selectedCats.includes(id));
 
   return (
     <section className="card quiz-setup quiz-screen" aria-label="Round setup">
@@ -61,13 +79,24 @@ export default function QuizSetup({ setup, onStart, bankStats }) {
       {open && (
         <div className="setup-panel">
           <div className="setup-group">
-            <span className="setup-group-label">Length</span>
-            <div className="chip-row">
+            <span className="setup-group-label">Length &amp; format</span>
+            <div className="chip-row wrap">
               {LENGTHS.map((n) => (
-                <Chip key={n} active={draft.count === n} onClick={() => setDraft({ ...draft, count: n })}>
+                <Chip
+                  key={n}
+                  active={!draft.suddenDeath && draft.count === n}
+                  onClick={() => setDraft({ ...draft, count: n, suddenDeath: false })}
+                >
                   {n}
                 </Chip>
               ))}
+              <Chip
+                active={Boolean(draft.suddenDeath)}
+                onClick={() => setDraft({ ...draft, suddenDeath: !draft.suddenDeath })}
+                title="Play until your first miss (up to 50 questions)"
+              >
+                <Flame size={15} aria-hidden="true" /> Sudden death
+              </Chip>
             </div>
           </div>
 
@@ -91,6 +120,26 @@ export default function QuizSetup({ setup, onStart, bankStats }) {
           </div>
 
           <div className="setup-group">
+            <span className="setup-group-label">Focus</span>
+            <div className="chip-row wrap">
+              <Chip
+                active={Boolean(draft.unseenOnly)}
+                onClick={() => setDraft({ ...draft, unseenOnly: !draft.unseenOnly })}
+                title="Only pick questions you have never seen before"
+              >
+                <EyeOff size={15} aria-hidden="true" /> Unseen only
+              </Chip>
+              <Chip
+                active={Boolean(draft.aussieOnly)}
+                onClick={() => setDraft({ ...draft, aussieOnly: !draft.aussieOnly })}
+                title="Australian history, geography, sport, arts, food and culture"
+              >
+                <Compass size={15} aria-hidden="true" /> Australian focus
+              </Chip>
+            </div>
+          </div>
+
+          <div className="setup-group">
             <span className="setup-group-label">
               Categories
               <span className="setup-note">
@@ -103,6 +152,15 @@ export default function QuizSetup({ setup, onStart, bankStats }) {
               <Chip active={draft.categories === 'all'} onClick={() => setDraft({ ...draft, categories: 'all' })}>
                 <LayoutGrid size={16} aria-hidden="true" /> All categories
               </Chip>
+              {weakestThree.length === 3 && (
+                <Chip
+                  active={isWeakestSelected}
+                  onClick={() => setDraft({ ...draft, categories: weakestThree })}
+                  title="Pick your three lowest-accuracy categories"
+                >
+                  <Target size={15} aria-hidden="true" /> My weakest 3
+                </Chip>
+              )}
               {CATEGORY_LIST.map((c) => (
                 <Chip
                   key={c.id}
@@ -116,7 +174,7 @@ export default function QuizSetup({ setup, onStart, bankStats }) {
             </div>
           </div>
 
-          {draft.count > available && (
+          {!draft.suddenDeath && draft.count > available && (
             <p className="setup-warning" role="status">
               Only {fmt(available)} questions match these filters, so the round will be {fmt(available)} long.
             </p>

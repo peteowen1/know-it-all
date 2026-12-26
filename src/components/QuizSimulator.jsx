@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { ArrowRight, Check, X, ChevronDown, Eye, Scissors, Share2, Lightbulb } from 'lucide-react';
+import { ArrowRight, Bookmark, Check, X, ChevronDown, Eye, Flag, Scissors, Share2, Lightbulb } from 'lucide-react';
 import { loadLive, saveLive } from '../lib/persist';
 import { shuffle } from '../lib/rng';
 import { CATEGORIES } from '../data/categories';
 import { challengeUrl } from '../lib/transfer';
 import { dailyShare, shareDayOf } from '../lib/share';
 import { localDateKey } from '../lib/dates';
+import { FLAG_REASONS, clearFlag, setFlag, useFlags, usePrefs } from '../lib/prefs';
 
 // The rounds everyone gets the same: a result worth sharing.
 const DAILY_SHARE = { daily: dailyShare('Daily five', 'daily'), weekly: dailyShare('Saturday paper', 'weekly') };
@@ -33,7 +34,7 @@ const NEW_ROUND_LABEL = { weekly: 'Back to the papers', challenge: 'Start my own
 // The per-second clock lives in its own component so a tick re-renders only this
 // pill, not the question card and its options. The latest value is handed up
 // through onTick (kept in a ref by the parent) for saving and for the results.
-function QuizTimer({ initial, onTick }) {
+function QuizTimer({ initial, onTick, hidden = false }) {
   const [s, setS] = useState(initial);
   useEffect(() => {
     const t = setInterval(() => setS((v) => v + 1), 1000);
@@ -42,6 +43,7 @@ function QuizTimer({ initial, onTick }) {
   useEffect(() => {
     onTick(s);
   }, [s, onTick]);
+  if (hidden) return null;
   return (
     <Pill icon="Clock" title="Time so far">
       <span className="visually-hidden">Time so far </span>
@@ -58,6 +60,9 @@ export default function QuizSimulator({
   roundDate = null,
   title = null,
   subtitle = null,
+  suddenDeath = false,
+  vaultIds = null,
+  onSaveToVault = null,
   onComplete,
   onMissed,
   onCorrect,
@@ -68,6 +73,8 @@ export default function QuizSimulator({
   // keeps its own, so opening one never wipes today's half-played round.
   saveSlot = saveAs
 }) {
+  const prefs = usePrefs();
+  const flags = useFlags();
   // Progress through this exact quiz, saved under one slot per kind of quiz
   // (`saveAs`: 'quiz', 'daily', 'weekly'...) and tagged with the quiz's seed,
   // so reopening the app resumes it and a different quiz starts fresh.
@@ -83,10 +90,11 @@ export default function QuizSimulator({
   const [score, setScore] = useState(saved?.score ?? 0);
   const [finished, setFinished] = useState(saved?.finished ?? false);
 
-  const [mode, setMode] = useState(saved?.mode ?? 'multiple_choice');
+  const [mode, setMode] = useState(saved?.mode ?? prefs.defaultQuizMode);
   const [revealed, setRevealed] = useState(saved?.revealed ?? false);
   const [eliminated, setEliminated] = useState(saved?.eliminated ?? []);
   const [usedFiftyFifty, setUsedFiftyFifty] = useState(saved?.usedFiftyFifty ?? false);
+  const [flagOpenId, setFlagOpenId] = useState(null);
 
   const [reviewFilter, setReviewFilter] = useState('all');
   const [expanded, setExpanded] = useState({});
@@ -180,8 +188,12 @@ export default function QuizSimulator({
     setUsedFiftyFifty(true);
   };
 
+  const lastAnswer = answers[answers.length - 1];
+  const suddenDeathEnded = suddenDeath && answered && lastAnswer?.id === current?.id && lastAnswer?.isCorrect === false;
+
   const next = () => {
-    if (index < questions.length - 1) {
+    setFlagOpenId(null);
+    if (!suddenDeathEnded && index < questions.length - 1) {
       setIndex((i) => i + 1);
       setSelected(null);
       setAnswered(false);
@@ -199,26 +211,32 @@ export default function QuizSimulator({
   useEffect(() => {
     if (!finished || completedRef.current) return;
     completedRef.current = true;
+    const playedQuestions = suddenDeath ? questions.slice(0, answers.length) : questions;
     onComplete?.({
       score,
-      total: questions.length,
+      total: playedQuestions.length,
       answers,
-      questionIds: questions.map((q) => q.id)
+      questionIds: playedQuestions.map((q) => q.id)
     });
-  }, [finished, score, answers, questions, onComplete]);
+  }, [finished, score, answers, questions, suddenDeath, onComplete]);
 
   const answerById = useMemo(() => new Map(answers.map((a) => [a.id, a])), [answers]);
 
+  const playedList = useMemo(
+    () => (suddenDeath && finished ? questions.slice(0, answers.length) : questions),
+    [suddenDeath, finished, questions, answers.length]
+  );
+
   const reviewRows = useMemo(
     () =>
-      questions
+      playedList
         .map((q, i) => ({ q, i, a: answerById.get(q.id) || {} }))
         .filter(({ a }) => {
           if (reviewFilter === 'missed') return a.isCorrect === false;
           if (reviewFilter === 'correct') return a.isCorrect === true;
           return true;
         }),
-    [questions, answerById, reviewFilter]
+    [playedList, answerById, reviewFilter]
   );
 
   if (!questions?.length) {
@@ -232,8 +250,8 @@ export default function QuizSimulator({
 
   // ------------------------------------------------------------- results
   if (finished) {
-    const total = questions.length;
-    const pct = Math.round((score / total) * 100);
+    const total = playedList.length;
+    const pct = total ? Math.round((score / total) * 100) : 0;
     const grade = gradeFor(pct);
     const missedCount = total - score;
 
@@ -255,18 +273,25 @@ export default function QuizSimulator({
 
     const allExpanded = Object.keys(expanded).length === total && Object.values(expanded).every(Boolean);
     const today = shareDayOf(saveAs === 'daily' ? roundDate : null);
-    const eyebrow = `${title ?? 'Quiz round'}${saveAs === 'weekly' ? '' : ` · ${today}`}`;
+    const eyebrow = `${title ?? (suddenDeath ? 'Sudden death' : 'Quiz round')}${saveAs === 'weekly' ? '' : ` · ${today}`}`;
 
     return (
       <GameResults
         data-section="weekend"
         className="quiz-results"
         eyebrow={eyebrow}
+        hero={suddenDeath ? `${score} in a row` : undefined}
         score={score}
         total={total}
-        verdict={`${grade.title}. ${grade.note}`}
-        squares={questions.map((q) => answerById.get(q.id)?.isCorrect === true)}
-        celebrate={score === total && !restoredFinished}
+        verdict={
+          suddenDeath
+            ? score === questions.length
+              ? `Cleared all ${questions.length} without a single miss.`
+              : `Run ended on question ${total}.`
+            : `${grade.title}. ${grade.note}`
+        }
+        squares={playedList.map((q) => answerById.get(q.id)?.isCorrect === true)}
+        celebrate={(suddenDeath ? score === questions.length : score === total) && !restoredFinished}
         onPlayAgain={onNewQuiz}
         playAgainLabel={NEW_ROUND_LABEL[saveAs]}
         // The Daily five ticks the day it was built for (roundDate); the paper
@@ -390,6 +415,44 @@ export default function QuizSimulator({
                         </ul>
                         <p className="explain-text">{q.explanation}</p>
                         <p className="tip"><strong>Remember it:</strong> {q.hook}</p>
+                        <div className="q-tools">
+                          {correct && onSaveToVault && (
+                            <Button
+                              variant="tertiary"
+                              size="sm"
+                              onClick={() => onSaveToVault(q)}
+                              disabled={Boolean(vaultIds?.has(q.id))}
+                            >
+                              <Bookmark size={14} aria-hidden="true" />
+                              {vaultIds?.has(q.id) ? 'Saved in vault' : 'Save to vault'}
+                            </Button>
+                          )}
+                          <Button
+                            variant="tertiary"
+                            size="sm"
+                            onClick={() => setFlagOpenId((cur) => (cur === q.id ? null : q.id))}
+                            aria-expanded={flagOpenId === q.id}
+                          >
+                            <Flag size={14} aria-hidden="true" />
+                            {flags[q.id] ? 'Flagged' : 'Flag question'}
+                          </Button>
+                        </div>
+                        {flagOpenId === q.id && (
+                          <div className="flag-bar" role="group" aria-label="Flag reason">
+                            {FLAG_REASONS.map((r) => (
+                              <Chip
+                                key={r.id}
+                                active={flags[q.id]?.reason === r.id}
+                                onClick={() => { setFlag(q.id, r.id, q.question); setFlagOpenId(null); }}
+                              >
+                                {r.label}
+                              </Chip>
+                            ))}
+                            {flags[q.id] && (
+                              <Chip onClick={() => { clearFlag(q.id); setFlagOpenId(null); }}>Remove flag</Chip>
+                            )}
+                          </div>
+                        )}
                       </div>
                     )}
                   </li>
@@ -415,8 +478,8 @@ export default function QuizSimulator({
       <div className="quiz-top-bar">
         <div className="quiz-progress">
           <div className="quiz-progress-text">
-            <span>Question {index + 1} of {questions.length}</span>
-            <Pill variant="accent">Score {score}</Pill>
+            <span>{suddenDeath ? `Streak ${score} · Q${index + 1}` : `Question ${index + 1} of ${questions.length}`}</span>
+            <Pill variant="accent">{suddenDeath ? 'Sudden death' : `Score ${score}`}</Pill>
           </div>
           <div
             className="meter"
@@ -445,7 +508,7 @@ export default function QuizSimulator({
           >
             Recall
           </Chip>
-          <QuizTimer initial={elapsedRef.current} onTick={onTick} />
+          <QuizTimer initial={elapsedRef.current} onTick={onTick} hidden={prefs.hideClocks} />
           <HowButton />
         </div>
       </div>
@@ -522,7 +585,7 @@ export default function QuizSimulator({
         {answered && (
           <div className="next-action-bar">
             <Button variant="primary" className="next-btn" onClick={next} autoFocus>
-              <span>{index < questions.length - 1 ? 'Next question' : 'See results'}</span>
+              <span>{!suddenDeathEnded && index < questions.length - 1 ? 'Next question' : 'See results'}</span>
               <ArrowRight size={18} aria-hidden="true" />
             </Button>
           </div>
@@ -533,6 +596,44 @@ export default function QuizSimulator({
             <span className="eyebrow">Why</span>
             <p className="explain-text">{current.explanation}</p>
             <p className="tip"><strong>Remember it:</strong> {current.hook}</p>
+            <div className="q-tools">
+              {lastAnswer?.isCorrect && onSaveToVault && (
+                <Button
+                  variant="tertiary"
+                  size="sm"
+                  onClick={() => onSaveToVault(current)}
+                  disabled={Boolean(vaultIds?.has(current.id))}
+                >
+                  <Bookmark size={14} aria-hidden="true" />
+                  {vaultIds?.has(current.id) ? 'Saved in vault' : 'Save to vault'}
+                </Button>
+              )}
+              <Button
+                variant="tertiary"
+                size="sm"
+                onClick={() => setFlagOpenId((cur) => (cur === current.id ? null : current.id))}
+                aria-expanded={flagOpenId === current.id}
+              >
+                <Flag size={14} aria-hidden="true" />
+                {flags[current.id] ? 'Flagged' : 'Flag question'}
+              </Button>
+            </div>
+            {flagOpenId === current.id && (
+              <div className="flag-bar" role="group" aria-label="Flag reason">
+                {FLAG_REASONS.map((r) => (
+                  <Chip
+                    key={r.id}
+                    active={flags[current.id]?.reason === r.id}
+                    onClick={() => { setFlag(current.id, r.id, current.question); setFlagOpenId(null); }}
+                  >
+                    {r.label}
+                  </Chip>
+                ))}
+                {flags[current.id] && (
+                  <Chip onClick={() => { clearFlag(current.id); setFlagOpenId(null); }}>Remove flag</Chip>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -1,10 +1,11 @@
-import React from 'react';
-import { ArrowRight, Check, Flame } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { ArrowRight, Check, Flame, Pin } from 'lucide-react';
 import { GAMES, SECTIONS } from '../games/registry';
 import { gameEntry } from '../lib/gameStats';
 import { localDateKey, saturdayKey } from '../lib/dates';
 import { getStored } from '../lib/storage';
 import { unfinishedRounds } from '../lib/unfinished';
+import { prefetchDailyBundle } from '../lib/prefetch';
 import GameIcon from './ui/GameIcon';
 import { dailyDoneToday } from '../lib/dailyDone';
 
@@ -17,7 +18,11 @@ const TODAY_TABS = ['daily', 'weekly', 'one-word', 'connections', 'clue-ladder',
  * `recordFormat` in games/registry.js. On a phone a card is one row: the
  * record if there is one, the blurb if not (index.css, "Hub on a phone").
  */
-export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weeklyScores }) {
+export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weeklyScores, pinned = [], onTogglePin }) {
+  useEffect(() => {
+    prefetchDailyBundle();
+  }, []);
+
   const ctx = { quizStats, vaultDue, weeklyScore: weeklyScores?.[saturdayKey()], gameStats };
   // Today's rounds, NYT style: every game with a round that is the same for
   // everyone, ticked once finished (lib/dailyDone.js). The Saturday paper
@@ -31,6 +36,9 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   const unfinished = unfinishedRounds((name) => getStored(name, null), { today: localDateKey(), now: Date.now() })
     .map((u) => ({ ...u, game: GAMES.find((g) => g.tab === u.tab) }))
     .filter((u) => u.game);
+
+  const pinnedSet = new Set(pinned);
+  const pinnedGames = pinned.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean);
 
   return (
     <div className="game-hub">
@@ -52,6 +60,22 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
               </button>
               );
             })}
+          </div>
+        </section>
+      )}
+      {pinnedGames.length > 0 && (
+        <section className="today-row" aria-labelledby="pinned-title">
+          <div className="today-head">
+            <h2 id="pinned-title">Pinned</h2>
+            <p>{pinnedGames.length} favourite{pinnedGames.length === 1 ? '' : 's'}</p>
+          </div>
+          <div className="today-chips">
+            {pinnedGames.map((g) => (
+              <button key={g.id} type="button" className="today-chip" onClick={() => onOpen(g.tab)}>
+                <GameIcon id={g.id} size={18} />
+                <span>{g.title}</span>
+              </button>
+            ))}
           </div>
         </section>
       )}
@@ -84,13 +108,29 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
           <div className="hub-grid">
             {GAMES.filter((g) => g.section === s.id).map((g) => {
               const record = g.recordFormat(gameEntry(gameStats, g.id), ctx);
+              const isPinned = pinnedSet.has(g.id);
               return (
-                <button key={g.id} className="hub-card" data-played={record ? 'true' : undefined} onClick={() => onOpen(g.tab)}>
-                  <span className="hub-icon"><GameIcon id={g.id} size={24} /></span>
-                  <span className="hub-title">{g.title}</span>
-                  <span className="hub-blurb">{g.blurb}</span>
-                  {record && <span className="hub-record">{record}</span>}
-                </button>
+                <div key={g.id} className="hub-card-wrap">
+                  <button className="hub-card" data-played={record ? 'true' : undefined} onClick={() => onOpen(g.tab)}>
+                    <span className="hub-icon"><GameIcon id={g.id} size={24} /></span>
+                    <span className="hub-title">{g.title}</span>
+                    <span className="hub-blurb">{g.blurb}</span>
+                    {record && <span className="hub-record">{record}</span>}
+                  </button>
+                  {onTogglePin && (
+                    <button
+                      type="button"
+                      className="hub-pin"
+                      data-pinned={isPinned || undefined}
+                      aria-pressed={isPinned}
+                      aria-label={isPinned ? `Unpin ${g.title}` : `Pin ${g.title}`}
+                      title={isPinned ? 'Unpin from top' : 'Pin to top'}
+                      onClick={() => onTogglePin(g.id)}
+                    >
+                      <Pin size={14} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               );
             })}
           </div>

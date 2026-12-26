@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import GameHub from './components/GameHub';
 import RouteFallback from './components/RouteFallback';
 import { recordRound, recordItems } from './lib/gameStats';
 import { recordTime, coerceTimes } from './lib/gameTimes';
+import { recordActivity, coerceActivity } from './lib/activity';
 import { postResult, flushOutbox } from './lib/boards';
 import { loadLive, saveLive } from './lib/persist';
 import { GAMES } from './games/registry';
@@ -97,14 +98,14 @@ const EMPTY_STATS = {
   difficultyStats: {}
 };
 
-const DEFAULT_SETUP = { count: 25, categories: 'all', difficulty: 'all' };
+const DEFAULT_SETUP = { count: 25, categories: 'all', difficulty: 'all', unseenOnly: false, aussieOnly: false, suddenDeath: false };
 
-const saveQuiz = (name, q) => saveLive(`quiz_${name}`, q ? { ids: q.questions.map((x) => x.id), seed: q.seed } : null);
+const saveQuiz = (name, q) => saveLive(`quiz_${name}`, q ? { ids: q.questions.map((x) => x.id), seed: q.seed, ...(q.suddenDeath ? { suddenDeath: true } : {}) } : null);
 const restoreQuiz = (name, builder) => {
   const s = loadLive(`quiz_${name}`);
   if (!s?.ids?.length) return null;
   const built = builder.buildChallengeQuiz(s.ids, s.seed);
-  return built.questions.length ? built : null;
+  return built.questions.length ? { ...built, suddenDeath: Boolean(s.suddenDeath) } : null;
 };
 
 // The old GitHub Pages copy is served from /know-it-all/, not a domain root,
@@ -157,6 +158,12 @@ export default function App() {
   const [gameStats, setGameStats] = useState(() => getStored('games', {}, isObject));
   // Best timed result per game (src/lib/gameTimes.js), kept apart from game stats.
   const [gameTimes, setGameTimes] = useState(() => coerceTimes(getStored('game_times', {}, isObject)));
+  // Daily cross-game activity log (src/lib/activity.js) and pinned hub games.
+  const [activity, setActivity] = useState(() => coerceActivity(getStored('activity', {}, isObject)));
+  const [pinned, setPinned] = useState(() => getStored('pinned', [], isArray).filter((id) => typeof id === 'string'));
+  const togglePin = useCallback((id) => {
+    setPinned((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }, []);
   // Multiple choice (easier) or reveal-and-self-mark (harder), shared across
   // games so the choice follows you from flags to capitals.
   const [answerMode, setAnswerMode] = useState(() =>
@@ -282,6 +289,8 @@ export default function App() {
   useEffect(() => setStored('setup', setup), [setup]);
   useEffect(() => setStored('games', gameStats), [gameStats]);
   useEffect(() => setStored('game_times', gameTimes), [gameTimes]);
+  useEffect(() => setStored('activity', activity), [activity]);
+  useEffect(() => setStored('pinned', pinned), [pinned]);
   useEffect(() => setStored('answerMode', answerMode), [answerMode]);
 
   // Rounds left part-way through, keyed by game id, so switching tabs or
@@ -316,6 +325,7 @@ export default function App() {
     const { time, ...rest } = result;
     const date = localDateKey();
     setGameStats((prev) => recordRound(prev, gameId, { ...rest, date, newPlay: !resumed }));
+    if (!resumed) setActivity((prev) => recordActivity(prev, date));
     // Timed games pass `time` (src/lib/roundClock.js finishClock). After the
     // replay check above, so replaying a daily round cannot post a better time.
     // `time.board` names the settings it was played on (a Scramble mode and
@@ -352,10 +362,10 @@ export default function App() {
       setSetup(merged);
       const builder = await bank();
       if (!builder) return;
-      setQuiz(builder.buildQuiz({ ...merged, recentIds, seed: Date.now() }));
+      setQuiz(builder.buildQuiz({ ...merged, recentIds, seen, seed: Date.now() }));
       setActiveTab('quiz');
     },
-    [setup, recentIds, setActiveTab, bank]
+    [setup, recentIds, seen, setActiveTab, bank]
   );
 
   /**
@@ -424,6 +434,7 @@ export default function App() {
     setRecentIds((prev) => [...questionIds, ...prev.filter((id) => !questionIds.includes(id))].slice(0, RECENT_MEMORY));
     setSeen((prev) => addSeen(prev, questionIds));
     if (day && !firstFinish('daily', day)) return;
+    setActivity((prev) => recordActivity(prev, localDateKey()));
 
     setStats((prev) => {
       const today = localDateKey();
@@ -488,6 +499,7 @@ export default function App() {
     ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100)
     : 0;
   const summary = vaultSummary(vault);
+  const vaultIds = useMemo(() => new Set(vault.map((e) => e.id)), [vault]);
   const statsWithAccuracy = { ...stats, overallAccuracy };
 
   // Props shared by the games.
@@ -507,6 +519,8 @@ export default function App() {
         quizStats={stats}
         vaultDue={summary.due}
         weeklyScores={weeklyScores}
+        pinned={pinned}
+        onTogglePin={togglePin}
       />
     ),
     flags: () => countryQuiz('flags'),
@@ -538,12 +552,15 @@ export default function App() {
     quiz: () =>
       quiz ? (
         <>
-          <QuizSetup setup={setup} onStart={startQuiz} bankStats={BANK_STATS} />
+          <QuizSetup setup={setup} onStart={startQuiz} bankStats={BANK_STATS} categoryStats={stats.categoryStats} />
           <QuizSimulator
             key={`quiz-${quiz.seed}`}
             saveAs="quiz"
             questions={quiz.questions}
             seed={quiz.seed}
+            suddenDeath={Boolean(quiz.suddenDeath)}
+            vaultIds={vaultIds}
+            onSaveToVault={handleMissed}
             onComplete={handleComplete}
             onMissed={handleMissed}
             onCorrect={handleCorrect}
@@ -560,6 +577,8 @@ export default function App() {
         onComplete={handleComplete}
         onMissed={handleMissed}
         onCorrect={handleCorrect}
+        vaultIds={vaultIds}
+        onSaveToVault={handleMissed}
       />
     ),
     daily: () =>
@@ -574,6 +593,8 @@ export default function App() {
           questions={dailyQuiz.questions}
           seed={dailyQuiz.seed}
           roundDate={dailyQuiz.date}
+          vaultIds={vaultIds}
+          onSaveToVault={handleMissed}
           onComplete={(result) => handleComplete(result, { countsForStreak: dailyQuiz.date === localDateKey(), day: dailyQuiz.date })}
           title="Daily Five"
           subtitle={
@@ -648,6 +669,11 @@ export default function App() {
         vaultSummary={summary}
         seenCount={Math.min(countSeen(seen), BANK_STATS.total)}
         totalBank={BANK_STATS.total}
+        gameStats={gameStats}
+        gameTimes={gameTimes}
+        weeklyScores={weeklyScores}
+        activity={activity}
+        onOpenGame={setActiveTab}
         profile={{ stats, vault, recentIds, seen, games: gameStats }}
         onImport={applyImported}
       />

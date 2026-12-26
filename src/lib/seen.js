@@ -45,6 +45,15 @@ export function addSeen(seen, ids) {
   return out;
 }
 
+/** Is `id` marked in `seen`? */
+export function hasSeen(seen, id) {
+  const m = ID.exec(id);
+  if (!m) return false;
+  const n = Number(m[2]);
+  const bytes = decode(own(seen, m[1]));
+  return (n >> 3) < bytes.length && Boolean(bytes[n >> 3] & (1 << (n & 7)));
+}
+
 /** How many questions are marked. */
 export function countSeen(seen) {
   let n = 0;

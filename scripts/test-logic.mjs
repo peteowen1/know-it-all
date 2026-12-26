@@ -22,7 +22,8 @@ import { localDateKey, previousDateKey, addDaysToKey, daysBetween, saturdayKey }
 import { countryPool, pickDistractors, buildGeoRound, nextChallenger, formatPopulation, countryInText } from '../src/games/geo/geoPool.js';
 import { recordItems, recordRound, itemWeights, weakestItems, mergeGameStats, coerceGameStats } from '../src/lib/gameStats.js';
 import { makeRng } from '../src/lib/rng.js';
-import { addSeen, countSeen, mergeSeen, coerceSeen } from '../src/lib/seen.js';
+import { addSeen, countSeen, hasSeen, mergeSeen, coerceSeen } from '../src/lib/seen.js';
+import { recordActivity, mergeActivity, coerceActivity, buildHeatmapDays } from '../src/lib/activity.js';
 import { rowMatches } from '../src/games/lists/listMatch.js';
 import { buildRound, sameYear, scoreOrder } from '../src/games/timeline/timelineLogic.js';
 import { buildYearRounds, yearPoints, roundPoints, earnsRetry, guessedYearFact } from '../src/games/nameyear/nameYearLogic.js';
@@ -2038,6 +2039,38 @@ test('dated facts: the list in the repo has no faults', () => {
   for (const k of Object.keys(checks)) if (k.startsWith('flashcards:')) ids.add(k);
   assert.deepEqual(reviewChecks(checks, '2026-12-13', ids).faults, []);
   assert.ok(Object.keys(checks).length > 0);
+});
+
+test('seen: hasSeen reports marked ids in O(1)', () => {
+  const s = addSeen({}, ['art_10', 'sci_138']);
+  assert.equal(hasSeen(s, 'art_10'), true);
+  assert.equal(hasSeen(s, 'sci_138'), true);
+  assert.equal(hasSeen(s, 'art_11'), false);
+  assert.equal(hasSeen(s, 'not_an_id'), false);
+});
+
+test('activity: record, coerce, merge and heatmap grid', () => {
+  let log = recordActivity({}, '2026-12-26');
+  log = recordActivity(log, '2026-12-26');
+  log = recordActivity(log, '2026-12-25');
+  assert.equal(log['2026-12-26'], 2);
+  assert.equal(log['2026-12-25'], 1);
+  assert.deepEqual(coerceActivity({ '2026-12-26': 3, bad: 5, '2026-12-25': 0 }), { '2026-12-26': 3 });
+  const merged = mergeActivity({ '2026-12-26': 2, '2026-12-24': 1 }, { '2026-12-26': 5, '2026-12-25': 3 });
+  assert.deepEqual(merged, { '2026-12-24': 1, '2026-12-25': 3, '2026-12-26': 5 });
+  const grid = buildHeatmapDays(merged, 12, '2026-12-26');
+  assert.equal(grid.length, 84);
+  assert.equal(grid.at(-1).date, '2026-12-26');
+  assert.equal(grid.at(-1).level, 3);
+});
+
+test('lists: curated lists ship with monarchs, NZ PMs, AU Governors-General and UN SGs', () => {
+  for (const key of ['ukMonarch', 'nzPM', 'auGG', 'unSG']) {
+    assert.ok(LISTS[key]?.terms?.length >= 9, `missing or short ${key}`);
+  }
+  assert.equal(LISTS.ukMonarch.terms.at(-1).name, 'Charles III');
+  assert.equal(LISTS.nzPM.terms.at(-1).name, 'Christopher Luxon');
+  assert.equal(LISTS.auGG.terms.at(-1).name, 'Sam Mostyn');
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

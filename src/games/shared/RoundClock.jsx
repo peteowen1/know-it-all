@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
 import { activeMs, formatClock } from '../../lib/roundClock';
+import { usePrefs } from '../../lib/prefs';
 import BoardPanel from '../../components/BoardPanel';
 
 /**
@@ -8,14 +9,15 @@ import BoardPanel from '../../components/BoardPanel';
  * pill re-renders each second, not the game.
  */
 export function ClockPill({ clock }) {
+  const { hideClocks } = usePrefs();
   const [, tick] = useState(0);
   const runningNow = clock?.runningSince != null;
   useEffect(() => {
-    if (!runningNow) return undefined;
+    if (!runningNow || hideClocks) return undefined;
     const t = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(t);
-  }, [runningNow]);
-  if (!clock) return null;
+  }, [runningNow, hideClocks]);
+  if (!clock || hideClocks) return null;
   return (
     <span className="round-clock" title="Time so far (pauses while you are away from the page)">
       <Clock size={14} aria-hidden="true" />

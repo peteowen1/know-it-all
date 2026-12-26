@@ -21,7 +21,7 @@ const prettyShort = (key) =>
  * stay playable; your first score on each is kept (replays do not overwrite
  * it, the same as doing the real quiz twice).
  */
-export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed, onCorrect }) {
+export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed, onCorrect, vaultIds, onSaveToVault }) {
   const thisWeek = saturdayKey();
   const weeks = useMemo(
     () => Array.from({ length: PAST_WEEKS + 1 }, (_, i) => addDaysToKey(thisWeek, -7 * i)),
@@ -58,6 +58,8 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
         }}
         onMissed={counts ? onMissed : undefined}
         onCorrect={counts ? onCorrect : undefined}
+        vaultIds={vaultIds}
+        onSaveToVault={onSaveToVault}
         onNewQuiz={() => setOpen(null)}
       />
     );

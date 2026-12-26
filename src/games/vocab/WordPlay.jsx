@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import data from '../../data/vocab.json';
 import { buildVocabRounds, isCorrect, explainRound } from './vocabLogic';
@@ -71,6 +71,18 @@ export default function WordPlay({ stats, times = {}, onAnswer, onRoundComplete,
     return [...kept, ...words].slice(-RECENT_KEEP);
   });
   const startTest = () => setTest(newTest(testContext(data), testLength, recent));
+  const checkRef = useRef(null);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Enter' && checkRef.current?.ready) {
+        e.preventDefault();
+        checkRef.current.run();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  checkRef.current = null;
 
   if (test) {
     return (
@@ -209,6 +221,8 @@ export default function WordPlay({ stats, times = {}, onAnswer, onRoundComplete,
       onRoundComplete('vocab', { score: next.filter((x) => x.correct).length, total: rounds.length, answers: [], ...(time ? { time } : {}) });
     }
   }
+
+  checkRef.current = { ready: !done && r.pick > 1 && picked.length === r.pick, run: () => submit(picked) };
 
   return (
     <GameCard data-section="words">
