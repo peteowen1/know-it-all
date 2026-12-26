@@ -9,6 +9,7 @@ import sports from './questions/sports.json';
 import popCulture from './questions/popCulture.json';
 import foodDrink from './questions/foodDrink.json';
 import worldLeaders from './questions/worldLeaders.json';
+import { getThemeQuestion } from './weeklyThemes.js';
 
 // Source of truth is the JSON, one file per category. Questions store the
 // correct answer as a STRING plus three distractors — never an index. The old
@@ -40,5 +41,5 @@ export const QUESTIONS_BY_CATEGORY = Object.fromEntries(
 );
 
 export function getQuestion(id) {
-  return QUESTIONS_BY_ID.get(id);
+  return QUESTIONS_BY_ID.get(id) || getThemeQuestion(id);
 }

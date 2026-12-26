@@ -279,6 +279,22 @@
 .fbf-dot { width: 12px; height: 12px; border-radius: var(--r-pill); background: var(--line-strong); }
 .fbf-dot[data-on='true'] { background: var(--accent); }
 .fbf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+.fbf-guess-grid { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: var(--s-2) 0 var(--s-3); }
+.fbf-guess-row { display: flex; gap: 5px; }
+.fbf-guess-pip { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+.fbf-guess-pip[data-level='1'] { background: var(--level-1); }
+.fbf-guess-pip[data-level='2'] { background: var(--level-2); }
+.fbf-guess-pip[data-level='3'] { background: var(--level-3); }
+.fbf-guess-pip[data-level='4'] { background: var(--level-4); }
+@keyframes fbf-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+.fbf-tile.fbf-shake { animation: fbf-shake 0.36s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .fbf-tile.fbf-shake { animation: none; }
+}
 
 /* --------------------------------------------------------------- timeline */
 .tl-list { list-style: none; display: flex; flex-direction: column; gap: var(--s-2); width: 100%; margin: 0 auto; }

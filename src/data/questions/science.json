@@ -6872,5 +6872,215 @@
     ],
     "explanation": "Tallness is dominant, so the short trait vanishes in the first generation but returns in about one plant in four. This pattern was the key observation behind Mendel's idea of dominant and recessive factors.",
     "hook": "Three tall for every short: the recessive hides, then returns."
+  },
+  {
+    "id": "sci_501",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which planet in our Solar System rotates so slowly on its axis that a single sidereal day there lasts longer than its entire year?",
+    "answer": "Venus",
+    "distractors": [
+      "Mercury",
+      "Mars",
+      "Uranus"
+    ],
+    "explanation": "Venus takes 243 Earth days to spin once backwards, while completing an orbit around the Sun in just 225 Earth days.",
+    "hook": "On Venus, a day lasts longer than a year."
+  },
+  {
+    "id": "sci_502",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which two metallic elements are the only ones on the periodic table that are NOT silvery-grey in pure solid form?",
+    "answer": "Gold and copper",
+    "distractors": [
+      "Gold and bronze",
+      "Copper and brass",
+      "Silver and iron"
+    ],
+    "explanation": "Relativistic effects on electron energy levels shift the light wavelengths absorbed by gold and copper, giving them their warm yellow and reddish hues.",
+    "hook": "Bronze and brass are alloys — only gold and copper are non-silver pure metals."
+  },
+  {
+    "id": "sci_503",
+    "category": "science",
+    "difficulty": "easy",
+    "question": "Which clever marine cephalopod has three hearts, blue copper-based blood, and roughly two-thirds of its neurons distributed inside its eight arms?",
+    "answer": "Octopus",
+    "distractors": [
+      "Nautilus",
+      "Seahorse",
+      "Horseshoe crab"
+    ],
+    "explanation": "Two branchial hearts pump blood through the gills while a third systemic heart circulates it to the body — pausing briefly whenever the octopus swims.",
+    "hook": "Three hearts, blue blood, brains in its arms: the octopus."
+  },
+  {
+    "id": "sci_504",
+    "category": "science",
+    "difficulty": "hard",
+    "question": "At what exact temperature do the Celsius and Fahrenheit scales read the exact same numerical value?",
+    "answer": "Minus 40 degrees",
+    "distractors": [
+      "Minus 32 degrees",
+      "Minus 18 degrees",
+      "Zero degrees"
+    ],
+    "explanation": "Plug -40 into (C x 9/5) + 32 and you get -72 + 32 = -40 — the unique crossover point of the two scales.",
+    "hook": "Minus forty is where Celsius and Fahrenheit meet."
+  },
+  {
+    "id": "sci_505",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which everyday kitchen fruit is botanically classified as a berry, whereas strawberries and raspberries are not?",
+    "answer": "Banana",
+    "distractors": [
+      "Blackberry",
+      "Mulberry",
+      "Cherry"
+    ],
+    "explanation": "Botanical berries develop from a single flower ovary with seeds embedded in the flesh — meaning bananas, tomatoes and avocados all qualify.",
+    "hook": "Botanically, bananas are berries and strawberries are not."
+  },
+  {
+    "id": "sci_506",
+    "category": "science",
+    "difficulty": "hard",
+    "question": "Which element was discovered in the spectrum of the Sun in 1868 nearly three decades before anyone isolated it on Earth?",
+    "answer": "Helium",
+    "distractors": [
+      "Neon",
+      "Argon",
+      "Hydrogen"
+    ],
+    "explanation": "Norman Lockyer named the mystery yellow spectral line after Helios, the Greek Sun god, before William Ramsay extracted it from uranium ore in 1895.",
+    "hook": "Helium was spotted in the Sun (Helios) 27 years before Earth."
+  },
+  {
+    "id": "sci_507",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which mammal is the only one capable of true sustained flapping flight, rather than gliding?",
+    "answer": "Bat",
+    "distractors": [
+      "Sugar glider",
+      "Colugo",
+      "Flying squirrel"
+    ],
+    "explanation": "Bat wings are actually stretched membranes supported by dramatically elongated finger bones — hence their order name Chiroptera (\"hand-wing\").",
+    "hook": "Bats fly with elongated hands; gliders only glide."
+  },
+  {
+    "id": "sci_508",
+    "category": "science",
+    "difficulty": "hard",
+    "question": "Which Australian mammal produces cube-shaped droppings — the only known species on Earth to do so?",
+    "answer": "Wombat",
+    "distractors": [
+      "Quokka",
+      "Tasmanian devil",
+      "Koala"
+    ],
+    "explanation": "Varying stiffness along the walls of a wombat's intestine moulds dry pellets into tidy cubes that won't roll off rocks used as territory markers.",
+    "hook": "Wombats stack cube-shaped poo on rocks to mark turf."
+  },
+  {
+    "id": "sci_509",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Roughly how long does sunlight take to travel the 150 million kilometres from the Sun's surface to Earth?",
+    "answer": "Eight minutes",
+    "distractors": [
+      "Eight seconds",
+      "Eighty minutes",
+      "Two hours"
+    ],
+    "explanation": "At 299,792 kilometres per second, light covers one astronomical unit in about 8 minutes and 20 seconds — meaning we always see the Sun slightly in the past.",
+    "hook": "Sunlight takes about 8 minutes 20 seconds to reach Earth."
+  },
+  {
+    "id": "sci_510",
+    "category": "science",
+    "difficulty": "hard",
+    "question": "Which counter-intuitive physical effect describes the observation that, under certain conditions, hot water can freeze faster than cold water?",
+    "answer": "Mpemba effect",
+    "distractors": [
+      "Leidenfrost effect",
+      "Doppler effect",
+      "Venturi effect"
+    ],
+    "explanation": "Named after Tanzanian schoolboy Erasto Mpemba, who noticed in 1963 that his hot ice-cream mix froze quicker than his classmates' cool mix.",
+    "hook": "Tanzanian student Erasto Mpemba rediscovered hot water freezing faster."
+  },
+  {
+    "id": "sci_511",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which common household spice is actually the dried red stigma hand-plucked from a purple autumn crocus flower?",
+    "answer": "Saffron",
+    "distractors": [
+      "Paprika",
+      "Turmeric",
+      "Sumac"
+    ],
+    "explanation": "It takes roughly 150,000 crocus blossoms to harvest a single kilogram of saffron threads, making it the world's priciest spice by weight.",
+    "hook": "Three tiny crimson threads per crocus: saffron."
+  },
+  {
+    "id": "sci_512",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which blood type is known as the \"universal donor\" for red blood cell transfusions because its cells carry neither A, B nor Rh antigens?",
+    "answer": "O negative",
+    "distractors": [
+      "AB positive",
+      "O positive",
+      "A negative"
+    ],
+    "explanation": "Conversely, AB positive is the universal red-cell recipient because its immune system recognises all three antigens.",
+    "hook": "O negative gives to everyone; AB positive receives from everyone."
+  },
+  {
+    "id": "sci_513",
+    "category": "science",
+    "difficulty": "hard",
+    "question": "Which tough microscopic \"water bear\" can survive boiling heat, the vacuum of outer space, and decades of complete dehydration?",
+    "answer": "Tardigrade",
+    "distractors": [
+      "Rotifer",
+      "Nematode",
+      "Planarian"
+    ],
+    "explanation": "When conditions turn hostile, tardigrades curl into a glassy dry \"tun\" state and pause their metabolism until water returns.",
+    "hook": "Eight-legged microscopic water bears are tardigrades."
+  },
+  {
+    "id": "sci_514",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "Which noble gas is the third most abundant gas in Earth's dry atmosphere, after nitrogen and oxygen — beating carbon dioxide by more than twenty to one?",
+    "answer": "Argon",
+    "distractors": [
+      "Neon",
+      "Helium",
+      "Methane"
+    ],
+    "explanation": "Making up nearly 1 percent of the air you breathe, argon accumulates over billions of years from the radioactive decay of potassium-40 in Earth's crust.",
+    "hook": "Nitrogen 78%, oxygen 21%, argon nearly 1%."
+  },
+  {
+    "id": "sci_515",
+    "category": "science",
+    "difficulty": "medium",
+    "question": "What is the name of the tiny bone in the human middle ear — shaped like a horse rider's footrest — that is the smallest bone in the body?",
+    "answer": "Stapes",
+    "distractors": [
+      "Incus",
+      "Malleus",
+      "Hyoid"
+    ],
+    "explanation": "Measuring barely 3 millimetres across, the stapes (stirrup) works with the malleus (hammer) and incus (anvil) to transmit sound vibrations to the inner ear.",
+    "hook": "The stirrup-shaped stapes is the body's tiniest bone."
   }
 ]

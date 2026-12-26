@@ -6816,5 +6816,215 @@
     ],
     "explanation": "A word that carries two opposite meanings is a contronym, also called a Janus word. A horse that bolts runs away, while a door that is bolted is firmly shut.",
     "hook": "Bolt the door, or bolt out the door."
+  },
+  {
+    "id": "lang_501",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "What is the quirky linguistic term for a word like \"cleave\", \"sanction\" or \"dust\" that can act as its own exact opposite?",
+    "answer": "Contronym",
+    "distractors": [
+      "Homophone",
+      "Oxymoron",
+      "Portmanteau"
+    ],
+    "explanation": "Also called an auto-antonym or Janus word — \"dust\" can mean removing fine particles from a shelf or sprinkling sugar onto a cake.",
+    "hook": "A word that means its own opposite is a contronym."
+  },
+  {
+    "id": "lang_502",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which everyday word for a frightening dream takes its second syllable not from a female horse, but from an Old English goblin thought to sit on sleepers' chests?",
+    "answer": "Nightmare",
+    "distractors": [
+      "Daydream",
+      "Bugbear",
+      "Hobgoblin"
+    ],
+    "explanation": "Old English \"mare\" (cognate with German \"Mahr\") referred to a nocturnal spirit that brought suffocating bad dreams.",
+    "hook": "The \"mare\" in nightmare was a chest-sitting spirit, not a horse."
+  },
+  {
+    "id": "lang_503",
+    "category": "language",
+    "difficulty": "easy",
+    "question": "Which sentence using every letter of the alphabet — such as \"The quick brown fox jumps over the lazy dog\" — is known by what Greek-derived term?",
+    "answer": "Pangram",
+    "distractors": [
+      "Anagram",
+      "Epigram",
+      "Monogram"
+    ],
+    "explanation": "From Greek \"pan\" (all) and \"gramma\" (letter), pangrams have tested typewriters and computer fonts since the 1880s.",
+    "hook": "All 26 letters in one line = pangram."
+  },
+  {
+    "id": "lang_504",
+    "category": "language",
+    "difficulty": "hard",
+    "question": "Which everyday word for regular pay derives from the Latin \"salarium\", originally linked to Roman soldiers' salt allowance?",
+    "answer": "Salary",
+    "distractors": [
+      "Stipend",
+      "Bonus",
+      "Retainer"
+    ],
+    "explanation": "Pliny the Elder wrote that Roman soldiers were once paid in or given an allowance for salt, which also gave us the phrase \"worth one's salt\".",
+    "hook": "Latin \"sal\" (salt) gave English \"salary\"."
+  },
+  {
+    "id": "lang_505",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which common word for a disastrous mess comes from the Italian for a wine bottle — supposedly because Venetian glassblowers turned botched pieces into ordinary flasks?",
+    "answer": "Fiasco",
+    "distractors": [
+      "Debacle",
+      "Farce",
+      "Brouhaha"
+    ],
+    "explanation": "In 19th-century Italian theatre slang, \"far fiasco\" (\"to make a flask\") meant a performance had flopped completely.",
+    "hook": "Italian for a straw-wrapped flask gave English \"fiasco\"."
+  },
+  {
+    "id": "lang_506",
+    "category": "language",
+    "difficulty": "hard",
+    "question": "What is the name of the tiny dot sitting on top of a lowercase letter \"i\" or \"j\"?",
+    "answer": "Tittle",
+    "distractors": [
+      "Serif",
+      "Cedilla",
+      "Ampersand"
+    ],
+    "explanation": "It survives in the idiom \"to a jot and tittle\", meaning down to the tiniest detail.",
+    "hook": "Dot your i's: that tiny dot is a tittle."
+  },
+  {
+    "id": "lang_507",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which word for a person who talks during their sleep combines the Latin roots for sleep and speaking?",
+    "answer": "Somniloquist",
+    "distractors": [
+      "Somnambulist",
+      "Ventriloquist",
+      "Soliloquist"
+    ],
+    "explanation": "Meanwhile, a somnambulist walks in their sleep (\"ambulare\" = to walk) and a ventriloquist throws their voice.",
+    "hook": "Somni (sleep) + loqui (speak) = somniloquist."
+  },
+  {
+    "id": "lang_508",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which punctuation mark combining a question mark and an exclamation point was invented by a New York ad executive in 1962 to capture \"What?!\"?",
+    "answer": "Interrobang",
+    "distractors": [
+      "Semicolon",
+      "Pilcrow",
+      "Octothorpe"
+    ],
+    "explanation": "Martin Speckter coined the name from \"interrogatio\" (rhetorical question) and printers' slang \"bang\" for an exclamation mark.",
+    "hook": "Question + bang (!?) = interrobang."
+  },
+  {
+    "id": "lang_509",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which everyday English expression for an awkward social blunder literally translates from French as \"false step\"?",
+    "answer": "Faux pas",
+    "distractors": [
+      "Bon mot",
+      "Carte blanche",
+      "Coup de grace"
+    ],
+    "explanation": "Originally describing a literal stumble in dance or riding, \"faux pas\" shifted in the 17th century to mean breaching etiquette.",
+    "hook": "French for \"false step\": faux pas."
+  },
+  {
+    "id": "lang_510",
+    "category": "language",
+    "difficulty": "hard",
+    "question": "What is the unusual term for a word like \"kempt\", \"gruntled\" or \"ruth\" that barely exists anymore except inside its negative twin (\"unkempt\", \"disgruntled\", \"ruthless\")?",
+    "answer": "Unpaired word",
+    "distractors": [
+      "Portmanteau",
+      "Neologism",
+      "Loanword"
+    ],
+    "explanation": "Linguists also call them \"orphaned positives\": \"ruth\" once meant pity, and \"whelmed\" meant engulfed.",
+    "hook": "Lost positive twins like \"gruntled\" are unpaired words."
+  },
+  {
+    "id": "lang_511",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which English word meaning \"a noisy uproar\" was coined by John Milton in Paradise Lost as the name of the capital city of Hell?",
+    "answer": "Pandemonium",
+    "distractors": [
+      "Cacophony",
+      "Bedlam",
+      "Mayhem"
+    ],
+    "explanation": "Milton stitched together Greek \"pan\" (all) and \"daimon\" (demon) to build a palace for all the fallen angels.",
+    "hook": "Milton invented \"Pandemonium\" as Hell's capital."
+  },
+  {
+    "id": "lang_512",
+    "category": "language",
+    "difficulty": "hard",
+    "question": "Which accidental slip of the tongue — like saying \"you have hissed all my mystery lectures\" — is named after an Oxford don famous for swapping initial consonants?",
+    "answer": "Spoonerism",
+    "distractors": [
+      "Malapropism",
+      "Eggcorn",
+      "Mondegreen"
+    ],
+    "explanation": "Reverend William Archibald Spooner was Warden of New College, Oxford; most of the funniest lines attributed to him were invented by students.",
+    "hook": "Swapping opening sounds is a Spoonerism."
+  },
+  {
+    "id": "lang_513",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "What is the charming term for a misheard song lyric — such as hearing \"excuse me while I kiss this guy\" instead of \"kiss the sky\"?",
+    "answer": "Mondegreen",
+    "distractors": [
+      "Malapropism",
+      "Spoonerism",
+      "Solecism"
+    ],
+    "explanation": "Writer Sylvia Wright coined it in 1954 after confessing she misheard the Scottish ballad line \"laid him on the green\" as \"Lady Mondegreen\".",
+    "hook": "Mishearing \"laid him on the green\" gave us mondegreen."
+  },
+  {
+    "id": "lang_514",
+    "category": "language",
+    "difficulty": "hard",
+    "question": "Which English word for a tiny sparkling trace — as in \"not a ___ of evidence\" — comes from the Latin word for a spark?",
+    "answer": "Scintilla",
+    "distractors": [
+      "Smidgen",
+      "Morsel",
+      "Fragment"
+    ],
+    "explanation": "It shares its fiery Latin root with \"scintillating\", meaning dazzling or sparkling brightly.",
+    "hook": "Latin for a spark gave English \"scintilla\" and \"scintillating\"."
+  },
+  {
+    "id": "lang_515",
+    "category": "language",
+    "difficulty": "medium",
+    "question": "Which word for a person who obsessively checks trivia and rules comes from the Latin for a schoolmaster or tutor?",
+    "answer": "Pedant",
+    "distractors": [
+      "Savant",
+      "Sycophant",
+      "Dilettante"
+    ],
+    "explanation": "Via Italian \"pedante\", it shifted from a neutral teacher to someone who insists on correcting every minor slip.",
+    "hook": "A nitpicking schoolmaster became a pedant."
   }
 ]

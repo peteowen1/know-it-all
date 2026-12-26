@@ -1,21 +1,21 @@
 {
-  "total": 4753,
+  "total": 4900,
   "byCategory": {
-    "aus_history": 438,
-    "geography": 482,
-    "science": 491,
-    "arts_lit": 490,
-    "language": 487,
-    "mythology": 470,
-    "sports": 459,
-    "pop_culture": 474,
-    "food_drink": 473,
-    "world_leaders": 489
+    "aus_history": 452,
+    "geography": 495,
+    "science": 506,
+    "arts_lit": 505,
+    "language": 502,
+    "mythology": 485,
+    "sports": 474,
+    "pop_culture": 489,
+    "food_drink": 488,
+    "world_leaders": 504
   },
   "byDifficulty": {
-    "easy": 1338,
-    "medium": 1902,
-    "hard": 1513
+    "easy": 1342,
+    "medium": 1994,
+    "hard": 1564
   },
   "countryCount": 197
 }

@@ -4,7 +4,7 @@ import { hashString, makeRng, shuffle } from './rng.js';
 import { localDateKey } from './dates.js';
 import { pickWeekly } from './weekly.js';
 import { hasSeen } from './seen.js';
-export { WEEKLY_SHAPE } from './weekly.js';
+export { WEEKLY_SHAPE, themeForWeek } from './weekly.js';
 
 const AUS_RE = /\b(australia|australian|australians|aussie|melbourne|sydney|brisbane|perth|adelaide|canberra|hobart|darwin|tasmania|tasmanian|queensland|victoria|victorian|new south wales|nsw|western australia|south australia|northern territory|act|afl|aflw|nrl|mcg|scg|waca|gabba|anzac|gallipoli|aboriginal|torres strait|dreaming|uluru|outback|vegemite|tim tam|lamington|pavlova|bradman|benaud|warne|cathy freeman|barty|whitlam|hawke|keating|menzies|gillard|howard|albanese|chifley|curtin|barton|deakin|ned kelly|eureka|barossa|margaret river|yarra|billabong|coolibah|kangaroo|koala|wombat|platypus|kookaburra|wallabies|matildas|socceroos|kookaburras|baggy green|brownlow|melbourne cup|caulfield cup|cox plate|sheffield shield|big bash|miles franklin|archibald prize|logie|triple j|aria|working dog|bluey|cold chisel|inxs|midnight oil|paul kelly|tim winton|peter carey|patrick white|oodgeroo|banjo paterson|henry lawson|bushranger)\b/i;
 
@@ -67,6 +67,7 @@ export function buildQuiz({
   unseenOnly = false,
   aussieOnly = false,
   suddenDeath = false,
+  wager = false,
   seed = Date.now()
 } = {}) {
   const rng = makeRng(hashString(String(seed)));
@@ -143,6 +144,7 @@ export function buildQuiz({
   return {
     seed,
     suddenDeath,
+    wager,
     questions: rampByDifficulty(chosen.slice(0, targetCount)).map((q) => materialise(q, seed))
   };
 }
@@ -186,9 +188,9 @@ export function buildChallengeQuiz(ids, seed) {
 
 /** The Saturday paper for a week: see weekly.js for how it is picked. */
 export function buildWeeklyPaper(weekKey) {
-  const { seed, questions } = pickWeekly(QUESTIONS_BY_CATEGORY, weekKey);
+  const { seed, theme, rounds, questions } = pickWeekly(QUESTIONS_BY_CATEGORY, weekKey);
   // The test suite checks two years of papers; this catches a bank edit that
   // leaves some week short between test runs.
   if (questions.length !== 25) console.warn(`Saturday paper for ${weekKey} has ${questions.length} questions, not 25.`);
-  return { seed, weekKey, questions: questions.map((q) => materialise(q, seed)) };
+  return { seed, weekKey, theme, rounds, questions: questions.map((q) => materialise(q, seed)) };
 }

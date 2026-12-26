@@ -1,12 +1,15 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { ArrowRight, Bookmark, Check, X, ChevronDown, Eye, Flag, Scissors, Share2, Lightbulb } from 'lucide-react';
+import {
+  ArrowLeft, ArrowRight, Bookmark, Check, X, ChevronDown, Eye, Flag, Ghost,
+  Mic, Plus, Scissors, Share2, Sparkles, Trash2, Trophy, Lightbulb, Zap
+} from 'lucide-react';
 import { loadLive, saveLive } from '../lib/persist';
 import { shuffle } from '../lib/rng';
 import { CATEGORIES } from '../data/categories';
 import { challengeUrl } from '../lib/transfer';
 import { dailyShare, shareDayOf } from '../lib/share';
 import { localDateKey } from '../lib/dates';
-import { FLAG_REASONS, clearFlag, setFlag, useFlags, usePrefs } from '../lib/prefs';
+import { FLAG_REASONS, clearFlag, setFlag, setPref, useFlags, usePrefs } from '../lib/prefs';
 
 // The rounds everyone gets the same: a result worth sharing.
 const DAILY_SHARE = { daily: dailyShare('Daily five', 'daily'), weekly: dailyShare('Saturday paper', 'weekly') };
@@ -22,6 +25,12 @@ const GRADES = [
   { min: 0, title: 'Warming Up', note: 'Read the explanations. That is where the gains are.' }
 ];
 
+const WAGER_TOKENS = 3;
+const DEFAULT_TEAMS = [
+  { id: 't1', name: 'Team 1' },
+  { id: 't2', name: 'Team 2' }
+];
+
 const gradeFor = (pct) => GRADES.find((g) => pct >= g.min);
 const catName = (id) => CATEGORIES[id]?.name || 'General';
 const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -31,9 +40,6 @@ const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 // Only where the button does not start the same kind of round again.
 const NEW_ROUND_LABEL = { weekly: 'Back to the papers', challenge: 'Start my own round' };
 
-// The per-second clock lives in its own component so a tick re-renders only this
-// pill, not the question card and its options. The latest value is handed up
-// through onTick (kept in a ref by the parent) for saving and for the results.
 function QuizTimer({ initial, onTick, hidden = false }) {
   const [s, setS] = useState(initial);
   useEffect(() => {
@@ -54,13 +60,15 @@ function QuizTimer({ initial, onTick, hidden = false }) {
 
 export default function QuizSimulator({
   questions,
+  rounds = null,
   seed,
-  // The day a Daily five was built for: the Today row ticks that day, never
-  // the day a stale round happens to be on screen.
   roundDate = null,
   title = null,
   subtitle = null,
   suddenDeath = false,
+  wager = false,
+  ghost = null,
+  initialMode = null,
   vaultIds = null,
   onSaveToVault = null,
   onComplete,
@@ -69,20 +77,17 @@ export default function QuizSimulator({
   onNewQuiz,
   saveAs = null,
   saveId = null,
-  // The save slot when it differs from `saveAs`: an earlier day's Daily five
-  // keeps its own, so opening one never wipes today's half-played round.
   saveSlot = saveAs
 }) {
   const prefs = usePrefs();
   const flags = useFlags();
-  // Progress through this exact quiz, saved under one slot per kind of quiz
-  // (`saveAs`: 'quiz', 'daily', 'weekly'...) and tagged with the quiz's seed,
-  // so reopening the app resumes it and a different quiz starts fresh.
+
   const [saved] = useState(() => {
     if (!saveSlot) return null;
     const s = loadLive(`sim_${saveSlot}`);
     return s && s.id === String(saveId ?? seed) && s.count === questions.length ? s : null;
   });
+
   const [index, setIndex] = useState(saved?.index ?? 0);
   const [selected, setSelected] = useState(saved?.selected ?? null);
   const [answered, setAnswered] = useState(saved?.answered ?? false);
@@ -90,17 +95,27 @@ export default function QuizSimulator({
   const [score, setScore] = useState(saved?.score ?? 0);
   const [finished, setFinished] = useState(saved?.finished ?? false);
 
-  const [mode, setMode] = useState(saved?.mode ?? prefs.defaultQuizMode);
+  const allowHost = !ghost && !suddenDeath && !wager;
+  const startingMode = saved?.mode ?? (initialMode === 'host' && allowHost ? 'host' : prefs.defaultQuizMode);
+  const [mode, setMode] = useState(startingMode);
   const [revealed, setRevealed] = useState(saved?.revealed ?? false);
   const [eliminated, setEliminated] = useState(saved?.eliminated ?? []);
   const [usedFiftyFifty, setUsedFiftyFifty] = useState(saved?.usedFiftyFifty ?? false);
   const [flagOpenId, setFlagOpenId] = useState(null);
 
+  // Double-or-nothing confidence tokens.
+  const [tokensLeft, setTokensLeft] = useState(saved?.tokensLeft ?? WAGER_TOKENS);
+  const [wagerActive, setWagerActive] = useState(saved?.wagerActive ?? false);
+
+  // Host / Couch mode state (read-aloud scoreboard).
+  const [hostShowOpts, setHostShowOpts] = useState(false);
+  const [teams, setTeams] = useState(saved?.teams ?? DEFAULT_TEAMS);
+  const [hostHits, setHostHits] = useState(saved?.hostHits ?? {}); // { [qIndex]: { [teamId]: true } }
+  const [newTeamName, setNewTeamName] = useState('');
+
   const [reviewFilter, setReviewFilter] = useState('all');
   const [expanded, setExpanded] = useState({});
 
-  // Elapsed time is kept in a ref and ticked by <QuizTimer/>; `seconds` is only
-  // set once, when the round ends, so the results can show it.
   const elapsedRef = useRef(saved?.seconds ?? 0);
   const [seconds, setSeconds] = useState(saved?.seconds ?? 0);
   const onTick = useCallback((s) => {
@@ -108,8 +123,6 @@ export default function QuizSimulator({
   }, []);
   const [shareState, setShareState] = useState(null);
   const [shareUrl, setShareUrl] = useState('');
-  // A quiz restored already finished was reported when it finished; reporting
-  // it again would count it twice in the stats and streak.
   const completedRef = useRef(Boolean(saved?.finished));
   const restoredFinished = Boolean(saved?.finished);
 
@@ -119,27 +132,37 @@ export default function QuizSimulator({
       id: String(saveId ?? seed),
       count: questions.length,
       index, selected, answered, answers, score, finished, mode, revealed, eliminated, usedFiftyFifty,
+      tokensLeft, wagerActive, teams, hostHits,
       seconds: elapsedRef.current
     });
-  }, [saveSlot, saveId, seed, questions.length, index, selected, answered, answers, score, finished, mode, revealed, eliminated, usedFiftyFifty]);
+  }, [
+    saveSlot, saveId, seed, questions.length, index, selected, answered, answers, score,
+    finished, mode, revealed, eliminated, usedFiftyFifty, tokensLeft, wagerActive, teams, hostHits
+  ]);
 
-  // Shares the paper, not the score: the recipient gets the same questions in
-  // the same order with the same option positions, which is the only way two
-  // scores are comparable.
-  //
-  // It must be THIS round's seed. Minting a fresh one here would re-shuffle the
-  // recipient's options, so "the trap answer was C" would not survive the trip,
-  // silently breaking the one thing the feature exists to do.
+  const answerById = useMemo(() => new Map(answers.map((a) => [a.id, a])), [answers]);
+  const playedList = useMemo(
+    () => (suddenDeath && finished ? questions.slice(0, answers.length) : questions),
+    [suddenDeath, finished, questions, answers.length]
+  );
+
+  // Shares the paper AND (once finished in solo mode) your ghost trail so a
+  // friend can race your exact score question-by-question.
   const shareChallenge = async () => {
-    const url = challengeUrl(questions, seed);
+    const ghostPayload =
+      finished && mode !== 'host' && playedList.length > 0
+        ? {
+            name: prefs.ghostName?.trim() || 'Your friend',
+            bits: playedList.map((q) => (answerById.get(q.id)?.isCorrect ? '1' : '0')).join('')
+          }
+        : null;
+    const url = challengeUrl(playedList, seed, ghostPayload);
     setShareUrl(url);
     try {
       await navigator.clipboard.writeText(url);
       setShareState('copied');
       setTimeout(() => setShareState(null), 2500);
     } catch {
-      // Clipboard is blocked without a user gesture in some browsers and over
-      // plain http. Fall back to showing the link rather than failing silently.
       setShareState('failed');
     }
   };
@@ -147,6 +170,12 @@ export default function QuizSimulator({
   const current = questions[index];
 
   const recordAnswer = (question, chosenIndex, isCorrect) => {
+    const doubled = wager && wagerActive;
+    const pts = doubled ? (isCorrect ? 2 : -1) : isCorrect ? 1 : 0;
+    if (doubled) {
+      setTokensLeft((t) => Math.max(0, t - 1));
+      setWagerActive(false);
+    }
     setAnswers((prev) => [
       ...prev,
       {
@@ -155,7 +184,9 @@ export default function QuizSimulator({
         difficulty: question.difficulty,
         chosenIndex,
         correctIndex: question.correctIndex,
-        isCorrect
+        isCorrect,
+        doubled,
+        pts
       }
     ]);
     if (isCorrect) {
@@ -179,8 +210,6 @@ export default function QuizSimulator({
     recordAnswer(current, gotIt ? current.correctIndex : -1, gotIt);
   };
 
-  // A real aid rather than a spoiler: removes two wrong options. The old build
-  // showed the memory hook as a "hint", which usually contains the answer.
   const removeTwoOptions = () => {
     if (usedFiftyFifty || answered) return;
     const wrong = current.options.map((_, i) => i).filter((i) => i !== current.correctIndex);
@@ -200,16 +229,49 @@ export default function QuizSimulator({
       setRevealed(false);
       setEliminated([]);
       setUsedFiftyFifty(false);
+      setWagerActive(false);
+      setHostShowOpts(false);
       return;
     }
     setSeconds(elapsedRef.current);
     setFinished(true);
   };
 
-  // Report once, after the final answer is in state. (The confetti for a perfect
-  // round is fired by GameResults, on demand and not under reduced motion.)
+  const hostPrev = () => {
+    if (index <= 0) return;
+    setFlagOpenId(null);
+    setIndex((i) => i - 1);
+    setRevealed(false);
+    setHostShowOpts(false);
+  };
+
+  const toggleTeamHit = (teamId) => {
+    setHostHits((prev) => {
+      const row = { ...(prev[index] || {}) };
+      if (row[teamId]) delete row[teamId];
+      else row[teamId] = true;
+      return { ...prev, [index]: row };
+    });
+  };
+
+  const addTeam = () => {
+    const clean = newTeamName.trim().slice(0, 20);
+    if (!clean || teams.length >= 6) return;
+    setTeams((prev) => [...prev, { id: `t_${Date.now()}`, name: clean }]);
+    setNewTeamName('');
+  };
+
+  const removeTeam = (id) => {
+    if (teams.length <= 1) return;
+    setTeams((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  const teamScore = (teamId) =>
+    Object.values(hostHits).reduce((n, row) => n + (row?.[teamId] ? 1 : 0), 0);
+
+  // Report solo results once (Host mode never pollutes personal stats/vault).
   useEffect(() => {
-    if (!finished || completedRef.current) return;
+    if (!finished || completedRef.current || mode === 'host') return;
     completedRef.current = true;
     const playedQuestions = suddenDeath ? questions.slice(0, answers.length) : questions;
     onComplete?.({
@@ -218,25 +280,33 @@ export default function QuizSimulator({
       answers,
       questionIds: playedQuestions.map((q) => q.id)
     });
-  }, [finished, score, answers, questions, suddenDeath, onComplete]);
+  }, [finished, mode, score, answers, questions, suddenDeath, onComplete]);
 
-  const answerById = useMemo(() => new Map(answers.map((a) => [a.id, a])), [answers]);
-
-  const playedList = useMemo(
-    () => (suddenDeath && finished ? questions.slice(0, answers.length) : questions),
-    [suddenDeath, finished, questions, answers.length]
+  const wagerPoints = useMemo(
+    () => answers.reduce((sum, a) => sum + (typeof a.pts === 'number' ? a.pts : a.isCorrect ? 1 : 0), 0),
+    [answers]
   );
+
+  // Ghost tally through the questions answered so far.
+  const ghostCountSoFar = useMemo(() => {
+    if (!ghost?.bits?.length) return 0;
+    const upto = Math.min(answers.length, ghost.bits.length);
+    let n = 0;
+    for (let i = 0; i < upto; i++) if (ghost.bits[i]) n++;
+    return n;
+  }, [ghost, answers.length]);
 
   const reviewRows = useMemo(
     () =>
       playedList
         .map((q, i) => ({ q, i, a: answerById.get(q.id) || {} }))
         .filter(({ a }) => {
+          if (mode === 'host') return true;
           if (reviewFilter === 'missed') return a.isCorrect === false;
           if (reviewFilter === 'correct') return a.isCorrect === true;
           return true;
         }),
-    [playedList, answerById, reviewFilter]
+    [playedList, answerById, reviewFilter, mode]
   );
 
   if (!questions?.length) {
@@ -248,7 +318,65 @@ export default function QuizSimulator({
     );
   }
 
-  // ------------------------------------------------------------- results
+  // ------------------------------------------------------------- host results
+  if (finished && mode === 'host') {
+    const ranked = [...teams]
+      .map((t) => ({ ...t, pts: teamScore(t.id) }))
+      .sort((a, b) => b.pts - a.pts);
+    const topScore = ranked[0]?.pts ?? 0;
+    const winners = ranked.filter((t) => t.pts === topScore && topScore > 0);
+    const hero =
+      winners.length === 1
+        ? `${winners[0].name} wins`
+        : winners.length > 1
+          ? `Tie at ${topScore}`
+          : 'Round complete';
+
+    return (
+      <GameResults
+        data-section="weekend"
+        className="quiz-results"
+        eyebrow={`${title ?? 'Hosted round'} · Couch scoreboard`}
+        hero={hero}
+        verdict={
+          topScore > 0
+            ? `${topScore} of ${questions.length}. Hosted rounds do not affect your personal stats.`
+            : `${questions.length} questions read aloud. Hosted rounds do not affect your personal stats.`
+        }
+        celebrate={topScore > 0 && !restoredFinished}
+        onPlayAgain={onNewQuiz}
+        playAgainLabel={NEW_ROUND_LABEL[saveAs] || 'New round'}
+      >
+        <ul className="host-podium">
+          {ranked.map((t, idx) => (
+            <li key={t.id} className="host-podium-row" data-winner={t.pts === topScore && topScore > 0}>
+              <span className="host-rank">
+                {idx === 0 && topScore > 0 ? <Trophy size={16} aria-hidden="true" /> : `#${idx + 1}`}
+              </span>
+              <strong>{t.name}</strong>
+              <span className="host-pts">{t.pts} / {questions.length}</span>
+            </li>
+          ))}
+        </ul>
+
+        <section className="sheet" aria-labelledby="sheet-title">
+          <h3 id="sheet-title" className="sheet-title">Full answer sheet</h3>
+          <ul className="sheet-list">
+            {questions.map((q, i) => (
+              <li key={q.id} className="sheet-item">
+                <div className="host-sheet-row">
+                  <span className="host-sheet-q"><strong>Q{i + 1}.</strong> {q.question}</span>
+                  <Pill variant="correct">{q.answer}</Pill>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </GameResults>
+    );
+  }
+
+  // ------------------------------------------------------------- solo results
   if (finished) {
     const total = playedList.length;
     const pct = total ? Math.round((score / total) * 100) : 0;
@@ -271,45 +399,100 @@ export default function QuizSimulator({
       .slice(0, 3)
       .map(([key, v]) => ({ key, seen: v.total, correct: v.correct }));
 
+    const roundBreakdown = rounds
+      ? rounds.map((r) => {
+          const slice = playedList.slice(r.start, r.start + r.count);
+          const hits = slice.map((q) => answerById.get(q.id)?.isCorrect === true);
+          const right = hits.filter(Boolean).length;
+          const displayLabel = r.kind === 'mystery' && r.revealTitle ? `Mystery: ${r.revealTitle}` : r.label;
+          return { ...r, displayLabel, hits, right, total: slice.length };
+        })
+      : null;
+
+    const shareRows = roundBreakdown
+      ? roundBreakdown.map(
+          (r) =>
+            `R${r.number} ${r.hits.map((ok) => (ok ? '🟩' : '🟥')).join('')} ${r.right}/${r.total}${r.kind !== 'standard' ? ' ★' : ''}`
+        )
+      : undefined;
+
     const allExpanded = Object.keys(expanded).length === total && Object.values(expanded).every(Boolean);
     const today = shareDayOf(saveAs === 'daily' ? roundDate : null);
     const eyebrow = `${title ?? (suddenDeath ? 'Sudden death' : 'Quiz round')}${saveAs === 'weekly' ? '' : ` · ${today}`}`;
+
+    const ghostDiff = ghost ? score - ghost.score : 0;
+    const ghostVerdict = ghost
+      ? ghostDiff > 0
+        ? `You beat ${ghost.name} by ${ghostDiff} (${score}/${total} vs ${ghost.score}/${ghost.total}).`
+        : ghostDiff < 0
+          ? `${ghost.name} edged you by ${Math.abs(ghostDiff)} (${score}/${total} vs ${ghost.score}/${ghost.total}).`
+          : `Dead heat with ${ghost.name} at ${score}/${total}!`
+      : null;
 
     return (
       <GameResults
         data-section="weekend"
         className="quiz-results"
         eyebrow={eyebrow}
-        hero={suddenDeath ? `${score} in a row` : undefined}
+        hero={suddenDeath ? `${score} in a row` : wager ? `${wagerPoints} pts` : undefined}
         score={score}
         total={total}
         verdict={
-          suddenDeath
-            ? score === questions.length
-              ? `Cleared all ${questions.length} without a single miss.`
-              : `Run ended on question ${total}.`
-            : `${grade.title}. ${grade.note}`
+          ghostVerdict
+            ? ghostVerdict
+            : suddenDeath
+              ? score === questions.length
+                ? `Cleared all ${questions.length} without a single miss.`
+                : `Run ended on question ${total}.`
+              : wager
+                ? `${score} of ${total} right (${pct}%) with Double or Nothing active.`
+                : `${grade.title}. ${grade.note}`
         }
-        squares={playedList.map((q) => answerById.get(q.id)?.isCorrect === true)}
-        celebrate={(suddenDeath ? score === questions.length : score === total) && !restoredFinished}
+        squares={roundBreakdown ? undefined : playedList.map((q) => answerById.get(q.id)?.isCorrect === true)}
+        shareRows={shareRows}
+        celebrate={(ghost ? ghostDiff > 0 : suddenDeath ? score === questions.length : score === total) && !restoredFinished}
         onPlayAgain={onNewQuiz}
         playAgainLabel={NEW_ROUND_LABEL[saveAs]}
-        // The Daily five ticks the day it was built for (roundDate); the paper
-        // passes its week, which only labels the share (its tick comes from the
-        // weekly scores).
         share={DAILY_SHARE[saveAs] && { ...DAILY_SHARE[saveAs], date: saveAs === 'daily' ? roundDate : roundDate || localDateKey() }}
         onChangeSettings={shareChallenge}
         settingsLabel={
           shareState === 'copied' ? (
-            <><Check size={18} /> Link copied</>
+            <><Check size={18} /> Ghost link copied</>
+          ) : ghost ? (
+            <><Ghost size={18} /> Send your score back</>
           ) : (
-            <><Share2 size={18} /> Challenge someone</>
+            <><Share2 size={18} /> Beat my score link</>
           )
         }
         mostMissed={
           <MostMissed title="Missed most in" items={missedByCategory} labelOf={catName} />
         }
       >
+        {ghost && (
+          <div className="ghost-summary" data-outcome={ghostDiff > 0 ? 'win' : ghostDiff < 0 ? 'loss' : 'tie'}>
+            <div className="ghost-summary-head">
+              <Ghost size={18} aria-hidden="true" />
+              <strong>Head-to-head vs {ghost.name}</strong>
+            </div>
+            <div className="ghost-bars">
+              <div><span>You</span><strong>{score} / {total}</strong></div>
+              <div><span>{ghost.name}</span><strong>{ghost.score} / {ghost.total}</strong></div>
+            </div>
+          </div>
+        )}
+
+        <div className="ghost-name-bar">
+          <label htmlFor="ghost-name-input">Your name on challenge links</label>
+          <input
+            id="ghost-name-input"
+            type="text"
+            maxLength={24}
+            placeholder="e.g. Pete"
+            value={prefs.ghostName}
+            onChange={(e) => setPref({ ghostName: e.target.value })}
+          />
+        </div>
+
         {shareState === 'failed' && (
           <div className="quiz-note" role="status">
             <p>Could not reach the clipboard. Here is the link to copy by hand.</p>
@@ -317,11 +500,33 @@ export default function QuizSimulator({
           </div>
         )}
 
+        {roundBreakdown && (
+          <div className="paper-scorecard" aria-label="Score by round">
+            <h3 className="paper-scorecard-title">Round breakdown</h3>
+            <ul className="paper-rounds">
+              {roundBreakdown.map((r) => (
+                <li key={r.number} className="paper-round-row" data-themed={r.kind !== 'standard'}>
+                  <span className="paper-round-name">
+                    <span className="paper-round-num">R{r.number}</span>
+                    <span>{r.displayLabel}</span>
+                  </span>
+                  <span className="paper-round-dots" aria-hidden="true">
+                    {r.hits.map((ok, idx) => (
+                      <span key={idx} className="paper-dot" data-right={ok ? 'true' : 'false'} />
+                    ))}
+                  </span>
+                  <strong className="paper-round-score">{r.right}/{r.total}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <dl className="quiz-stats">
           <div><dt>Accuracy</dt><dd>{pct}%</dd></div>
           <div><dt>Time taken</dt><dd>{formatTime(seconds)}</dd></div>
-          <div><dt>Per question</dt><dd>{formatTime(Math.round(seconds / total))}</dd></div>
-          <div><dt>Added to vault</dt><dd>{missedCount}</dd></div>
+          <div><dt>Per question</dt><dd>{formatTime(Math.round(seconds / Math.max(1, total)))}</dd></div>
+          <div><dt>{wager ? 'Points' : 'Added to vault'}</dt><dd>{wager ? wagerPoints : missedCount}</dd></div>
         </dl>
 
         {weakest && (
@@ -373,6 +578,7 @@ export default function QuizSimulator({
                 const correct = a.isCorrect === true;
                 const isOpen = !!expanded[i];
                 const drawerId = `sheet-${q.id}`;
+                const ghostGot = ghost?.bits?.[i];
                 return (
                   <li key={q.id} className="sheet-item">
                     <AnswerRow
@@ -391,6 +597,12 @@ export default function QuizSimulator({
                         <span className="sheet-q-text">{q.question}</span>
                       </span>
                       <span className="sheet-answers">
+                        {a.doubled && (
+                          <Pill variant={correct ? 'correct' : 'wrong'}>{correct ? '+2 (2x)' : '-1 (2x)'}</Pill>
+                        )}
+                        {typeof ghostGot === 'boolean' && (
+                          <Pill variant="neutral">{ghost.name}: {ghostGot ? '✓' : '✗'}</Pill>
+                        )}
                         {!correct && a.chosenIndex >= 0 && (
                           <Pill variant="wrong" icon="X"><span className="visually-hidden">Your answer: </span>{q.options[a.chosenIndex]}</Pill>
                         )}
@@ -466,6 +678,9 @@ export default function QuizSimulator({
   }
 
   // ------------------------------------------------------------- question
+  const currentRound = current.round || null;
+  const ghostThisQ = ghost && answered && index < ghost.bits.length ? ghost.bits[index] : null;
+
   return (
     <div className="quiz-simulator quiz-screen" data-section="weekend">
       {title && (
@@ -475,11 +690,26 @@ export default function QuizSimulator({
         </div>
       )}
 
+      {ghost && (
+        <div className="ghost-banner" role="status">
+          <Ghost size={16} aria-hidden="true" />
+          <span>
+            Racing <strong>{ghost.name}</strong> ({ghost.score}/{ghost.total}) · Live: You {score} vs {ghost.name} {ghostCountSoFar}
+          </span>
+        </div>
+      )}
+
       <div className="quiz-top-bar">
         <div className="quiz-progress">
           <div className="quiz-progress-text">
             <span>{suddenDeath ? `Streak ${score} · Q${index + 1}` : `Question ${index + 1} of ${questions.length}`}</span>
-            <Pill variant="accent">{suddenDeath ? 'Sudden death' : `Score ${score}`}</Pill>
+            {mode === 'host' ? (
+              <Pill variant="accent"><Mic size={13} aria-hidden="true" /> Host mode</Pill>
+            ) : wager ? (
+              <Pill variant="accent">{wagerPoints} pts · {tokensLeft}×2x left</Pill>
+            ) : (
+              <Pill variant="accent">{suddenDeath ? 'Sudden death' : `Score ${score}`}</Pill>
+            )}
           </div>
           <div
             className="meter"
@@ -508,11 +738,30 @@ export default function QuizSimulator({
           >
             Recall
           </Chip>
-          <QuizTimer initial={elapsedRef.current} onTick={onTick} hidden={prefs.hideClocks} />
+          {allowHost && (
+            <Chip
+              active={mode === 'host'}
+              onClick={() => setMode('host')}
+              title="Read aloud to the room with a couch scoreboard"
+            >
+              <Mic size={14} aria-hidden="true" /> Host
+            </Chip>
+          )}
+          <QuizTimer initial={elapsedRef.current} onTick={onTick} hidden={prefs.hideClocks || mode === 'host'} />
           <HowButton />
         </div>
       </div>
       <HowPanel />
+
+      {currentRound && (
+        <div className="round-banner" data-themed={currentRound.kind !== 'standard'}>
+          <span className="round-banner-tag">
+            {currentRound.kind !== 'standard' && <Sparkles size={14} aria-hidden="true" />}
+            Round {currentRound.number} · {currentRound.label}
+          </span>
+          {currentRound.blurb && <span className="round-banner-blurb">{currentRound.blurb}</span>}
+        </div>
+      )}
 
       <div className="card question-card">
         <div className="question-header">
@@ -520,9 +769,19 @@ export default function QuizSimulator({
             <CategoryIcon id={current.category} size={14} aria-hidden="true" /> {catName(current.category)}
           </Pill>
           <Pill>{capitalise(current.difficulty)}</Pill>
+          {wager && !answered && mode !== 'host' && (
+            <Chip
+              active={wagerActive}
+              disabled={!wagerActive && tokensLeft <= 0}
+              onClick={() => setWagerActive((v) => !v)}
+              title="Double or nothing: +2 if right, -1 if wrong"
+            >
+              <Zap size={14} aria-hidden="true" /> {wagerActive ? 'Confident 2x ON' : `Confident 2x (${tokensLeft})`}
+            </Chip>
+          )}
         </div>
 
-        <h2 className="question-text">{current.question}</h2>
+        <h2 className={`question-text${mode === 'host' ? ' host-question-text' : ''}`}>{current.question}</h2>
 
         {mode === 'multiple_choice' && (
           <>
@@ -579,10 +838,125 @@ export default function QuizSimulator({
           </div>
         )}
 
-        {/* Next before the explanation, and sticky, so it is reachable on a
-            phone without scrolling past the whole explanation first. Focused
-            when it appears, as in the games, so Enter moves on. */}
-        {answered && (
+        {mode === 'host' && (
+          <div className="host-box">
+            <div className="host-controls">
+              <Button variant="secondary" onClick={() => setRevealed((r) => !r)}>
+                <Eye size={17} aria-hidden="true" /> {revealed ? 'Hide answer' : 'Reveal answer'}
+              </Button>
+              <Button variant="tertiary" onClick={() => setHostShowOpts((s) => !s)}>
+                {hostShowOpts ? 'Hide A–D options' : 'Show A–D options'}
+              </Button>
+            </div>
+
+            {hostShowOpts && (
+              <ol className="host-opts">
+                {current.options.map((opt, oi) => (
+                  <li key={oi} data-right={revealed && oi === current.correctIndex ? 'true' : undefined}>
+                    <span className="option-key" aria-hidden="true">{String.fromCharCode(65 + oi)}</span>
+                    <span>{opt}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {revealed && (
+              <div className="host-answer-card">
+                <span className="eyebrow">Answer</span>
+                <p className="recall-answer">{current.answer}</p>
+                <p className="explain-text">{current.explanation}</p>
+                <p className="tip"><strong>Remember it:</strong> {current.hook}</p>
+              </div>
+            )}
+
+            <div className="host-board" aria-label="Couch scoreboard">
+              <div className="host-board-head">
+                <span className="eyebrow">Couch scoreboard (tap +1 for this question)</span>
+              </div>
+              <div className="host-teams">
+                {teams.map((t) => {
+                  const hitHere = Boolean(hostHits[index]?.[t.id]);
+                  return (
+                    <div key={t.id} className="host-team" data-hit={hitHere}>
+                      <input
+                        type="text"
+                        className="host-team-name"
+                        aria-label="Team name"
+                        maxLength={20}
+                        value={t.name}
+                        onChange={(e) =>
+                          setTeams((prev) => prev.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x)))
+                        }
+                      />
+                      <span className="host-team-pts">{teamScore(t.id)}</span>
+                      <Button
+                        variant={hitHere ? 'correct' : 'secondary'}
+                        size="sm"
+                        onClick={() => toggleTeamHit(t.id)}
+                        aria-pressed={hitHere}
+                      >
+                        {hitHere ? <><Check size={14} aria-hidden="true" /> +1</> : '+1'}
+                      </Button>
+                      {teams.length > 1 && (
+                        <button
+                          type="button"
+                          className="host-team-del"
+                          aria-label={`Remove ${t.name}`}
+                          onClick={() => removeTeam(t.id)}
+                        >
+                          <Trash2 size={14} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              {teams.length < 6 && (
+                <div className="host-add-team">
+                  <input
+                    type="text"
+                    maxLength={20}
+                    placeholder="Add player or team…"
+                    value={newTeamName}
+                    onChange={(e) => setNewTeamName(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && addTeam()}
+                  />
+                  <Button variant="tertiary" size="sm" onClick={addTeam} disabled={!newTeamName.trim()}>
+                    <Plus size={14} aria-hidden="true" /> Add
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <div className="host-nav">
+              <Button variant="secondary" onClick={hostPrev} disabled={index === 0}>
+                <ArrowLeft size={16} aria-hidden="true" /> Prev
+              </Button>
+              <Button variant="primary" onClick={next}>
+                <span>{index < questions.length - 1 ? 'Next question' : 'Final scoreboard'}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {answered && mode !== 'host' && ghostThisQ !== null && (
+          <div
+            className="ghost-verdict"
+            data-swing={lastAnswer?.isCorrect === ghostThisQ ? 'even' : lastAnswer?.isCorrect ? 'gain' : 'drop'}
+            role="status"
+          >
+            <Ghost size={15} aria-hidden="true" />
+            <span>
+              {lastAnswer?.isCorrect && ghostThisQ && `${ghost.name} got this too ✓`}
+              {lastAnswer?.isCorrect && !ghostThisQ && `${ghost.name} missed this ✗ — you gain a point!`}
+              {!lastAnswer?.isCorrect && ghostThisQ && `${ghost.name} got this ✓ — they pull ahead.`}
+              {!lastAnswer?.isCorrect && !ghostThisQ && `${ghost.name} missed this one too ✗`}
+            </span>
+          </div>
+        )}
+
+        {answered && mode !== 'host' && (
           <div className="next-action-bar">
             <Button variant="primary" className="next-btn" onClick={next} autoFocus>
               <span>{!suddenDeathEnded && index < questions.length - 1 ? 'Next question' : 'See results'}</span>
@@ -591,7 +965,7 @@ export default function QuizSimulator({
           </div>
         )}
 
-        {answered && (
+        {answered && mode !== 'host' && (
           <div className="explain">
             <span className="eyebrow">Why</span>
             <p className="explain-text">{current.explanation}</p>

@@ -6620,5 +6620,215 @@
     ],
     "explanation": "The story says the priest came from the Brie region and passed on his methods to the farmer. A statue of Marie Harel stands in the village of Vimoutiers.",
     "hook": "A runaway priest gave the farmer his recipe."
+  },
+  {
+    "id": "fd_501",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which dark salty yeast-extract spread was invented in Melbourne in 1922 by food technologist Cyril Callister and briefly renamed \"Parwill\" in a failed marketing stunt?",
+    "answer": "Vegemite",
+    "distractors": [
+      "Marmite",
+      "Promite",
+      "Bovril"
+    ],
+    "explanation": "Fred Walker tried rebranding it \"Parwill\" in 1928 with the pun \"If Ma might, Pa will\", before wisely switching back to Vegemite.",
+    "hook": "Vegemite briefly flopped under the pun name \"Parwill\"."
+  },
+  {
+    "id": "fd_502",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which famous espresso-and-steamed-milk coffee drink is claimed by both Australia and New Zealand, featuring microfoam poured flat rather than heaped into a frothy dome?",
+    "answer": "Flat white",
+    "distractors": [
+      "Cortado",
+      "Macchiato",
+      "Cappuccino"
+    ],
+    "explanation": "Sydney's Moors Espresso Bar (1985) and Wellington's Bar Bodega (1989) both stake historical claims to naming the Antipodean classic.",
+    "hook": "Australia and New Zealand both claim the flat white."
+  },
+  {
+    "id": "fd_503",
+    "category": "food_drink",
+    "difficulty": "hard",
+    "question": "Which classic French mother sauce is thickened with a white roux and milk, forming the creamy base of lasagne and croque-monsieur?",
+    "answer": "Bechamel",
+    "distractors": [
+      "Veloute",
+      "Hollandaise",
+      "Espagnole"
+    ],
+    "explanation": "Auguste Escoffier codified five French mother sauces: bechamel, veloute, espagnole, hollandaise and sauce tomate.",
+    "hook": "Butter, flour and milk make bechamel."
+  },
+  {
+    "id": "fd_504",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which Japanese culinary term — literally meaning \"pleasant savoury taste\" — was identified in 1908 by chemist Kikunae Ikeda while studying kombu dashi broth?",
+    "answer": "Umami",
+    "distractors": [
+      "Wabi-sabi",
+      "Kaiseki",
+      "Dashi"
+    ],
+    "explanation": "Ikeda discovered that glutamate triggers our fifth basic taste receptor alongside sweet, sour, salty and bitter.",
+    "hook": "Kombu kelp led Kikunae Ikeda to name the fifth taste: umami."
+  },
+  {
+    "id": "fd_505",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which bitter orange-red Italian aperitif invented in Padua in 1919 is mixed with prosecco and a splash of soda to make a classic spritz?",
+    "answer": "Aperol",
+    "distractors": [
+      "Campari",
+      "Cynar",
+      "Amaro"
+    ],
+    "explanation": "Created by the Barbieri brothers, Aperol has half the alcohol strength of Campari and a sweeter rhubarb-and-gentian profile.",
+    "hook": "Padua's bright orange Aperol powers the modern spritz."
+  },
+  {
+    "id": "fd_506",
+    "category": "food_drink",
+    "difficulty": "hard",
+    "question": "Which crisp, flaky Australian cake square coated in chocolate icing and desiccated coconut is named after a late-19th-century Governor of Queensland?",
+    "answer": "Lamington",
+    "distractors": [
+      "Vanilla slice",
+      "Neenish tart",
+      "Anzac biscuit"
+    ],
+    "explanation": "Legend credits Lord Lamington's French chef Armand Galland with rescuing day-old sponge cake for unexpected guests in Brisbane.",
+    "hook": "Lord Lamington's chef turned leftover sponge into the lamington."
+  },
+  {
+    "id": "fd_507",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "What is the single botanical difference between green tea, oolong tea and black tea?",
+    "answer": "Level of leaf oxidation",
+    "distractors": [
+      "Different plant species",
+      "Altitude of the bush",
+      "Time of year harvested"
+    ],
+    "explanation": "All true teas come from the exact same evergreen shrub, Camellia sinensis — green tea is unoxidised, oolong is partly oxidised and black tea is fully oxidised.",
+    "hook": "One plant (Camellia sinensis); oxidation makes it green, oolong or black."
+  },
+  {
+    "id": "fd_508",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which fiery Japanese green condiment served alongside sushi is almost always dyed horseradish outside Japan because the real rhizome is finicky and expensive to grow?",
+    "answer": "Wasabi",
+    "distractors": [
+      "Yuzu kosho",
+      "Shichimi",
+      "Gochujang"
+    ],
+    "explanation": "True Wasabia japonica requires cool, shaded mountain spring water and loses its volatile heat within minutes of being freshly grated on sharkskin.",
+    "hook": "Most sushi \"wasabi\" is actually green-dyed horseradish."
+  },
+  {
+    "id": "fd_509",
+    "category": "food_drink",
+    "difficulty": "hard",
+    "question": "Which chemical reaction between amino acids and reducing sugars creates the golden crust on seared steak, toasted bread and roasted coffee beans?",
+    "answer": "Maillard reaction",
+    "distractors": [
+      "Caramelisation",
+      "Fermentation",
+      "Emulsification"
+    ],
+    "explanation": "First described by French chemist Louis-Camille Maillard in 1912, it kicks in above about 140°C and generates hundreds of savoury flavour compounds.",
+    "hook": "Searing steak brown is the Maillard reaction, not caramelisation."
+  },
+  {
+    "id": "fd_510",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which iconic Australian chocolate biscuit — launched by Arnott's in 1964 — was named after the winning thoroughbred of the 1958 Kentucky Derby?",
+    "answer": "Tim Tam",
+    "distractors": [
+      "Wagon Wheel",
+      "Mint Slice",
+      "Kingston"
+    ],
+    "explanation": "Ross Arnott attended the Kentucky Derby in 1958 and decided the winner's snappy name was perfect for a future biscuit.",
+    "hook": "A 1958 Kentucky Derby winner gave Australia the Tim Tam."
+  },
+  {
+    "id": "fd_511",
+    "category": "food_drink",
+    "difficulty": "hard",
+    "question": "Which fortified wine from southern Spain is aged in a cascading pyramid of barrels called a \"solera\" system, blending younger vintages into older ones?",
+    "answer": "Sherry",
+    "distractors": [
+      "Madeira",
+      "Marsala",
+      "Port"
+    ],
+    "explanation": "Made around Jerez de la Frontera (whose Moorish name Sherish gave the wine its English name), dry fino sherry ages beneath a protective yeast layer called flor.",
+    "hook": "Jerez + solera barrels + flor yeast = sherry."
+  },
+  {
+    "id": "fd_512",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which pungent blue-veined English cheese may only legally carry its name if made in Derbyshire, Leicestershire or Nottinghamshire — oddly excluding the Cambridgeshire village it is named after?",
+    "answer": "Stilton",
+    "distractors": [
+      "Roquefort",
+      "Gorgonzola",
+      "Wensleydale"
+    ],
+    "explanation": "The village of Stilton merely sold the cheese at a famous coaching inn along the Great North Road, so it missed out on the EU Protected Designation.",
+    "hook": "You cannot legally make Stilton cheese in the village of Stilton."
+  },
+  {
+    "id": "fd_513",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which vibrant green seed paste wrapped inside Japanese mochi or whisked into lattes is made by shade-growing and stone-grinding whole tea leaves?",
+    "answer": "Matcha",
+    "distractors": [
+      "Sencha",
+      "Hojicha",
+      "Genmaicha"
+    ],
+    "explanation": "Shading the bushes for three weeks before harvest boosts chlorophyll and L-theanine, giving matcha its electric colour and mellow sweetness.",
+    "hook": "Shade-grown stone-ground green tea powder = matcha."
+  },
+  {
+    "id": "fd_514",
+    "category": "food_drink",
+    "difficulty": "hard",
+    "question": "Which classic Sicilian pasta dish of fried aubergine, tomato, basil and ricotta salata was named after a Vincenzo Bellini opera?",
+    "answer": "Pasta alla Norma",
+    "distractors": [
+      "Pasta alla Puttanesca",
+      "Pasta Cacio e Pepe",
+      "Pasta alla Vodka"
+    ],
+    "explanation": "Catania playwright Nino Martoglio reportedly exclaimed on tasting it that it was \"a true Norma!\" — praising it like Bellini's greatest masterpiece.",
+    "hook": "Bellini's opera Norma named Sicily's aubergine pasta."
+  },
+  {
+    "id": "fd_515",
+    "category": "food_drink",
+    "difficulty": "medium",
+    "question": "Which scale invented by an American pharmacist in 1912 measures the pungency of chilli peppers by quantifying their capsaicin concentration?",
+    "answer": "Scoville scale",
+    "distractors": [
+      "Brix scale",
+      "Mohs scale",
+      "Beaufort scale"
+    ],
+    "explanation": "Wilbur Scoville originally tested extracts by diluting them in sugar water until a panel of five human tasters could no longer feel the burn.",
+    "hook": "Capsaicin heat is rated in Scoville units."
   }
 ]

@@ -1,16 +1,19 @@
-import React, { useEffect } from 'react';
-import { ArrowRight, Check, Flame, Pin } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Check, Coffee, Flame, Pin, Share2 } from 'lucide-react';
 import { GAMES, SECTIONS } from '../games/registry';
 import { gameEntry } from '../lib/gameStats';
 import { localDateKey, saturdayKey } from '../lib/dates';
 import { getStored } from '../lib/storage';
 import { unfinishedRounds } from '../lib/unfinished';
 import { prefetchDailyBundle } from '../lib/prefetch';
+import { shareDay, shareOrCopy } from '../lib/share';
 import GameIcon from './ui/GameIcon';
+import { Button } from './ui';
 import { dailyDoneToday } from '../lib/dailyDone';
 
 // The rounds that are the same for everyone, in the order the Today row shows them.
 const TODAY_TABS = ['daily', 'weekly', 'one-word', 'connections', 'clue-ladder', 'odd-one-out', 'who-am-i', 'missing-link', 'timeline', 'year-guess', 'pointless', 'match-curve'];
+const DEFAULT_COFFEE_TABS = ['daily', 'connections', 'clue-ladder'];
 
 /**
  * The home screen: every game, grouped by section. Each section sets its own
@@ -22,6 +25,8 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   useEffect(() => {
     prefetchDailyBundle();
   }, []);
+
+  const [coffeeShared, setCoffeeShared] = useState(null);
 
   const ctx = { quizStats, vaultDue, weeklyScore: weeklyScores?.[saturdayKey()], gameStats };
   // Today's rounds, NYT style: every game with a round that is the same for
@@ -40,8 +45,71 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   const pinnedSet = new Set(pinned);
   const pinnedGames = pinned.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean);
 
+  // Today's Coffee Run: 3 bite-sized dailies — adapts to pinned daily games if you pin them.
+  const dailyTabSet = new Set(TODAY_TABS.filter((t) => t !== 'weekly'));
+  const pinnedDailyTabs = pinnedGames.map((g) => g.tab).filter((t) => dailyTabSet.has(t));
+  const coffeeTabs = [...new Set([...pinnedDailyTabs, ...DEFAULT_COFFEE_TABS])].slice(0, 3);
+  const coffeeGames = coffeeTabs.map((tab) => GAMES.find((g) => g.tab === tab)).filter(Boolean);
+  const coffeeDoneCount = coffeeGames.filter(isDone).length;
+  const nextCoffee = coffeeGames.find((g) => !isDone(g)) || null;
+
+  const shareCoffeeRun = async () => {
+    const names = coffeeGames.map((g) => `${isDone(g) ? '✅' : '⬜'} ${g.title}`).join(' · ');
+    const host = typeof window !== 'undefined' ? window.location.origin.replace(/^https?:\/\//, '') : 'know-it-all.fyi';
+    const text = `Know-It-All · Coffee Run · ${shareDay()}\n☕ ${coffeeDoneCount} / ${coffeeGames.length} done\n${names}\n${host}`;
+    const res = await shareOrCopy(text);
+    setCoffeeShared(res);
+    setTimeout(() => setCoffeeShared(null), 2500);
+  };
+
   return (
     <div className="game-hub">
+      <section className="coffee-run" aria-labelledby="coffee-title">
+        <div className="coffee-run-head">
+          <div className="coffee-run-title">
+            <Coffee size={18} aria-hidden="true" />
+            <div>
+              <h2 id="coffee-title">Today&apos;s Coffee Run</h2>
+              <p>
+                {coffeeDoneCount === coffeeGames.length
+                  ? 'All three morning dailies done. Nice start.'
+                  : `${coffeeDoneCount} of ${coffeeGames.length} done · Five-minute daily warm-up`}
+              </p>
+            </div>
+          </div>
+          {nextCoffee ? (
+            <Button variant="primary" size="sm" onClick={() => onOpen(nextCoffee.tab)}>
+              {coffeeDoneCount === 0 ? 'Start run' : `Next: ${nextCoffee.title}`}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Button>
+          ) : (
+            <Button variant="secondary" size="sm" onClick={shareCoffeeRun}>
+              {coffeeShared === 'copied' ? <><Check size={15} aria-hidden="true" /> Copied</> : <><Share2 size={15} aria-hidden="true" /> Share run</>}
+            </Button>
+          )}
+        </div>
+        <div className="coffee-steps">
+          {coffeeGames.map((g, idx) => {
+            const finished = isDone(g);
+            return (
+              <button
+                key={g.id}
+                type="button"
+                className="coffee-step"
+                data-done={finished || undefined}
+                onClick={() => onOpen(g.tab)}
+              >
+                <span className="coffee-step-num" aria-hidden="true">
+                  {finished ? <Check size={13} strokeWidth={2.5} /> : idx + 1}
+                </span>
+                <GameIcon id={g.id} size={16} />
+                <span>{g.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {unfinished.length > 0 && (
         <section className="today-row" aria-labelledby="continue-title">
           <div className="today-head">

@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react';
-import { Play, RotateCcw } from 'lucide-react';
+import { Mic, Play, RotateCcw, Sparkles } from 'lucide-react';
 import QuizSimulator from './QuizSimulator';
 import { Button, Card, Pill } from './ui';
-import { buildWeeklyPaper, WEEKLY_SHAPE } from '../lib/quizBuilder';
+import { buildWeeklyPaper, themeForWeek } from '../lib/quizBuilder';
 import { saturdayKey, addDaysToKey } from '../lib/dates';
 import { usePersistentState } from '../lib/persist';
 import { HowButton, HowPanel } from '../games/shared/HowItWorks';
 
-const PAST_WEEKS = 4;
+const PAST_WEEKS = 11;
 
 const pretty = (key) =>
   new Date(`${key}T12:00:00`).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -15,11 +15,16 @@ const pretty = (key) =>
 const prettyShort = (key) =>
   new Date(`${key}T12:00:00`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
+const themeLabel = (theme) => {
+  if (!theme) return null;
+  return theme.kind === 'mystery' ? 'Mystery connection' : `Five on: ${theme.title}`;
+};
+
 /**
- * The Saturday paper: one 25-question quiz a week, the same for everyone,
- * ramping from warm-ups to the hard end. This week's paper plus the last four
- * stay playable; your first score on each is kept (replays do not overwrite
- * it, the same as doing the real quiz twice).
+ * The Saturday paper: one 25-question, 5-round quiz a week, the same for everyone,
+ * with a weekly Themed Five (or Only Connect-style Mystery Connection) in Round 3.
+ * This week's paper plus the last eleven stay playable; your first score on each is
+ * kept (replays and Host mode do not overwrite it).
  */
 export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed, onCorrect, vaultIds, onSaveToVault }) {
   const thisWeek = saturdayKey();
@@ -31,6 +36,7 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
   // runId tells a replay apart from the saved run, so Replay starts fresh.
   const [open, setOpen] = usePersistentState('weekly_open', null); // week key being played
   const [runId, setRunId] = usePersistentState('weekly_run', 0);
+  const [openMode, setOpenMode] = usePersistentState('weekly_mode', null);
   const paper = useMemo(() => (open ? buildWeeklyPaper(open) : null), [open]);
 
   if (paper) {
@@ -38,19 +44,22 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
     // A replay is practice: it must not count again towards quiz totals, the
     // streak or the vault, or replaying a paper would inflate all three.
     const counts = !first;
+    const tLabel = themeLabel(paper.theme);
     return (
       <QuizSimulator
         key={`weekly-${open}-${runId}`}
         questions={paper.questions}
+        rounds={paper.rounds}
         seed={paper.seed}
         saveAs="weekly"
         roundDate={open}
         saveId={`${open}:${runId}`}
+        initialMode={openMode || undefined}
         title={`The Saturday paper · ${pretty(open)}`}
         subtitle={
           first
             ? `You scored ${first.score}/${first.total} on this paper first time round. This replay will not change it.`
-            : `${WEEKLY_SHAPE.easy} warm-ups, ${WEEKLY_SHAPE.medium} middle-order, ${WEEKLY_SHAPE.hard} hard ones to finish. Same paper for everyone this week.`
+            : `Five rounds of five, easy to hard${tLabel ? ` · Round 3: ${tLabel}` : ''}. Same paper for everyone this week.`
         }
         onComplete={(result) => {
           if (counts) onComplete(result);
@@ -60,7 +69,10 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
         onCorrect={counts ? onCorrect : undefined}
         vaultIds={vaultIds}
         onSaveToVault={onSaveToVault}
-        onNewQuiz={() => setOpen(null)}
+        onNewQuiz={() => {
+          setOpen(null);
+          setOpenMode(null);
+        }}
       />
     );
   }
@@ -73,8 +85,8 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
           <HowButton />
         </div>
         <p>
-          Twenty-five questions, easy to hard, the same for everyone. A new paper every Saturday.
-          Switch between multiple choice and Recall during the quiz.
+          Twenty-five questions across five rounds, including a weekly Themed Five or Mystery Connection
+          in Round 3. Play solo, switch to Recall, or open Host mode to read it aloud to the room.
         </p>
       </div>
       <HowPanel />
@@ -82,24 +94,45 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
         {weeks.map((w) => {
           const s = scores[w];
           const isCurrent = w === thisWeek;
-          // The current week gets the label plus the date; older weeks are just the date.
+          const theme = themeForWeek(w);
+          const tLabel = themeLabel(theme);
           return (
             <li key={w} className="weekly-row" data-current={isCurrent}>
               <div className="weekly-when">
                 <strong>{isCurrent ? 'This week' : prettyShort(w)}</strong>
                 {isCurrent && <span className="weekly-date">{prettyShort(w)}</span>}
+                {tLabel && (
+                  <Pill>
+                    <Sparkles size={13} aria-hidden="true" /> {tLabel}
+                  </Pill>
+                )}
                 <Pill variant={s ? 'accent' : 'neutral'}>{s ? `${s.score}/${s.total}` : 'not yet'}</Pill>
               </div>
-              <Button
-                variant={!s && isCurrent ? 'primary' : 'secondary'}
-                aria-label={`${s ? 'Replay' : 'Start'} the paper for ${pretty(w)}`}
-                onClick={() => {
-                  setRunId((r) => r + 1);
-                  setOpen(w);
-                }}
-              >
-                {s ? <><RotateCcw size={16} aria-hidden="true" /> Replay</> : <><Play size={16} aria-hidden="true" /> Start</>}
-              </Button>
+              <div className="weekly-row-actions">
+                <Button
+                  variant="tertiary"
+                  size="sm"
+                  aria-label={`Host the paper for ${pretty(w)} aloud`}
+                  onClick={() => {
+                    setOpenMode('host');
+                    setRunId((r) => r + 1);
+                    setOpen(w);
+                  }}
+                >
+                  <Mic size={15} aria-hidden="true" /> Host
+                </Button>
+                <Button
+                  variant={!s && isCurrent ? 'primary' : 'secondary'}
+                  aria-label={`${s ? 'Replay' : 'Start'} the paper for ${pretty(w)}`}
+                  onClick={() => {
+                    setOpenMode(null);
+                    setRunId((r) => r + 1);
+                    setOpen(w);
+                  }}
+                >
+                  {s ? <><RotateCcw size={16} aria-hidden="true" /> Replay</> : <><Play size={16} aria-hidden="true" /> Start</>}
+                </Button>
+              </div>
             </li>
           );
         })}
