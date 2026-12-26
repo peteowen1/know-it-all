@@ -482,7 +482,7 @@
     "question": "Devastated by a catastrophic earthquake, tsunami and fire on All Saints' Day in 1755, which European capital was rebuilt with some of the world's first earthquake-resistant grids?",
     "answer": "Lisbon",
     "distractors": [
-      "Naples",
+      "Madrid",
       "Athens",
       "Dublin"
     ],
@@ -497,7 +497,7 @@
     "answer": "Bogotá",
     "distractors": [
       "Quito",
-      "Medellín",
+      "La Paz",
       "Lima"
     ],
     "explanation": "Launched in 1974 by cycling advocates, Bogotá's weekly Ciclovía turns multi-lane arteries into a giant linear park for over a million cyclists, runners and skaters. Cities worldwide — from Mexico City to Melbourne — have copied the idea.",
@@ -777,7 +777,7 @@
     "answer": "Dublin",
     "distractors": [
       "Belfast",
-      "Cork",
+      "Cardiff",
       "Edinburgh"
     ],
     "explanation": "Officially the Liffey Bridge, Dublin's pedestrian arch earned its nickname from the half-penny toll pedestrians paid to cross until 1919. James Joyce immortalised the city's streets and Liffey banks on a single June day in Ulysses.",
@@ -904,7 +904,7 @@
     "distractors": [
       "Santiago",
       "La Paz",
-      "Guayaquil"
+      "Quito"
     ],
     "explanation": "Cooled by the icy Humboldt Current offshore, Lima is one of the driest major capitals on Earth — drier than parts of the Sahara — yet cloudy and damp for half the year. Ancient pre-Inca adobe pyramids still survive right inside its suburbs.",
     "hook": "Almost zero rain, endless coastal mist: Lima on the Humboldt Current."
@@ -1029,8 +1029,8 @@
     "answer": "Vienna",
     "distractors": [
       "Prague",
-      "Zurich",
-      "Munich"
+      "Bern",
+      "Bratislava"
     ],
     "explanation": "Roughly 600 to 700 hectares of vineyards cloak Vienna's northern hills in districts like Grinzing and Nussdorf, pouring crisp Wiener Gemischter Satz at cosy Heuriger taverns. You can take a suburban tram straight to the vines.",
     "hook": "Catch a city tram to the vineyards: Vienna grows its own wine inside city limits."
@@ -1492,7 +1492,7 @@
     "distractors": [
       "Richmond",
       "Annapolis",
-      "Philadelphia"
+      "Harrisburg"
     ],
     "explanation": "George Washington chose the site in 1790 on land given by Maryland and Virginia; Philadelphia was the capital while it was built. Virginia's share was handed back in 1846, which is why the district's diamond shape is missing a corner.",
     "hook": "The original diamond lost a corner when Virginia took its land back."
@@ -2261,7 +2261,7 @@
     "answer": "Berlin",
     "distractors": [
       "Amsterdam",
-      "Hamburg",
+      "Vienna",
       "Prague"
     ],
     "explanation": "Built on sandy marshland threaded by waterways, Berlin has more than double Venice's bridge count, though Hamburg tops Germany overall with over 2,400. Boat tours through Berlin's Landwehr Canal pass straight past the Reichstag and Museum Island.",
@@ -2596,8 +2596,8 @@
     "question": "Which European capital is home to Manneken Pis, a tiny 61-centimetre bronze statue of a peeing boy that owns a museum wardrobe of more than 1,000 miniature costumes?",
     "answer": "Brussels",
     "distractors": [
-      "Antwerp",
-      "Ghent",
+      "Amsterdam",
+      "Bern",
       "Luxembourg"
     ],
     "explanation": "Cast in 1619, Brussels' irreverent mascot is dressed up several times a week as everything from Elvis and Mozart to a Wallabies rugby player. In 1987 locals added a female counterpart, Jeanneke Pis, in an alley nearby.",
@@ -2610,9 +2610,9 @@
     "question": "Which capital was built on the ruins of the Aztec island metropolis of Tenochtitlan?",
     "answer": "Mexico City",
     "distractors": [
-      "Guadalajara",
-      "Monterrey",
-      "Puebla"
+      "Guatemala City",
+      "Lima",
+      "Bogotá"
     ],
     "explanation": "Tenochtitlan was founded around 1325 on an island in Lake Texcoco and fell to Hernán Cortés in 1521. The Spanish drained the lake and built over it, and parts of the modern city still sink several centimetres a year.",
     "hook": "The Spanish built a capital on top of the Aztec one."
@@ -2624,9 +2624,9 @@
     "question": "Which capital had its Old Town rebuilt brick by brick after being flattened in the Second World War?",
     "answer": "Warsaw",
     "distractors": [
-      "Kraków",
-      "Poznań",
-      "Łódź"
+      "Prague",
+      "Budapest",
+      "Vilnius"
     ],
     "explanation": "About 85 per cent of the city was destroyed by 1945, and the rebuilders worked from old plans and from paintings by the 18th-century artist Bernardo Bellotto. UNESCO listed the reconstructed Old Town in 1980.",
     "hook": "Rebuilt from paintings, not ruins."
@@ -2638,9 +2638,9 @@
     "question": "Which capital city straddles the Vltava River and is overlooked by a vast hilltop castle complex?",
     "answer": "Prague",
     "distractors": [
-      "Brno",
-      "Plzeň",
-      "Ostrava"
+      "Vienna",
+      "Budapest",
+      "Bratislava"
     ],
     "explanation": "The medieval Charles Bridge, started in 1357, crosses the Vltava here, and Prague Castle is listed by Guinness as the largest ancient castle complex in the world. The city is the capital of Czechia, formerly part of Czechoslovakia.",
     "hook": "Charles Bridge crosses the Vltava beneath the castle."
@@ -2652,9 +2652,9 @@
     "question": "The name of which Scandinavian capital comes from words meaning 'merchants' harbour'?",
     "answer": "Copenhagen",
     "distractors": [
-      "Aarhus",
-      "Odense",
-      "Aalborg"
+      "Stockholm",
+      "Oslo",
+      "Helsinki"
     ],
     "explanation": "The Danish name København is from købmand, merchant, and havn, harbour. A bishop named Absalon built a fortress on a small island here in 1167, and the settlement has been Denmark's capital since the fifteenth century.",
     "hook": "Copenhagen means the merchants' harbour."
@@ -2694,9 +2694,9 @@
     "question": "Which capital on the Dâmbovița River holds the Palace of the Parliament, one of the heaviest buildings in the world?",
     "answer": "Bucharest",
     "distractors": [
-      "Cluj-Napoca",
-      "Timișoara",
-      "Constanța"
+      "Sofia",
+      "Belgrade",
+      "Chișinău"
     ],
     "explanation": "Dictator Nicolae Ceaușescu had the huge palace built in the 1980s, demolishing a large part of the historic centre to make room. Interwar Bucharest was nicknamed 'Little Paris' for its boulevards and architecture.",
     "hook": "Ceaușescu's giant palace crowds the little river."
@@ -2708,9 +2708,9 @@
     "question": "Which European capital lies beneath the slopes of Mount Vitosha?",
     "answer": "Sofia",
     "distractors": [
-      "Plovdiv",
-      "Varna",
-      "Burgas"
+      "Skopje",
+      "Belgrade",
+      "Tirana"
     ],
     "explanation": "The city takes its name from the medieval Church of Saint Sophia, and became Bulgaria's capital in 1879 after the end of Ottoman rule. Mount Vitosha rises to over 2,200 metres and is the capital's local ski field.",
     "hook": "A capital with its own mountain and ski slope."
@@ -2723,7 +2723,7 @@
     "answer": "Belgrade",
     "distractors": [
       "Zagreb",
-      "Novi Sad",
+      "Ljubljana",
       "Sarajevo"
     ],
     "explanation": "The Kalemegdan fortress overlooks the confluence, and the Serbian name Beograd means 'white city'. The site has been fought over by Romans, Ottomans and Habsburgs because it controls two major rivers.",
@@ -2750,9 +2750,9 @@
     "question": "Which capital on the Dnieper River was the centre of the medieval realm of Rus?",
     "answer": "Kyiv",
     "distractors": [
-      "Odesa",
-      "Lviv",
-      "Dnipro"
+      "Minsk",
+      "Vilnius",
+      "Chișinău"
     ],
     "explanation": "Prince Volodymyr adopted Orthodox Christianity here in 988, an event that shaped Russia, Ukraine and Belarus. The Mongols destroyed the city in 1240, and its golden-domed Saint Sophia Cathedral dates from the eleventh century.",
     "hook": "Kyiv: where the Rus took their faith."
@@ -2778,9 +2778,9 @@
     "question": "Which capital sits in a mountain valley just inland from the Caribbean coast, below El Ávila National Park?",
     "answer": "Caracas",
     "distractors": [
-      "Maracaibo",
-      "Valencia",
-      "Barquisimeto"
+      "Bogotá",
+      "Quito",
+      "Panama City"
     ],
     "explanation": "A coastal range separates the city from the sea, so reaching the beach means a drive over the hills or through tunnels. Simón Bolívar, the liberator of much of South America, was born here in 1783.",
     "hook": "Bolívar's birthplace, tucked behind a mountain wall."
@@ -2792,9 +2792,9 @@
     "question": "Which capital, founded by the Spanish in the 1720s as a stronghold against Portugal, sits on the northern shore of the Rio de la Plata?",
     "answer": "Montevideo",
     "distractors": [
-      "Punta del Este",
-      "Colonia del Sacramento",
-      "Salto"
+      "Buenos Aires",
+      "Asunción",
+      "Santiago"
     ],
     "explanation": "Spanish governor Bruno Mauricio de Zabala founded it in 1726 (the Spanish had taken the site in 1724) to check Portuguese settlement at nearby Colonia del Sacramento. It is the southernmost national capital on the South American mainland.",
     "hook": "A Spanish fort built to keep Portugal out."
@@ -2820,9 +2820,9 @@
     "question": "Which capital, founded in 1537 on the Paraguay River, is one of the oldest cities in South America?",
     "answer": "Asunción",
     "distractors": [
-      "Ciudad del Este",
-      "Encarnación",
-      "Villarrica"
+      "Montevideo",
+      "Sucre",
+      "Buenos Aires"
     ],
     "explanation": "Spanish settlers founded it on the Feast of the Assumption, 15 August, which gives it its name. It is nicknamed the 'Mother of Cities' because expeditions from here later refounded Buenos Aires in 1580.",
     "hook": "Assumption Day gave the Mother of Cities her name."
@@ -2988,7 +2988,7 @@
     "question": "Which sprawling desert capital, whose Arabic name means 'The Gardens', grew around an oasis in central Arabia and now counts more than seven million residents?",
     "answer": "Riyadh",
     "distractors": [
-      "Jeddah",
+      "Kuwait City",
       "Doha",
       "Muscat"
     ],
@@ -3016,8 +3016,8 @@
     "question": "Backed by the snow-capped Alborz Mountains — where residents can ski less than an hour from the subway — which Middle Eastern capital replaced Isfahan and Shiraz in 1786?",
     "answer": "Tehran",
     "distractors": [
-      "Tabriz",
-      "Mashhad",
+      "Ankara",
+      "Amman",
       "Baghdad"
     ],
     "explanation": "Qajar founder Agha Mohammad Khan chose the then-small town of Tehran in 1786 for its strategic crossroads below the Caspian passes. Today cable cars whisk Tehranis straight from northern suburbs up Mount Tochal's 3,900-metre ridge.",
@@ -3044,9 +3044,9 @@
     "question": "Designed by Greek modernist planner Constantinos Doxiadis beside the Margalla Hills in 1960, which purpose-built capital replaced coastal Karachi?",
     "answer": "Islamabad",
     "distractors": [
-      "Lahore",
-      "Rawalpindi",
-      "Peshawar"
+      "New Delhi",
+      "Kabul",
+      "Dhaka"
     ],
     "explanation": "Pakistan built Islamabad on a tidy grid of numbered and lettered sectors (F-6, G-7) right next to military garrison city Rawalpindi. Its giant four-minaret Faisal Mosque, shaped like a Bedouin tent, is among the largest in the world.",
     "hook": "Grid sectors and a tent-shaped mosque: Islamabad replaced Karachi in the 1960s."
@@ -3072,9 +3072,9 @@
     "question": "Which West African capital is famed worldwide for its Ga craftspeople who carve whimsical 'fantasy coffins' shaped like fish, cars, chilli peppers or aeroplanes?",
     "answer": "Accra",
     "distractors": [
-      "Lagos",
+      "Abuja",
       "Dakar",
-      "Abidjan"
+      "Lomé"
     ],
     "explanation": "In the Teshie and Nungua suburbs of Accra, workshops have carved bespoke figural coffins since the 1950s to celebrate a person's trade or dream in the afterlife. Several now sit in international contemporary art museums.",
     "hook": "Carved fish, aeroplanes and chillies: Accra's famous fantasy coffins."
@@ -3186,7 +3186,7 @@
     "distractors": [
       "Tunis",
       "Tripoli",
-      "Tangier"
+      "Rabat"
     ],
     "explanation": "The winding medieval lanes of Algiers' Casbah tumbled down toward the harbour long before French colonial boulevards lined the waterfront — and starred in Gillo Pontecorvo's landmark 1966 film The Battle of Algiers.",
     "hook": "Whitewashed terraces and its famous Casbah define Algiers."
@@ -3226,9 +3226,9 @@
     "question": "Which North African capital sits close to the ruins of ancient Carthage?",
     "answer": "Tunis",
     "distractors": [
-      "Sfax",
-      "Sousse",
-      "Bizerte"
+      "Algiers",
+      "Tripoli",
+      "Rabat"
     ],
     "explanation": "Carthage, founded by Phoenicians and destroyed by Rome in 146 BCE, now lies in a seaside suburb of the capital. The city's medina is a World Heritage site.",
     "hook": "Carthage was razed, but its ruins now sit in Tunis's suburbs."
@@ -5719,7 +5719,7 @@
     "answer": "Regina",
     "distractors": [
       "Winnipeg",
-      "Saskatoon",
+      "Victoria",
       "Edmonton"
     ],
     "explanation": "Princess Louise — Queen Victoria's daughter and wife of Canada's Governor General — suggested 'Regina' (Latin for Queen) to replace the gruesome frontier nickname. Today it is also home to the Royal Canadian Mounted Police training academy.",
@@ -5887,7 +5887,7 @@
     "answer": "Whitehorse",
     "distractors": [
       "Yellowknife",
-      "Dawson City",
+      "Edmonton",
       "Iqaluit"
     ],
     "explanation": "Named for the frothy White Horse Rapids — now submerged beneath a hydroelectric dam — the railway terminus overtook boomtown Dawson City to become Yukon's capital in 1953. It also boasts one of the cleanest air records of any city on Earth.",

@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Layers, X } from 'lucide-react';
 import data from '../../data/fourbyfour.json';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
@@ -14,6 +15,12 @@ import { clockSetter, useRoundClock } from '../shared/useRoundClock';
 
 const MISTAKES = 4;
 const LEVEL_EMOJI = { 1: '🟨', 2: '🟩', 3: '🟦', 4: '🟪' };
+const MARK_LEVELS = [
+  { id: 1, name: 'Yellow' },
+  { id: 2, name: 'Green' },
+  { id: 3, name: 'Blue' },
+  { id: 4, name: 'Purple' }
+];
 
 const boardOf = (g) => `connections:${g.daily ? 'daily' : 'random'}`;
 
@@ -63,7 +70,7 @@ export default function FourByFour({ stats, times = {}, onRoundComplete, onExit 
       puzzle.groups.flatMap((g, gi) => g.items.map((text) => ({ text, group: gi }))),
       makeRng(hashString(`${index}:${Date.now()}`))
     );
-    setGame({ daily, date, index, puzzle, tiles, selected: [], solved: [], mistakes: 0, message: null, over: false, guesses: [], clock: newClock() });
+    setGame({ daily, date, index, puzzle, tiles, selected: [], solved: [], mistakes: 0, message: null, over: false, guesses: [], marks: {}, clock: newClock() });
   };
 
   if (!game) {
@@ -116,11 +123,90 @@ export default function FourByFour({ stats, times = {}, onRoundComplete, onExit 
 
 function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
   const { puzzle, tiles, selected, solved, mistakes, message, over } = game;
+  const marks = game.marks || {};
   const [shaking, setShaking] = useState(false);
+  const [paintColor, setPaintColor] = useState(null);
+  const holdTimerRef = useRef(null);
+  const holdStartRef = useRef(null);
+  const suppressClickRef = useRef(null);
   const remaining = useMemo(() => tiles.filter((t) => !solved.includes(t.group)), [tiles, solved]);
+
+  useEffect(() => () => {
+    if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+  }, []);
+
+  const setTileMark = (text, nextColor) => {
+    setGame((prev) => {
+      if (!prev || prev.over) return prev;
+      const cur = prev.marks || {};
+      const next = { ...cur };
+      if (!nextColor) delete next[text];
+      else next[text] = nextColor;
+      return { ...prev, marks: next };
+    });
+  };
+
+  const cycleMark = (text) => {
+    if (over) return;
+    if (paintColor) {
+      setTileMark(text, marks[text] === paintColor ? null : paintColor);
+      return;
+    }
+    const cur = marks[text] || 0;
+    const next = cur >= 4 ? null : cur + 1;
+    setTileMark(text, next);
+  };
+
+  const cancelHold = () => {
+    if (holdTimerRef.current) {
+      clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    holdStartRef.current = null;
+  };
+
+  const onTilePointerDown = (e, text) => {
+    if (over || e.button === 2) return;
+    cancelHold();
+    holdStartRef.current = { x: e.clientX, y: e.clientY };
+    holdTimerRef.current = setTimeout(() => {
+      holdTimerRef.current = null;
+      suppressClickRef.current = text;
+      cycleMark(text);
+    }, 380);
+  };
+
+  const onTilePointerMove = (e) => {
+    if (!holdStartRef.current || !holdTimerRef.current) return;
+    if (Math.hypot(e.clientX - holdStartRef.current.x, e.clientY - holdStartRef.current.y) > 8) {
+      cancelHold();
+    }
+  };
+
+  const groupByMark = () => {
+    const sorted = [...tiles].sort((a, b) => {
+      const ma = marks[a.text] || 9;
+      const mb = marks[b.text] || 9;
+      return ma - mb;
+    });
+    setGame({ ...game, tiles: sorted, message: null });
+  };
+
+  const clearMarks = () => {
+    setPaintColor(null);
+    setGame({ ...game, marks: {}, message: null });
+  };
 
   const toggle = (text) => {
     if (over) return;
+    if (suppressClickRef.current === text) {
+      suppressClickRef.current = null;
+      return;
+    }
+    if (paintColor) {
+      setTileMark(text, marks[text] === paintColor ? null : paintColor);
+      return;
+    }
     const has = selected.includes(text);
     if (!has && selected.length === 4) return;
     setGame({ ...game, selected: has ? selected.filter((s) => s !== text) : [...selected, text], message: null });
@@ -141,7 +227,9 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
       const nextSolved = [...solved, groupsHit[0]];
       const won = nextSolved.length === 4;
       const time = won && clock ? { ...finishClock(clock), board: boardOf(game) } : null;
-      const next = { ...game, solved: nextSolved, found: nextSolved.length, selected: [], guesses, message: null, over: won, ...(time ? { time } : {}) };
+      const nextMarks = { ...marks };
+      for (const s of selected) delete nextMarks[s];
+      const next = { ...game, solved: nextSolved, found: nextSolved.length, selected: [], marks: nextMarks, guesses, message: null, over: won, ...(time ? { time } : {}) };
       setGame(next);
       if (won) onFinish(next, true);
       return;
@@ -256,6 +344,7 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
       <div className="fbf-grid">
         {remaining.map((t) => {
           const picked = selected.includes(t.text);
+          const mark = marks[t.text];
           return (
             <AnswerRow
               key={t.text}
@@ -263,12 +352,55 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
               type="button"
               className={`fbf-tile${picked && shaking ? ' fbf-shake' : ''}`}
               aria-pressed={picked}
+              data-mark={mark || undefined}
+              title="Right-click or hold to colour-mark"
               onClick={() => toggle(t.text)}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                cancelHold();
+                cycleMark(t.text);
+              }}
+              onPointerDown={(e) => onTilePointerDown(e, t.text)}
+              onPointerMove={onTilePointerMove}
+              onPointerUp={cancelHold}
+              onPointerCancel={cancelHold}
+              onPointerLeave={cancelHold}
             >
               {t.text}
             </AnswerRow>
           );
         })}
+      </div>
+
+      <div className="fbf-marks-bar" role="toolbar" aria-label="Pencil marks">
+        <span className="fbf-marks-label">Mark</span>
+        <div className="fbf-swatches">
+          {MARK_LEVELS.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className="fbf-swatch"
+              data-level={m.id}
+              aria-pressed={paintColor === m.id}
+              aria-label={paintColor === m.id ? `Stop marking ${m.name}` : `Mark tiles ${m.name}`}
+              title={paintColor === m.id ? `Stop marking ${m.name}` : `Paint ${m.name} (or right-click / hold a tile)`}
+              onClick={() => setPaintColor((c) => (c === m.id ? null : m.id))}
+            />
+          ))}
+        </div>
+        {Object.keys(marks).length > 1 && (
+          <button type="button" className="fbf-mark-btn" onClick={groupByMark} title="Sort marked tiles together by colour">
+            <Layers size={13} aria-hidden="true" /> Group
+          </button>
+        )}
+        {Object.keys(marks).length > 0 && (
+          <button type="button" className="fbf-mark-btn" onClick={clearMarks} title="Clear all colour marks">
+            <X size={13} aria-hidden="true" /> Clear
+          </button>
+        )}
+        {paintColor && (
+          <span className="fbf-marks-hint">Tap tiles to tag · tap colour again to pick</span>
+        )}
       </div>
 
       <p className="game-board-msg" data-tone={message?.tone === 'bad' ? 'bad' : undefined} role="status" aria-live="polite">
