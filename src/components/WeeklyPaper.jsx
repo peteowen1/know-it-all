@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Mic, Play, RotateCcw, Sparkles } from 'lucide-react';
 import QuizSimulator from './QuizSimulator';
 import { Button, Card, Pill } from './ui';
 import { buildWeeklyPaper, themeForWeek } from '../lib/quizBuilder';
+import { fetchWeeklyStats, submitWeeklyStats } from '../lib/communityStats';
 import { saturdayKey, addDaysToKey } from '../lib/dates';
 import { usePersistentState } from '../lib/persist';
 import { HowButton, HowPanel } from '../games/shared/HowItWorks';
@@ -37,7 +38,19 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
   const [open, setOpen] = usePersistentState('weekly_open', null); // week key being played
   const [runId, setRunId] = usePersistentState('weekly_run', 0);
   const [openMode, setOpenMode] = usePersistentState('weekly_mode', null);
+  const [communityStats, setCommunityStats] = useState({});
   const paper = useMemo(() => (open ? buildWeeklyPaper(open) : null), [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    let alive = true;
+    fetchWeeklyStats(open).then((s) => {
+      if (alive) setCommunityStats(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [open]);
 
   if (paper) {
     const first = scores[open];
@@ -50,6 +63,7 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
         key={`weekly-${open}-${runId}`}
         questions={paper.questions}
         rounds={paper.rounds}
+        communityStats={communityStats}
         seed={paper.seed}
         saveAs="weekly"
         roundDate={open}
@@ -62,7 +76,12 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
             : `Five rounds of five, easy to hard${tLabel ? ` · Round 3: ${tLabel}` : ''}. Same paper for everyone this week.`
         }
         onComplete={(result) => {
-          if (counts) onComplete(result);
+          if (counts) {
+            onComplete(result);
+            submitWeeklyStats(open, result.answers).then((updated) => {
+              if (updated) setCommunityStats(updated);
+            });
+          }
           onPaperDone(open, result);
         }}
         onMissed={counts ? onMissed : undefined}

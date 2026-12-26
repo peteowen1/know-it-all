@@ -14,7 +14,9 @@ import { addSeen, coerceSeen, countSeen } from './lib/seen.js';
 import BANK_STATS from './data/bankStats.json';
 import { localDateKey, previousDateKey } from './lib/dates';
 import { advanceStreak } from './lib/streak';
-import { onDailyDone, firstFinish } from './lib/dailyDone';
+import { ArrowRight, Check, Coffee } from 'lucide-react';
+import { onDailyDone, firstFinish, dailyDoneToday } from './lib/dailyDone';
+import { coffeeRunGames } from './lib/coffeeRun';
 import { normaliseVault, recordMiss, recordHit, dueEntries, vaultSummary } from './lib/scheduler';
 import { readChallengeFromUrl, clearChallengeFromUrl } from './lib/transfer';
 import { pathForTab, tabForPath } from './lib/route';
@@ -56,6 +58,8 @@ const ClueLadder = lazy(() => import('./games/clueladder/ClueLadder'));
 const TwinFlags = lazy(() => import('./games/twinflags/TwinFlags'));
 const Scramble = lazy(() => import('./games/scramble/Scramble'));
 const OneWord = lazy(() => import('./games/oneword/OneWord'));
+const CloseEnough = lazy(() => import('./games/estimate/CloseEnough'));
+const WhatComesFourth = lazy(() => import('./games/sequence/WhatComesFourth'));
 
 // The quiz builder pulls in the whole question bank, so it is imported when a
 // quiz is first needed rather than at startup. The promise is shared.
@@ -555,6 +559,8 @@ export default function App() {
     'twin-flags': () => <TwinFlags {...play} />,
     scramble: () => <Scramble {...play} />,
     'one-word': () => <OneWord {...play} />,
+    'close-enough': () => <CloseEnough {...play} />,
+    'what-comes-4th': () => <WhatComesFourth {...play} />,
     vocab: () => <WordPlay {...play} onAnswer={handleGameAnswer} />,
     pointless: () => <Obscure {...play} />,
     'year-guess': () => <NameTheYear {...play} {...mode} />,
@@ -725,6 +731,22 @@ export default function App() {
     if (!known || emptyRound) setActiveTab('home', { replace: true });
   }, [known, emptyRound, setActiveTab]);
 
+  // Seamless Coffee Run chaining: when you finish one of your 3 Coffee Run
+  // dailies today, show a slim one-tap bar to jump straight to the next leg.
+  const [dailyTick, setDailyTick] = useState(0);
+  useEffect(() => onDailyDone(() => setDailyTick((n) => n + 1)), []);
+  const coffeeBanner = useMemo(() => {
+    void dailyTick;
+    if (activeTab === 'home') return null;
+    const run = coffeeRunGames(pinned);
+    if (!run.some((g) => g.tab === activeTab)) return null;
+    const done = dailyDoneToday();
+    if (!done.has(activeTab)) return null;
+    const doneCount = run.filter((g) => done.has(g.tab)).length;
+    const nextLeg = run.find((g) => !done.has(g.tab)) || null;
+    return { doneCount, total: run.length, nextLeg };
+  }, [activeTab, pinned, dailyTick]);
+
   return (
     <div className="app-layout">
       <Header
@@ -738,6 +760,28 @@ export default function App() {
       />
 
       <main className="main-content">
+        {coffeeBanner && (
+          <div className="coffee-chain-bar" role="status">
+            <span className="coffee-chain-text">
+              <Coffee size={15} aria-hidden="true" />
+              <strong>Coffee Run {coffeeBanner.doneCount}/{coffeeBanner.total}</strong>
+              {coffeeBanner.nextLeg ? ` · Up next: ${coffeeBanner.nextLeg.title}` : ' · All done!'}
+            </span>
+            {coffeeBanner.nextLeg ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => setActiveTab(coffeeBanner.nextLeg.tab)}
+              >
+                Next game <ArrowRight size={14} aria-hidden="true" />
+              </button>
+            ) : (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={goHome}>
+                <Check size={14} aria-hidden="true" /> Back to Hub
+              </button>
+            )}
+          </div>
+        )}
         {/* The game's "How it works" (?) on its start and play screens; keyed so it starts closed in each game. */}
           <HowProvider key={activeTab} gameId={GAMES.find((g) => g.tab === activeTab)?.id}>
             <Suspense fallback={waiting}>{known ? TABS[activeTab]() : null}</Suspense>

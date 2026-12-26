@@ -46,8 +46,14 @@ import { pathForTab, tabForPath } from '../src/lib/route.js';
 import { GAMES } from '../src/games/registry.js';
 import { adoptAccount, diffSnapshot, planPull, mergeSnapshots, rebaseSnapshots, resolveConflicts, tombstoneWrites, hasProgress, isSyncedKey } from '../src/lib/syncCore.js';
 import {
-  loadSources, buildGroups, countryLookup, findOverlaps, indexByLabel, tileFits, countSolutions, isFair, hidingWord, HIDDEN, TRAPS, GAPS, GAP_HERRINGS, norm as fbfNorm, MAX_PUZZLES_PER_ITEM, MAX_PUZZLES_PER_LABEL
+  loadSources, buildGroups, countryLookup, findOverlaps, indexByLabel, countSolutions, isFair, hidingWord, HIDDEN, TRAPS, norm as fbfNorm, MAX_PUZZLES_PER_ITEM, MAX_PUZZLES_PER_LABEL
 } from './lib/fbfGroups.mjs';
+import { MISSING_LINKS } from '../src/data/missingLinks.js';
+import { buildLinkRounds as buildCuratedLinks } from '../src/games/missinglink/linkLogic.js';
+import { ESTIMATIONS } from '../src/data/estimations.js';
+import { buildEstimateRounds, scoreEstimate } from '../src/games/estimate/estimateLogic.js';
+import { SEQUENCES } from '../src/data/sequences.js';
+import { buildSequenceRounds, sequencePoints } from '../src/games/sequence/sequenceLogic.js';
 import { finishAccepts, sharedForms } from './lib/listAccept.mjs';
 import { staleReasons, entryFaults, reviewChecks, RECHECK_DAYS } from './lib/factChecks.mjs';
 import { leftOutByRule } from './lib/famousRules.mjs';
@@ -2065,6 +2071,58 @@ test('lists: curated lists ship with monarchs, NZ PMs, AU Governors-General and 
   assert.equal(LISTS.ukMonarch.terms.at(-1).name, 'Charles III');
   assert.equal(LISTS.nzPM.terms.at(-1).name, 'Christopher Luxon');
   assert.equal(LISTS.auGG.terms.at(-1).name, 'Sam Mostyn');
+});
+
+test('missing link: 120 handcrafted links with 4 distinct clues and 3 distinct decoys each', () => {
+  assert.ok(MISSING_LINKS.length >= 120);
+  const ids = new Set();
+  for (const m of MISSING_LINKS) {
+    assert.ok(!ids.has(m.id), `duplicate id ${m.id}`);
+    ids.add(m.id);
+    assert.equal(m.clues.length, 4, m.id);
+    assert.equal(new Set(m.clues.map((c) => c.toLowerCase())).size, 4, m.id);
+    assert.equal(m.decoys.length, 3, m.id);
+    assert.equal(new Set([m.link, ...m.decoys].map((x) => x.toLowerCase())).size, 4, m.id);
+  }
+  const rounds = buildCuratedLinks(MISSING_LINKS, { seed: '2026-12-27' });
+  assert.equal(rounds.length, 5);
+  assert.equal(rounds[0].options.length, 4);
+  assert.ok(rounds[0].correctIndex >= 0 && rounds[0].correctIndex < 4);
+});
+
+test('close enough: 100 valid estimations and smooth proximity scoring', () => {
+  assert.ok(ESTIMATIONS.length >= 100);
+  const ids = new Set();
+  for (const e of ESTIMATIONS) {
+    assert.ok(!ids.has(e.id), `dup ${e.id}`);
+    ids.add(e.id);
+    assert.ok(e.answer >= e.min && e.answer <= e.max, `${e.id}: answer ${e.answer} outside [${e.min}, ${e.max}]`);
+  }
+  const sample = ESTIMATIONS[0];
+  assert.equal(scoreEstimate(sample.answer, sample), 100);
+  assert.ok(scoreEstimate(Math.round(sample.answer * 1.1), sample) >= 85);
+  assert.ok(scoreEstimate(Math.round(sample.answer * 3), sample) < 20);
+  const daily = buildEstimateRounds(ESTIMATIONS, { seed: '2026-12-27' });
+  assert.equal(daily.length, 5);
+  assert.deepEqual(daily, buildEstimateRounds(ESTIMATIONS, { seed: '2026-12-27' }));
+});
+
+test('what comes 4th: 80 handcrafted sequences with 3 clues, valid 4th answer, and 5/3/2 scoring', () => {
+  assert.ok(SEQUENCES.length >= 80);
+  assert.equal(sequencePoints(1), 5);
+  assert.equal(sequencePoints(2), 3);
+  assert.equal(sequencePoints(3), 2);
+  const ids = new Set();
+  for (const s of SEQUENCES) {
+    assert.ok(!ids.has(s.id), `dup ${s.id}`);
+    ids.add(s.id);
+    assert.equal(s.clues.length, 3, s.id);
+    assert.equal(s.decoys.length, 3, s.id);
+    assert.equal(new Set([s.answer, ...s.decoys].map((x) => x.toLowerCase())).size, 4, s.id);
+  }
+  const daily = buildSequenceRounds(SEQUENCES, { seed: '2026-12-27' });
+  assert.equal(daily.length, 5);
+  assert.equal(daily[0].options.length, 4);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

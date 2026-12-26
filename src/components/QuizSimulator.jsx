@@ -10,6 +10,7 @@ import { challengeUrl } from '../lib/transfer';
 import { dailyShare, shareDayOf } from '../lib/share';
 import { localDateKey } from '../lib/dates';
 import { FLAG_REASONS, clearFlag, setFlag, setPref, useFlags, usePrefs } from '../lib/prefs';
+import { playSound } from '../lib/sound';
 
 // The rounds everyone gets the same: a result worth sharing.
 const DAILY_SHARE = { daily: dailyShare('Daily five', 'daily'), weekly: dailyShare('Saturday paper', 'weekly') };
@@ -61,6 +62,7 @@ function QuizTimer({ initial, onTick, hidden = false }) {
 export default function QuizSimulator({
   questions,
   rounds = null,
+  communityStats = null,
   seed,
   roundDate = null,
   title = null,
@@ -191,8 +193,10 @@ export default function QuizSimulator({
     ]);
     if (isCorrect) {
       setScore((s) => s + 1);
+      playSound('correct');
       onCorrect?.(question.id);
     } else {
+      playSound('wrong');
       onMissed?.(question);
     }
   };
@@ -416,6 +420,13 @@ export default function QuizSimulator({
         )
       : undefined;
 
+    const hardestCommunity = communityStats
+      ? playedList
+          .map((q, i) => ({ q, i, stat: communityStats[q.id] }))
+          .filter((x) => x.stat && x.stat.plays >= 3)
+          .sort((a, b) => a.stat.pct - b.stat.pct)[0]
+      : null;
+
     const allExpanded = Object.keys(expanded).length === total && Object.values(expanded).every(Boolean);
     const today = shareDayOf(saveAs === 'daily' ? roundDate : null);
     const eyebrow = `${title ?? (suddenDeath ? 'Sudden death' : 'Quiz round')}${saveAs === 'weekly' ? '' : ` · ${today}`}`;
@@ -528,6 +539,16 @@ export default function QuizSimulator({
           <div><dt>Per question</dt><dd>{formatTime(Math.round(seconds / Math.max(1, total)))}</dd></div>
           <div><dt>{wager ? 'Points' : 'Added to vault'}</dt><dd>{wager ? wagerPoints : missedCount}</dd></div>
         </dl>
+
+        {hardestCommunity && (
+          <p className="quiz-note">
+            <Sparkles size={18} aria-hidden="true" />
+            <span>
+              <strong>Hardest question this week: Q{hardestCommunity.i + 1}</strong> — only{' '}
+              {hardestCommunity.stat.pct}% of players got it right ({hardestCommunity.stat.plays} played).
+            </span>
+          </p>
+        )}
 
         {weakest && (
           <p className="quiz-note">
@@ -967,7 +988,16 @@ export default function QuizSimulator({
 
         {answered && mode !== 'host' && (
           <div className="explain">
-            <span className="eyebrow">Why</span>
+            <div className="explain-head">
+              <span className="eyebrow">Why</span>
+              {communityStats?.[current.id]?.plays >= 3 && (
+                <Pill variant="neutral">
+                  {communityStats[current.id].pct <= 35
+                    ? `Only ${communityStats[current.id].pct}% of players got this`
+                    : `${communityStats[current.id].pct}% of players got this`}
+                </Pill>
+              )}
+            </div>
             <p className="explain-text">{current.explanation}</p>
             <p className="tip"><strong>Remember it:</strong> {current.hook}</p>
             <div className="q-tools">

@@ -5,14 +5,14 @@
 
 export const HOW_IT_WORKS = {
   weekly: {
-    play: 'Twenty-five questions in paper order: eight easy, ten medium, seven hard, with no more than three from any one category. Switch between multiple choice and Recall as you go.',
-    score: 'One point per right answer. Your first score each week is the one kept, so replays do not change it. A finished paper counts towards your streak.',
-    source: 'The weekend quiz question bank. The paper is picked from the date, so everyone gets the same one, and a new paper starts every Saturday.'
+    play: 'Twenty-five questions across five rounds of five, including a weekly Themed Five or Only Connect-style Mystery Connection in Round 3. Switch between multiple choice, Recall, or Host mode to read aloud.',
+    score: 'One point per right answer. Your first score each week is the one kept, so replays and Host mode do not change it. A finished paper counts towards your streak.',
+    source: 'The weekend quiz question bank plus 52 handcrafted weekly theme rounds, picked deterministically from the Saturday date so everyone gets the same paper.'
   },
   quiz: {
-    play: 'Choose how many questions, which categories and how hard, then answer. Multiple choice gives four options; Recall shows none, so you answer in your head and reveal.',
-    score: 'One point per right answer. Questions you miss go into the Vault to come back later, and a finished quiz counts towards your streak.',
-    source: 'A bank of over 4,700 general-knowledge questions in ten categories, each with an explanation and a memory hook. Questions you have seen recently are skipped where possible, so they rarely repeat.'
+    play: 'Choose how many questions, which categories and how hard, then answer. Multiple choice gives four options; Recall shows none, so you answer in your head and reveal; Host mode lets you read aloud with a couch scoreboard.',
+    score: 'One point per right answer (or +2 / -1 on Double or Nothing tokens). Questions you miss go into the Vault to come back later, and a finished quiz counts towards your streak.',
+    source: 'A bank of 4,900+ general-knowledge questions in ten categories, each with an explanation and a memory hook. Questions you have seen recently are skipped where possible, so they rarely repeat.'
   },
   daily: {
     play: 'Five questions, the same for everyone today. A new set starts at midnight where you are.',
@@ -75,9 +75,9 @@ export const HOW_IT_WORKS = {
     source: 'A hand-checked word list in families of related words, each with its meaning.'
   },
   connections: {
-    play: 'Sixteen answers hide four groups of four. Pick four that belong together. Four mistakes and you are out. Watch for red herrings: an answer that seems to fit two groups, or four that look like a group and are not one.',
+    play: 'Sixteen crisp words hide four groups of four (Yellow to Purple). Pick four that belong together. Four mistakes and you are out. Watch for red herrings that seem to fit two groups.',
     score: 'Solved or not. Today\'s puzzle counts once a day, however often you replay it; each random puzzle counts.',
-    source: 'Built from the flags, capitals, charts, films, TV and famous-names data, plus a hand-written list of phrases to complete ("Red ___"), and checked so that every puzzle has exactly one solution.'
+    source: '120 handcrafted NYT Connections / Only Connect-style boards covering synonyms, lateral categories, Australian culture and wordplay.'
   },
   timeline: {
     play: 'Five events. Put them in order, oldest at the top.',
@@ -95,9 +95,9 @@ export const HOW_IT_WORKS = {
     source: 'Rarity is measured, not guessed: population for countries and capitals, Wikipedia readership for people, chart points for songs, box office for films.'
   },
   'missing-link': {
-    play: 'Four clues appear one at a time, rarest first. Pick what links them.',
+    play: 'Four clues appear one at a time, most cryptic first. Pick what links them, or toggle Recall to hide the four options and call it Only Connect style.',
     score: '4 points after one clue, down to 1 after all four. A wrong guess scores nothing.',
-    source: 'The same categories as Obscure-est.'
+    source: '120 handcrafted Only Connect-style progressive links across wordplay, Australian trivia, sport, science and culture.'
   },
   'clue-ladder': {
     play: 'A fact with the answer blanked out, then a memory hook, then the question, then four options. Fill the blanks as early as you can.',
@@ -148,5 +148,15 @@ export const HOW_IT_WORKS = {
     play: 'A clue word has each letter marked: right spot, in the word but in the wrong spot, or not in the word. A letter that comes twice in the clue is marked only as many times as the answer has it. Only one word in the list fits all five marks. Type it. A wrong word can be tried again, and a word that is not in the list does not count as a guess.',
     score: 'A word is worth 3 points at the first try, 2 after one wrong guess, 1 after more, and 0 if you ask to be shown it: 15 in all. The round is timed. Today\'s five count once a day, however often you replay them; each random five counts.',
     source: 'A list of about 6,500 five-letter words (the SCOWL word lists, every spelling). Answers are common words in Australian spelling, and each puzzle is checked so that exactly one word in the list fits.'
+  },
+  'close-enough': {
+    play: 'Five surprising real-world numbers a day. Drag the slider or type your exact estimate, then lock it in to see how close you landed.',
+    score: 'Up to 100 points per question (500 max). Exact answers score 100; closer guesses score higher on a smooth proximity scale.',
+    source: '100 handcrafted numeric trivia and Fermi estimation challenges across Australian landmarks, science, sport, history and world geography.'
+  },
+  'what-comes-4th': {
+    play: 'Three clues from an ordered sequence appear one at a time. Call what comes 4th as early as you dare, using either four options or Recall mode.',
+    score: '5 points after one clue, 3 after two clues, 2 after three clues (25 max). A wrong call scores 0 and reveals the rule.',
+    source: '80 handcrafted Only Connect-style sequences spanning Australian history, sport, science, pop culture and wordplay.'
   }
 };

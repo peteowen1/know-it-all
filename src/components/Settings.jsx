@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Check, Clipboard, Clock, Film, Flag, Monitor, Moon, Sparkles, Sun, Trash2 } from 'lucide-react';
+import { Check, Clipboard, Clock, Film, Flag, Monitor, Moon, Sparkles, Sun, Trash2, Volume2, VolumeX } from 'lucide-react';
 import { LOOKS, setLook, setMode, useTheme } from '../lib/theme';
 import { FLAG_REASONS, clearAllFlags, clearFlag, setPref, useFlags, usePrefs } from '../lib/prefs';
+import { playSound } from '../lib/sound';
 import { Button, Chip, Pill } from './ui';
 
 const MODES = [
@@ -90,6 +91,27 @@ export default function Settings() {
             </Chip>
             <Chip active={prefs.quietMode} onClick={() => setPref({ quietMode: true })}>
               Quiet mode
+            </Chip>
+          </div>
+        </div>
+
+        <div className="pref-row">
+          <div className="pref-info">
+            <strong>Sound effects</strong>
+            <span>Subtle soft chimes on right and wrong answers (off by default).</span>
+          </div>
+          <div className="chip-row" role="group" aria-label="Sound effects">
+            <Chip active={!prefs.soundEffects} onClick={() => setPref({ soundEffects: false })}>
+              <VolumeX size={15} aria-hidden="true" /> Off
+            </Chip>
+            <Chip
+              active={prefs.soundEffects}
+              onClick={() => {
+                setPref({ soundEffects: true });
+                playSound('correct');
+              }}
+            >
+              <Volume2 size={15} aria-hidden="true" /> Subtle chimes
             </Chip>
           </div>
         </div>

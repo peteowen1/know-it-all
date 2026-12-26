@@ -7,13 +7,10 @@ import { getStored } from '../lib/storage';
 import { unfinishedRounds } from '../lib/unfinished';
 import { prefetchDailyBundle } from '../lib/prefetch';
 import { shareDay, shareOrCopy } from '../lib/share';
+import { coffeeRunGames, TODAY_TABS } from '../lib/coffeeRun';
 import GameIcon from './ui/GameIcon';
 import { Button } from './ui';
 import { dailyDoneToday } from '../lib/dailyDone';
-
-// The rounds that are the same for everyone, in the order the Today row shows them.
-const TODAY_TABS = ['daily', 'weekly', 'one-word', 'connections', 'clue-ladder', 'odd-one-out', 'who-am-i', 'missing-link', 'timeline', 'year-guess', 'pointless', 'match-curve'];
-const DEFAULT_COFFEE_TABS = ['daily', 'connections', 'clue-ladder'];
 
 /**
  * The home screen: every game, grouped by section. Each section sets its own
@@ -46,10 +43,7 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   const pinnedGames = pinned.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean);
 
   // Today's Coffee Run: 3 bite-sized dailies — adapts to pinned daily games if you pin them.
-  const dailyTabSet = new Set(TODAY_TABS.filter((t) => t !== 'weekly'));
-  const pinnedDailyTabs = pinnedGames.map((g) => g.tab).filter((t) => dailyTabSet.has(t));
-  const coffeeTabs = [...new Set([...pinnedDailyTabs, ...DEFAULT_COFFEE_TABS])].slice(0, 3);
-  const coffeeGames = coffeeTabs.map((tab) => GAMES.find((g) => g.tab === tab)).filter(Boolean);
+  const coffeeGames = coffeeRunGames(pinned);
   const coffeeDoneCount = coffeeGames.filter(isDone).length;
   const nextCoffee = coffeeGames.find((g) => !isDone(g)) || null;
 

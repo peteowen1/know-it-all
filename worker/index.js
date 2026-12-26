@@ -69,6 +69,8 @@ async function route(request, env, url) {
   if (pathname === '/api/auth/google' && method === 'POST') return signIn(request, env);
   if (pathname === '/api/auth/signout' && method === 'POST') return signOut(request, env);
   if (pathname.startsWith('/api/handoff/') && method === 'POST') return handoffTake(env, pathname.slice(13));
+  if (pathname === '/api/weekly-stats' && method === 'GET') return weeklyStatsGet(env, url.searchParams.get('week'));
+  if (pathname === '/api/weekly-stats' && method === 'POST') return weeklyStatsPost(request, env);
 
   const session = await sessionUser(request, env);
   const res = await signedInRoute(request, env, url, session?.sub || null);
@@ -377,6 +379,57 @@ async function handoffTake(env, id) {
     .bind(id, Date.now()).first();
   if (!row) return json({ error: 'That hand-over has expired or was already used.' }, 404);
   return json({ snapshot: JSON.parse(row.payload) });
+}
+
+// ------------------------------------------------------------ weekly stats
+
+const WEEK_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const Q_ID_RE = /^[A-Za-z0-9_-]{2,48}$/;
+
+async function readWeeklyStatsMap(env, weekKey) {
+  const { results } = await env.DB.prepare(
+    'SELECT q_id, plays, correct FROM weekly_question_stats WHERE week_key = ?'
+  ).bind(weekKey).all();
+  const stats = {};
+  for (const r of results) {
+    stats[r.q_id] = {
+      plays: r.plays,
+      correct: r.correct,
+      pct: r.plays ? Math.round((r.correct / r.plays) * 100) : 0
+    };
+  }
+  return stats;
+}
+
+async function weeklyStatsGet(env, week) {
+  if (!WEEK_KEY_RE.test(String(week || ''))) return json({ error: 'Invalid week key.' }, 400);
+  return json({ week, stats: await readWeeklyStatsMap(env, week) });
+}
+
+async function weeklyStatsPost(request, env) {
+  const body = await readJson(request, 16 * 1024);
+  const week = body?.week;
+  const list = body?.results;
+  if (!WEEK_KEY_RE.test(String(week || '')) || !Array.isArray(list) || !list.length || list.length > 30) {
+    return json({ error: 'Bad weekly stats payload.' }, 400);
+  }
+  const seen = new Set();
+  const stmts = [];
+  for (const item of list) {
+    const id = item?.id;
+    if (typeof id !== 'string' || !Q_ID_RE.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    const ok = item?.ok ? 1 : 0;
+    stmts.push(
+      env.DB.prepare(
+        `INSERT INTO weekly_question_stats (week_key, q_id, plays, correct) VALUES (?1, ?2, 1, ?3)
+         ON CONFLICT(week_key, q_id) DO UPDATE SET plays = plays + 1, correct = correct + excluded.correct`
+      ).bind(week, id, ok)
+    );
+  }
+  if (!stmts.length) return json({ error: 'No valid question ids.' }, 400);
+  await env.DB.batch(stmts);
+  return json({ week, stats: await readWeeklyStatsMap(env, week) });
 }
 
 // ------------------------------------------------------------------ helpers
