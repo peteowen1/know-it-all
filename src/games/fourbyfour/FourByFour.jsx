@@ -14,12 +14,12 @@ import { ClockPill, RoundTime } from '../shared/RoundClock';
 import { clockSetter, useRoundClock } from '../shared/useRoundClock';
 
 const MISTAKES = 4;
-const LEVEL_EMOJI = { 1: '🟨', 2: '🟩', 3: '🟦', 4: '🟪' };
+const LEVEL_EMOJI = { 1: '🟩', 2: '🟦', 3: '🟧', 4: '🟥' };
 const MARK_LEVELS = [
-  { id: 1, name: 'Yellow' },
-  { id: 2, name: 'Green' },
-  { id: 3, name: 'Blue' },
-  { id: 4, name: 'Purple' }
+  { id: 1, name: 'Mint' },
+  { id: 2, name: 'Cyan' },
+  { id: 3, name: 'Coral' },
+  { id: 4, name: 'Pink' }
 ];
 
 const boardOf = (g) => `connections:${g.daily ? 'daily' : 'random'}`;
@@ -285,7 +285,7 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
         hero={won ? (mistakes === 0 ? 'Perfect' : 'Solved') : 'Out of guesses'}
         verdict={won ? (mistakes === 0 ? 'Four groups, no mistakes.' : `Solved with ${mistakes} mistake${mistakes === 1 ? '' : 's'}.`) : 'Here are the four groups.'}
         celebrate={won && mistakes === 0}
-        shareRows={guessLevels.map((row) => row.map((lvl) => LEVEL_EMOJI[lvl] || '🟨').join(''))}
+        shareRows={guessLevels.map((row) => row.map((lvl) => LEVEL_EMOJI[lvl] || '🟩').join(''))}
         onPlayAgain={onAgain}
         share={game.daily ? dailyShare('Four by four', 'connections', game.date) : undefined}
         onChangeSettings={onSetup}

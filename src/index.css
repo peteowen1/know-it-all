@@ -39,12 +39,12 @@
   --accent-lab: #5fd0e0;
 
 
-  /* Four by four keeps its Connections hues, the one allowed extra palette */
-  --level-1: #f9df6d;
-  --level-2: #a0c35a;
-  --level-3: #b0c4ef;
-  --level-4: #ba81c5;
-  --on-level: #0b1120;
+  /* Four by four uses Know-It-All's own Risograph ink tiers: Mint -> Cyan -> Coral -> Pink */
+  --level-1: #3ddc97;
+  --level-2: #33c9ff;
+  --level-3: #ff8a5b;
+  --level-4: #ff5cbc;
+  --on-level: #15131f;
   --tile-picked: #e2e8f0;
   --on-tile-picked: #0b1120;
 

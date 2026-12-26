@@ -75,7 +75,7 @@ export const HOW_IT_WORKS = {
     source: 'A hand-checked word list in families of related words, each with its meaning.'
   },
   connections: {
-    play: 'Sixteen crisp words hide four groups of four (Yellow to Purple). Pick four that belong together; four mistakes and you are out. Right-click, hold a tile, or pick a colour dot below the board to pencil-mark tentative groups and sort them together.',
+    play: 'Sixteen crisp words hide four groups of four (Mint, Cyan, Coral and Pink, easiest to hardest). Pick four that belong together; four mistakes and you are out. Right-click, hold a tile, or pick a colour dot below the board to pencil-mark tentative groups and sort them together.',
     score: 'Solved or not. Today\'s puzzle counts once a day, however often you replay it; each random puzzle counts.',
     source: '120 handcrafted NYT Connections / Only Connect-style boards covering synonyms, lateral categories, Australian culture and wordplay.'
   },
