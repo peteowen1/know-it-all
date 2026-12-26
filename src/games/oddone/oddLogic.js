@@ -98,6 +98,27 @@ export function distance(three, odd) {
  */
 export function buildOddRounds(categories, { seed = Date.now(), count = ROUNDS } = {}) {
   const rand = makeRng(hashString(`oddone:${seed}`));
+  if (Array.isArray(categories) && categories[0]?.three) {
+    const kinds = new Set(categories.map((c) => c.kind));
+    const rounds = [];
+    const usedKinds = [];
+    for (const item of shuffle(categories, rand)) {
+      if (rounds.length === count) break;
+      if (usedKinds.includes(item.kind) && new Set(usedKinds).size < Math.min(4, kinds.size)) continue;
+      const options = shuffle([...item.three, item.odd], rand);
+      rounds.push({
+        id: item.id,
+        link: item.link,
+        oddLink: item.why,
+        why: item.why,
+        odd: item.odd,
+        options,
+        oddIndex: options.indexOf(item.odd)
+      });
+      usedKinds.push(item.kind);
+    }
+    return rounds;
+  }
   const usable = categories.filter((c) => !SKIP_FAMILIES.has(family(c.id)));
   const kinds = new Set(usable.map((c) => c.kind));
   const rounds = [];

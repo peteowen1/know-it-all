@@ -77,7 +77,7 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
         }
         onComplete={(result) => {
           if (counts) {
-            onComplete(result);
+            onComplete(result, open);
             submitWeeklyStats(open, result.answers).then((updated) => {
               if (updated) setCommunityStats(updated);
             });
@@ -118,14 +118,18 @@ export default function WeeklyPaper({ scores, onPaperDone, onComplete, onMissed,
           return (
             <li key={w} className="weekly-row" data-current={isCurrent}>
               <div className="weekly-when">
-                <strong>{isCurrent ? 'This week' : prettyShort(w)}</strong>
-                {isCurrent && <span className="weekly-date">{prettyShort(w)}</span>}
-                {tLabel && (
-                  <Pill>
-                    <Sparkles size={13} aria-hidden="true" /> {tLabel}
-                  </Pill>
-                )}
-                <Pill variant={s ? 'accent' : 'neutral'}>{s ? `${s.score}/${s.total}` : 'not yet'}</Pill>
+                <div className="weekly-title-line">
+                  <strong>{isCurrent ? 'This week' : prettyShort(w)}</strong>
+                  {isCurrent && <span className="weekly-date">{prettyShort(w)}</span>}
+                </div>
+                <div className="weekly-pills">
+                  {tLabel && (
+                    <Pill>
+                      <Sparkles size={13} aria-hidden="true" /> {tLabel}
+                    </Pill>
+                  )}
+                  <Pill variant={s ? 'accent' : 'neutral'}>{s ? `${s.score}/${s.total}` : 'not yet'}</Pill>
+                </div>
               </div>
               <div className="weekly-row-actions">
                 <Button

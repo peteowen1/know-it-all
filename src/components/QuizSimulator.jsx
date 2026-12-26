@@ -11,6 +11,8 @@ import { dailyShare, shareDayOf } from '../lib/share';
 import { localDateKey } from '../lib/dates';
 import { FLAG_REASONS, clearFlag, setFlag, setPref, useFlags, usePrefs } from '../lib/prefs';
 import { playSound } from '../lib/sound';
+import { newClock } from '../lib/roundClock';
+import BoardPanel from './BoardPanel';
 
 // The rounds everyone gets the same: a result worth sharing.
 const DAILY_SHARE = { daily: dailyShare('Daily five', 'daily'), weekly: dailyShare('Saturday paper', 'weekly') };
@@ -120,6 +122,7 @@ export default function QuizSimulator({
 
   const elapsedRef = useRef(saved?.seconds ?? 0);
   const [seconds, setSeconds] = useState(saved?.seconds ?? 0);
+  const [roundId] = useState(() => saved?.roundId || newClock().roundId);
   const onTick = useCallback((s) => {
     elapsedRef.current = s;
   }, []);
@@ -134,12 +137,12 @@ export default function QuizSimulator({
       id: String(saveId ?? seed),
       count: questions.length,
       index, selected, answered, answers, score, finished, mode, revealed, eliminated, usedFiftyFifty,
-      tokensLeft, wagerActive, teams, hostHits,
+      tokensLeft, wagerActive, teams, hostHits, roundId,
       seconds: elapsedRef.current
     });
   }, [
     saveSlot, saveId, seed, questions.length, index, selected, answered, answers, score,
-    finished, mode, revealed, eliminated, usedFiftyFifty, tokensLeft, wagerActive, teams, hostHits
+    finished, mode, revealed, eliminated, usedFiftyFifty, tokensLeft, wagerActive, teams, hostHits, roundId
   ]);
 
   const answerById = useMemo(() => new Map(answers.map((a) => [a.id, a])), [answers]);
@@ -273,18 +276,23 @@ export default function QuizSimulator({
   const teamScore = (teamId) =>
     Object.values(hostHits).reduce((n, row) => n + (row?.[teamId] ? 1 : 0), 0);
 
+  const boardId = saveAs === 'weekly' ? 'weekly:paper' : saveAs === 'daily' ? 'daily:five' : null;
+
   // Report solo results once (Host mode never pollutes personal stats/vault).
   useEffect(() => {
     if (!finished || completedRef.current || mode === 'host') return;
     completedRef.current = true;
     const playedQuestions = suddenDeath ? questions.slice(0, answers.length) : questions;
+    const ms = Math.max(1000, Math.round(elapsedRef.current * 1000));
+    const time = boardId ? { roundId, board: boardId, activeMs: ms, wallMs: ms } : null;
     onComplete?.({
       score,
       total: playedQuestions.length,
       answers,
-      questionIds: playedQuestions.map((q) => q.id)
+      questionIds: playedQuestions.map((q) => q.id),
+      ...(time ? { time } : {})
     });
-  }, [finished, mode, score, answers, questions, suddenDeath, onComplete]);
+  }, [finished, mode, score, answers, questions, suddenDeath, onComplete, boardId, roundId]);
 
   const wagerPoints = useMemo(
     () => answers.reduce((sum, a) => sum + (typeof a.pts === 'number' ? a.pts : a.isCorrect ? 1 : 0), 0),
@@ -539,6 +547,17 @@ export default function QuizSimulator({
           <div><dt>Per question</dt><dd>{formatTime(Math.round(seconds / Math.max(1, total)))}</dd></div>
           <div><dt>{wager ? 'Points' : 'Added to vault'}</dt><dd>{wager ? wagerPoints : missedCount}</dd></div>
         </dl>
+
+        {boardId && (
+          <BoardPanel
+            time={{
+              roundId,
+              board: boardId,
+              activeMs: Math.max(1000, Math.round(seconds * 1000)),
+              wallMs: Math.max(1000, Math.round(seconds * 1000))
+            }}
+          />
+        )}
 
         {hardestCommunity && (
           <p className="quiz-note">

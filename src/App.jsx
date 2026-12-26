@@ -446,13 +446,16 @@ export default function App() {
   // `countsForStreak` is false for an earlier day's Daily five (?day=): its
   // first finish counts in the totals, but only today's play keeps a streak.
   // `day` is the Daily five's own date: a replay of it adds nothing.
-  const handleComplete = useCallback((result, { countsForStreak = true, day = null } = {}) => {
-    const { score, total, answers, questionIds } = result;
+  const handleComplete = useCallback((result, { countsForStreak = true, day = null, boardDay = null } = {}) => {
+    const { score, total, answers, questionIds, time } = result;
 
     setRecentIds((prev) => [...questionIds, ...prev.filter((id) => !questionIds.includes(id))].slice(0, RECENT_MEMORY));
     setSeen((prev) => addSeen(prev, questionIds));
     if (day && !firstFinish('daily', day)) return;
     setActivity((prev) => recordActivity(prev, localDateKey()));
+    if (time?.board) {
+      postResult({ time, day: boardDay || day || null, score, total });
+    }
 
     setStats((prev) => {
       const today = localDateKey();
@@ -595,7 +598,7 @@ export default function App() {
       <WeeklyPaper
         scores={weeklyScores}
         onPaperDone={handlePaperDone}
-        onComplete={handleComplete}
+        onComplete={(result, weekKey) => handleComplete(result, { boardDay: weekKey })}
         onMissed={handleMissed}
         onCorrect={handleCorrect}
         vaultIds={vaultIds}

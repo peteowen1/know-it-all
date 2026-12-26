@@ -1,6 +1,5 @@
 import React from 'react';
-// Only what the rounds use; see scripts/build-game-slices.mjs.
-import data from '../../data/oddOne.json';
+import { ODD_ONES } from '../../data/oddOnes';
 import { buildOddRounds, ROUNDS } from './oddLogic';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
@@ -32,7 +31,7 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
     if (!daily) clearDay();
     const date = daily ? day || localDateKey() : localDateKey();
     const seed = daily ? date : `${Date.now()}`;
-    setGame({ daily, date, rounds: buildOddRounds(data.categories, { seed }), index: 0, results: [], clock: newClock() });
+    setGame({ daily, date, rounds: buildOddRounds(ODD_ONES, { seed }), index: 0, results: [], clock: newClock() });
   };
 
   if (!game) {
@@ -47,6 +46,7 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
             {entry.plays ? ` ${entry.plays} played · best ${entry.best}/${ROUNDS}.` : ''}
           </>
         }
+        note={`${ODD_ONES.length} handcrafted Good Weekend-style odd-one-out puzzles across Aussie culture, science, food, sport and wordplay.`}
       >
         <EarlierDays day={day} />
         <div className="setup-actions">
@@ -124,7 +124,7 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
       {done && (
         <>
           <p className="play-fact">
-            The link: <strong>{r.link}</strong>. {r.odd} is {r.oddLink.replace(/^A /, 'a ')}.
+            The link: <strong>{r.link}</strong>. {r.why || `${r.odd} is ${r.oddLink.replace(/^A /, 'a ')}.`}
           </p>
           <NextBar onClick={() => setGame({ ...game, index: index + 1 })}>
             {index < rounds.length - 1 ? 'Next round' : 'Results'}
