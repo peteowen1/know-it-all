@@ -38,7 +38,7 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
     return (
       <GameSetup
         title="Odd one out"
-        section="lab"
+        section="puzzles"
         onExit={onExit}
         record={
           <>
@@ -63,7 +63,7 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
   if (index >= rounds.length) {
     return (
       <GameResults
-        data-section="lab"
+        data-section="puzzles"
         eyebrow="Odd one out"
         hero={`${score} / ${rounds.length}`}
         score={score}
@@ -102,7 +102,7 @@ export default function OddOneOut({ stats, times = {}, onRoundComplete, onExit }
   };
 
   return (
-    <GameCard data-section="lab">
+    <GameCard data-section="puzzles">
       <PlayHead left={`Round ${index + 1} of ${rounds.length}`}>
         {clock && <Pill><ClockPill clock={clock} /></Pill>}
         <Pill variant="accent">{score} right</Pill>

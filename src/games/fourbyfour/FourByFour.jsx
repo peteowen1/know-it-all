@@ -14,6 +14,7 @@ import { ClockPill, RoundTime } from '../shared/RoundClock';
 import { clockSetter, useRoundClock } from '../shared/useRoundClock';
 
 const MISTAKES = 4;
+const EMPTY_MARKS = {};
 const LEVEL_EMOJI = { 1: '🟩', 2: '🟦', 3: '🟧', 4: '🟥' };
 const MARK_LEVELS = [
   { id: 1, name: 'Mint' },
@@ -77,7 +78,7 @@ export default function FourByFour({ stats, times = {}, onRoundComplete, onExit 
     return (
       <GameSetup
         title="Four by four"
-        section="lab"
+        section="puzzles"
         onExit={onExit}
         record={
           <>
@@ -123,7 +124,7 @@ export default function FourByFour({ stats, times = {}, onRoundComplete, onExit 
 
 function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
   const { puzzle, tiles, selected, solved, mistakes, message, over } = game;
-  const marks = game.marks || {};
+  const marks = game.marks || EMPTY_MARKS;
   const [shaking, setShaking] = useState(false);
   const [paintColor, setPaintColor] = useState(null);
   const holdTimerRef = useRef(null);
@@ -195,6 +196,20 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
   const clearMarks = () => {
     setPaintColor(null);
     setGame({ ...game, marks: {}, message: null });
+  };
+
+  const fullMarkGroups = useMemo(
+    () =>
+      MARK_LEVELS.map((m) => ({
+        ...m,
+        items: remaining.filter((t) => marks[t.text] === m.id).map((t) => t.text)
+      })).filter((g) => g.items.length === 4),
+    [remaining, marks]
+  );
+
+  const selectMarkedGroup = (items) => {
+    setPaintColor(null);
+    setGame({ ...game, selected: items, message: null });
   };
 
   const toggle = (text) => {
@@ -280,7 +295,7 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
   if (over) {
     return (
       <GameResults
-        data-section="lab"
+        data-section="puzzles"
         eyebrow={game.daily ? `${daysOwn(game.date === localDateKey() ? null : game.date)} four by four` : 'Four by four'}
         hero={won ? (mistakes === 0 ? 'Perfect' : 'Solved') : 'Out of guesses'}
         verdict={won ? (mistakes === 0 ? 'Four groups, no mistakes.' : `Solved with ${mistakes} mistake${mistakes === 1 ? '' : 's'}.`) : 'Here are the four groups.'}
@@ -318,7 +333,7 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
   }
 
   return (
-    <GameCard data-section="lab" width="sm">
+    <GameCard data-section="puzzles" width="sm">
       <div className="play-head">
         <p className="play-progress">{game.daily ? `${daysOwn(game.date === localDateKey() ? null : game.date)} four by four` : 'Four by four'}</p>
         {clock && <Pill><ClockPill clock={clock} /></Pill>}
@@ -375,19 +390,43 @@ function Board({ game, setGame, clock, times, onFinish, onAgain, onSetup }) {
       <div className="fbf-marks-bar" role="toolbar" aria-label="Pencil marks">
         <span className="fbf-marks-label">Mark</span>
         <div className="fbf-swatches">
-          {MARK_LEVELS.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className="fbf-swatch"
-              data-level={m.id}
-              aria-pressed={paintColor === m.id}
-              aria-label={paintColor === m.id ? `Stop marking ${m.name}` : `Mark tiles ${m.name}`}
-              title={paintColor === m.id ? `Stop marking ${m.name}` : `Paint ${m.name} (or right-click / hold a tile)`}
-              onClick={() => setPaintColor((c) => (c === m.id ? null : m.id))}
-            />
-          ))}
+          {MARK_LEVELS.map((m) => {
+            const full = fullMarkGroups.find((g) => g.id === m.id);
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className="fbf-swatch"
+                data-level={m.id}
+                aria-pressed={paintColor === m.id}
+                aria-label={paintColor === m.id ? `Stop marking ${m.name}` : `Mark tiles ${m.name}`}
+                title={
+                  full
+                    ? `Paint ${m.name} (double-click to select all 4)`
+                    : paintColor === m.id
+                      ? `Stop marking ${m.name}`
+                      : `Paint ${m.name} (or right-click / hold a tile)`
+                }
+                onClick={() => setPaintColor((c) => (c === m.id ? null : m.id))}
+                onDoubleClick={() => {
+                  if (full) selectMarkedGroup(full.items);
+                }}
+              />
+            );
+          })}
         </div>
+        {fullMarkGroups.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            className="fbf-mark-btn fbf-pick-group"
+            data-level={g.id}
+            onClick={() => selectMarkedGroup(g.items)}
+            title={`Select all 4 ${g.name.toLowerCase()}-marked tiles`}
+          >
+            <span className="fbf-pick-dot" aria-hidden="true" /> Select 4
+          </button>
+        ))}
         {Object.keys(marks).length > 1 && (
           <button type="button" className="fbf-mark-btn" onClick={groupByMark} title="Sort marked tiles together by colour">
             <Layers size={13} aria-hidden="true" /> Group

@@ -31,6 +31,31 @@ export function dailyDoneToday(today = localDateKey()) {
   return new Set(Object.keys(done).filter((tab) => done[tab] === today));
 }
 
+// Per-day score snapshots for today's dailies (`{ tab: { d, s, t } }`), used to
+// populate Coffee Run share cards and Beat-my-Coffee-Run comparisons.
+const SCORES = 'daily_scores';
+
+export function recordDailyScore(tab, score, total, date = localDateKey()) {
+  if (!tab || typeof score !== 'number') return;
+  const cur = getStored(SCORES, {}, isObject);
+  if (cur[tab]?.d === date) return;
+  setStored(SCORES, {
+    ...cur,
+    [tab]: { d: date, s: score, ...(typeof total === 'number' && total > 0 ? { t: total } : {}) }
+  });
+}
+
+export function dailyScoresToday(today = localDateKey()) {
+  const cur = getStored(SCORES, {}, isObject);
+  const out = {};
+  for (const [tab, v] of Object.entries(cur)) {
+    if (v && v.d === today && typeof v.s === 'number') {
+      out[tab] = { score: v.s, total: typeof v.t === 'number' ? v.t : null };
+    }
+  }
+  return out;
+}
+
 // Which daily rounds have already counted in the totals, as { 'game:YYYY-MM-DD': 1 }.
 // Replaying a day's round (today's again, or an earlier day's from ?day=) is
 // allowed, but only the first finish adds to plays, scores and the Progress

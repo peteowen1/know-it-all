@@ -21,6 +21,78 @@ import { EXTRA_DECKS } from '../src/data/flashcardsExtra.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const QDIR = join(HERE, '..', 'src', 'data', 'questions');
 const CHECKS = join(HERE, '..', 'src', 'data', 'factChecks.json');
+const COUNTRIES_FILE = join(HERE, '..', 'src', 'data', 'countries.json');
+
+// Stem-vs-distractor category guards: catches giveaway options that do not
+// satisfy the category named in the question (e.g. non-capitals on "Which
+// Scandinavian capital?", moons on "Which planet?", non-presidents on "Which
+// US president?").
+const rawCountries = JSON.parse(readFileSync(COUNTRIES_FILE, 'utf8'));
+const countryRows = Array.isArray(rawCountries) ? rawCountries : Object.values(rawCountries).flat();
+const VALID_CAPITALS = new Set([
+  ...countryRows.flatMap((c) => {
+    if (!c || typeof c !== 'object') return [];
+    const cap = c.capital || c.capitals;
+    return (Array.isArray(cap) ? cap : [cap]).filter(Boolean).map((x) => String(x).toLowerCase());
+  }),
+  'edinburgh', 'cardiff', 'belfast', 'melbourne', 'sydney', 'brisbane', 'perth', 'adelaide', 'hobart', 'darwin', 'canberra',
+  'washington, dc', 'washington, d.c.', 'washington dc', 'bogotá', 'bogota', 'brasília', 'brasilia',
+  'sri jayawardenepura kotte', 'la paz', 'sucre', 'chișinău', 'chisinau', 'asunción', 'asuncion', 'lomé', 'lome',
+  'richmond', 'annapolis', 'harrisburg', 'winnipeg', 'victoria', 'edmonton', 'yellowknife', 'iqaluit', 'regina', 'whitehorse',
+  'ottawa', 'toronto', 'quebec city', 'halifax', 'fredericton', 'charlottetown', "st john's", 'st petersburg', 'kyoto',
+  'constantinople', 'thebes', 'memphis', 'cusco', 'tenochtitlan', 'carthage', 'bonn', 'rio de janeiro', 'karachi', 'lagos',
+  'yangon', 'almaty', 'tel aviv', 'jerusalem', 'hong kong', 'macau', 'nuuk', 'torshavn',
+]);
+const VALID_PLANETS = new Set(['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
+const VALID_CONTINENTS = new Set(['africa', 'antarctica', 'asia', 'australia', 'oceania', 'europe', 'north america', 'south america']);
+const VALID_OCEANS = new Set(['pacific ocean', 'atlantic ocean', 'indian ocean', 'southern ocean', 'arctic ocean', 'pacific', 'atlantic', 'indian', 'southern', 'arctic']);
+const VALID_AUS_STATES = new Set(['new south wales', 'victoria', 'queensland', 'south australia', 'western australia', 'tasmania']);
+const VALID_US_STATES = new Set(['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new hampshire','new jersey','new mexico','new york','north carolina','north dakota','ohio','oklahoma','oregon','pennsylvania','rhode island','south carolina','south dakota','tennessee','texas','utah','vermont','virginia','washington','west virginia','wisconsin','wyoming']);
+const VALID_AUS_PMS = new Set(['edmund barton','alfred deakin','chris watson','george reid','andrew fisher','joseph cook','billy hughes','william morris hughes','stanley bruce','james scullin','joseph lyons','earle page','robert menzies','arthur fadden','john curtin','frank forde','ben chifley','harold holt','john mcewen','john gorton','william mcmahon','gough whitlam','malcolm fraser','bob hawke','paul keating','john howard','kevin rudd','julia gillard','tony abbott','malcolm turnbull','scott morrison','anthony albanese']);
+const VALID_US_PRES = new Set(['george washington','john adams','thomas jefferson','james madison','james monroe','john quincy adams','andrew jackson','martin van buren','william henry harrison','john tyler','james k. polk','james polk','zachary taylor','millard fillmore','franklin pierce','james buchanan','abraham lincoln','andrew johnson','ulysses s. grant','ulysses grant','rutherford b. hayes','james a. garfield','james garfield','chester a. arthur','chester arthur','grover cleveland','benjamin harrison','william mckinley','theodore roosevelt','teddy roosevelt','william howard taft','woodrow wilson','warren g. harding','warren harding','calvin coolidge','herbert hoover','franklin d. roosevelt','franklin roosevelt','fdr','harry s. truman','harry truman','dwight d. eisenhower','dwight eisenhower','john f. kennedy','john kennedy','jfk','lyndon b. johnson','lyndon johnson','lbj','richard nixon','gerald ford','jimmy carter','ronald reagan','george h. w. bush','george h.w. bush','george bush','bill clinton','george w. bush','barack obama','donald trump','joe biden','joseph biden']);
+
+const STEM_CATEGORY_GUARDS = [
+  {
+    name: 'capital',
+    test: (s) => /\bwhich\s+(?:[A-Za-z-]+\s+){0,3}capital\b/i.test(s) && !/state capital|provincial capital|ancient capital|former capital|capital of\b/i.test(s),
+    set: VALID_CAPITALS,
+  },
+  {
+    name: 'planet',
+    test: (s) => /\bwhich\s+(?:[A-Za-z-]+\s+){0,2}planet\b/i.test(s) && !/dwarf planet|exoplanet|fictional planet|planet's|planet in Star Wars/i.test(s),
+    set: VALID_PLANETS,
+  },
+  {
+    name: 'continent',
+    test: (s) => /\bwhich\s+(?:[A-Za-z-]+\s+){0,2}continent\b/i.test(s) && !/continent's/i.test(s),
+    set: VALID_CONTINENTS,
+  },
+  {
+    name: 'ocean',
+    test: (s) => /\bwhich\s+(?:[A-Za-z-]+\s+){0,2}ocean\b/i.test(s) && !/ocean's/i.test(s),
+    set: VALID_OCEANS,
+  },
+  {
+    name: 'Australian state',
+    test: (s) => /\bwhich\s+Australian\s+state\b/i.test(s) && !/state or territory/i.test(s),
+    set: VALID_AUS_STATES,
+  },
+  {
+    name: 'US state',
+    test: (s) => /\bwhich\s+(?:US|U\.S\.|American)\s+state\b/i.test(s),
+    set: VALID_US_STATES,
+  },
+  {
+    name: 'Australian prime minister',
+    test: (s) => /\bwhich\s+Australian\s+prime\s+minister\b/i.test(s),
+    set: VALID_AUS_PMS,
+  },
+  {
+    name: 'US president',
+    test: (s) => /\bwhich\s+(?:US|U\.S\.|American)\s+president\b/i.test(s),
+    set: VALID_US_PRES,
+  },
+];
 
 const VALID_CATEGORIES = [
   'aus_history', 'geography', 'science', 'arts_lit',
@@ -187,6 +259,18 @@ for (const q of all) {
     const stem = normStem(q.question);
     if (seenStems.has(stem)) fail(id, `duplicate question stem (also ${seenStems.get(stem)})`);
     else seenStems.set(stem, id);
+
+    // Stem-vs-distractor category guard (only fires when the answer itself
+    // belongs to the category, so non-matching questions never false-positive).
+    const normEnt = (x) => String(x || '').toLowerCase().replace(/^the\s+/, '').trim();
+    for (const guard of STEM_CATEGORY_GUARDS) {
+      if (guard.test(q.question) && guard.set.has(normEnt(q.answer))) {
+        const bad = (q.distractors || []).filter((d) => !guard.set.has(normEnt(d)));
+        if (bad.length) {
+          fail(id, `stem asks for a ${guard.name}, but distractor(s) [${bad.join(', ')}] do not fit`);
+        }
+      }
+    }
   }
 }
 

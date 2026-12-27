@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Check, Coffee, Flame, Pin, Share2 } from 'lucide-react';
+import { ArrowRight, Check, Coffee, Flame, Pin, Share2, X } from 'lucide-react';
 import { GAMES, SECTIONS } from '../games/registry';
 import { gameEntry } from '../lib/gameStats';
 import { localDateKey, saturdayKey } from '../lib/dates';
@@ -8,9 +8,16 @@ import { unfinishedRounds } from '../lib/unfinished';
 import { prefetchDailyBundle } from '../lib/prefetch';
 import { shareDay, shareOrCopy } from '../lib/share';
 import { coffeeRunGames, TODAY_TABS } from '../lib/coffeeRun';
+import { coffeeChallengeUrl } from '../lib/transfer';
 import GameIcon from './ui/GameIcon';
 import { Button } from './ui';
-import { dailyDoneToday } from '../lib/dailyDone';
+import { dailyDoneToday, dailyScoresToday } from '../lib/dailyDone';
+
+const formatStepScore = (tab, entry) => {
+  if (!entry || typeof entry.score !== 'number') return null;
+  if (tab === 'connections') return entry.score ? 'Solved' : 'Missed';
+  return entry.total ? `${entry.score}/${entry.total}` : `${entry.score}`;
+};
 
 /**
  * The home screen: every game, grouped by section. Each section sets its own
@@ -18,7 +25,17 @@ import { dailyDoneToday } from '../lib/dailyDone';
  * `recordFormat` in games/registry.js. On a phone a card is one row: the
  * record if there is one, the blurb if not (index.css, "Hub on a phone").
  */
-export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weeklyScores, pinned = [], onTogglePin }) {
+export default function GameHub({
+  onOpen,
+  gameStats,
+  quizStats,
+  vaultDue,
+  weeklyScores,
+  pinned = [],
+  onTogglePin,
+  coffeeChallenge = null,
+  onClearCoffeeChallenge
+}) {
   useEffect(() => {
     prefetchDailyBundle();
   }, []);
@@ -31,6 +48,7 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   // everyone, ticked once finished (lib/dailyDone.js). The Saturday paper
   // ticks for the week.
   const done = dailyDoneToday();
+  const todayScores = dailyScoresToday();
   const today = TODAY_TABS.map((tab) => GAMES.find((g) => g.tab === tab)).filter(Boolean);
   const isDone = (g) => (g.tab === 'weekly' ? Boolean(weeklyScores?.[saturdayKey()]) : done.has(g.tab));
   const doneCount = today.filter(isDone).length;
@@ -43,15 +61,33 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
   const pinnedSet = new Set(pinned);
   const pinnedGames = pinned.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean);
 
-  // Today's Coffee Run: 3 bite-sized dailies — adapts to pinned daily games if you pin them.
-  const coffeeGames = coffeeRunGames(pinned);
+  // Today's Coffee Run: 3 bite-sized dailies — follows an incoming friend
+  // challenge if opened from #coffee=..., otherwise adapts to pinned dailies.
+  const challengeGames = coffeeChallenge?.tabs?.length
+    ? coffeeChallenge.tabs.map((t) => GAMES.find((g) => g.tab === t)).filter(Boolean)
+    : [];
+  const coffeeGames = challengeGames.length ? challengeGames : coffeeRunGames(pinned);
   const coffeeDoneCount = coffeeGames.filter(isDone).length;
   const nextCoffee = coffeeGames.find((g) => !isDone(g)) || null;
 
   const shareCoffeeRun = async () => {
-    const names = coffeeGames.map((g) => `${isDone(g) ? '✅' : '⬜'} ${g.title}`).join(' · ');
-    const host = typeof window !== 'undefined' ? window.location.origin.replace(/^https?:\/\//, '') : 'know-it-all.fyi';
-    const text = `Know-It-All · Coffee Run · ${shareDay()}\n☕ ${coffeeDoneCount} / ${coffeeGames.length} done\n${names}\n${host}`;
+    const myName = getStored('ghost_name', '');
+    const names = coffeeGames
+      .map((g) => {
+        const sc = formatStepScore(g.tab, todayScores[g.tab]);
+        return `${isDone(g) ? '✅' : '⬜'} ${g.title}${sc ? ` ${sc}` : ''}`;
+      })
+      .join(' · ');
+    const url =
+      typeof window !== 'undefined'
+        ? coffeeChallengeUrl({
+            name: myName,
+            date: localDateKey(),
+            tabs: coffeeGames.map((g) => g.tab),
+            scores: todayScores
+          })
+        : 'https://know-it-all.fyi';
+    const text = `Know-It-All · Coffee Run · ${shareDay()}\n☕ ${coffeeDoneCount}/${coffeeGames.length} done\n${names}\nBeat my Coffee Run: ${url}`;
     const res = await shareOrCopy(text);
     setCoffeeShared(res);
     setTimeout(() => setCoffeeShared(null), 2500);
@@ -74,7 +110,9 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
           <div className="coffee-run-title">
             <Coffee size={18} aria-hidden="true" />
             <div>
-              <h2 id="coffee-title">Today&apos;s Coffee Run</h2>
+              <h2 id="coffee-title">
+                {coffeeChallenge ? `Beat ${coffeeChallenge.name}'s Coffee Run` : "Today's Coffee Run"}
+              </h2>
               <p>
                 {coffeeDoneCount === coffeeGames.length
                   ? 'All three morning dailies done. Nice start.'
@@ -82,20 +120,40 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
               </p>
             </div>
           </div>
-          {nextCoffee ? (
-            <Button variant="primary" size="sm" onClick={() => onOpen(nextCoffee.tab)}>
-              {coffeeDoneCount === 0 ? 'Start run' : `Next: ${nextCoffee.title}`}
-              <ArrowRight size={15} aria-hidden="true" />
-            </Button>
-          ) : (
-            <Button variant="secondary" size="sm" onClick={shareCoffeeRun}>
-              {coffeeShared === 'copied' ? <><Check size={15} aria-hidden="true" /> Copied</> : <><Share2 size={15} aria-hidden="true" /> Share run</>}
-            </Button>
-          )}
+          <div className="coffee-run-actions">
+            {nextCoffee ? (
+              <Button variant="primary" size="sm" onClick={() => onOpen(nextCoffee.tab)}>
+                {coffeeDoneCount === 0 ? 'Start run' : `Next: ${nextCoffee.title}`}
+                <ArrowRight size={15} aria-hidden="true" />
+              </Button>
+            ) : null}
+            {coffeeDoneCount >= 1 && (
+              <Button variant={nextCoffee ? 'secondary' : 'primary'} size="sm" onClick={shareCoffeeRun}>
+                {coffeeShared === 'copied' ? (
+                  <><Check size={15} aria-hidden="true" /> Copied</>
+                ) : (
+                  <><Share2 size={15} aria-hidden="true" /> {nextCoffee ? 'Challenge' : 'Beat my run'}</>
+                )}
+              </Button>
+            )}
+            {coffeeChallenge && onClearCoffeeChallenge && (
+              <button
+                type="button"
+                className="icon-btn coffee-dismiss"
+                aria-label="Dismiss Coffee Run challenge"
+                title="Dismiss challenge"
+                onClick={onClearCoffeeChallenge}
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
         <div className="coffee-steps">
           {coffeeGames.map((g, idx) => {
             const finished = isDone(g);
+            const myScore = formatStepScore(g.tab, todayScores[g.tab]);
+            const targetScore = coffeeChallenge ? formatStepScore(g.tab, coffeeChallenge.scores?.[g.tab]) : null;
             return (
               <button
                 key={g.id}
@@ -109,6 +167,17 @@ export default function GameHub({ onOpen, gameStats, quizStats, vaultDue, weekly
                 </span>
                 <GameIcon id={g.id} size={16} />
                 <span>{g.title}</span>
+                {(myScore || targetScore) && (
+                  <span className="coffee-step-score">
+                    {targetScore && myScore
+                      ? `${myScore} vs ${targetScore}`
+                      : targetScore
+                        ? targetScore === 'Solved' || targetScore === 'Missed'
+                          ? `${coffeeChallenge.name}: ${targetScore}`
+                          : `Beat ${targetScore}`
+                        : myScore}
+                  </span>
+                )}
               </button>
             );
           })}

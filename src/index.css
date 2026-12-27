@@ -145,6 +145,7 @@
 
 /* A section root (hub section, or the game screen) sets its accent. */
 [data-section='weekend'] { --accent: var(--accent-weekend); }
+[data-section='puzzles'] { --accent: var(--brand); }
 [data-section='geo'] { --accent: var(--accent-geo); }
 [data-section='pop'] { --accent: var(--accent-pop); }
 [data-section='words'] { --accent: var(--accent-words); }
@@ -1803,4 +1804,21 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   gap: var(--s-2);
+}
+.coffee-run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.coffee-step-score {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  padding-left: 4px;
+  border-left: 1px solid var(--line-strong);
+}
+.coffee-dismiss {
+  width: 30px;
+  height: 30px;
 }

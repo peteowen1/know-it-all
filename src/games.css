@@ -328,6 +328,12 @@
   cursor: pointer;
 }
 .fbf-mark-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+.fbf-pick-group { color: var(--ink); border-color: var(--pick-color); background: color-mix(in srgb, var(--pick-color) 16%, var(--surface-2)); }
+.fbf-pick-group[data-level='1'] { --pick-color: var(--level-1); }
+.fbf-pick-group[data-level='2'] { --pick-color: var(--level-2); }
+.fbf-pick-group[data-level='3'] { --pick-color: var(--level-3); }
+.fbf-pick-group[data-level='4'] { --pick-color: var(--level-4); }
+.fbf-pick-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--pick-color); display: inline-block; }
 .fbf-marks-hint {
   flex-basis: 100%;
   text-align: center;
