@@ -85,9 +85,9 @@ export const HOW_IT_WORKS = {
     source: 'Number-one songs and films, Best Picture and Emmy winners, leaders taking office and famous births, from the same data as the other games. Events without a single clear year are left out.'
   },
   'year-guess': {
-    play: 'Three clues from one year. Type the year.',
-    score: 'The exact year scores 10, and two fewer for every year out.',
-    source: 'The same events as Timeline.'
+    play: 'Three clues from one year across world news, Australian history, music, film and sport. Pick from four years (Easy) or type the year yourself (Hard).',
+    score: 'The exact year scores 10, and two fewer for every year out. In Hard mode a miss of 5+ years gets an earlier/later hint and a second try for half points.',
+    source: '76 handcrafted year cards covering every year from 1950 to 2025.'
   },
   pointless: {
     play: 'Give one right answer for each category, the rarer the better.',
@@ -105,9 +105,9 @@ export const HOW_IT_WORKS = {
     source: 'The weekend quiz questions, using only those whose first clue holds the answer, after a playtest removed rounds that gave nothing to go on.'
   },
   'who-am-i': {
-    play: 'A famous person in three clues: what they are, the year they were born, then their best-known work. Type a guess at any point, or wait for four names to choose from, all with the same first name.',
+    play: 'A famous person in three progressive clues, cryptic to clear. Type a name or surname at any point, or wait for Clue 4 to pick from four plausible names.',
     score: '4 points on the first clue, then 3, 2, and 1 for picking from the four. A surname is enough, and small typos are fine.',
-    source: "The Famous first names data: each name's best-known people by English Wikipedia readership since 2016, with Wikipedia's own short descriptions. Best-known works are the films, songs, books or teams Wikidata links them to, ranked by how many Wikipedias cover each."
+    source: '100 handcrafted Good Weekend-style biographies across Australian icons, science, history, sport, music and cinema.'
   },
   'match-curve': {
     play: 'Four famous people and four curves of how much their English Wikipedia page was read each month. Tap a name, then the curve you think is theirs; check when all four are placed.',

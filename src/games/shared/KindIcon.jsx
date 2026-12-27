@@ -3,7 +3,7 @@
 import React from 'react';
 import { Baby, Film, Globe, Landmark, Music, Star, Trophy, Tv } from 'lucide-react';
 
-const TIMELINE = { music: Music, film: Film, oscars: Trophy, tv: Tv, leaders: Landmark, people: Baby };
+const TIMELINE = { music: Music, film: Film, oscars: Trophy, sport: Trophy, tv: Tv, leaders: Landmark, world: Globe, people: Baby };
 const OBSCURE = { geo: Globe, people: Star, music: Music, film: Film };
 
 export default function KindIcon({ kind, set = 'timeline', size = 20 }) {

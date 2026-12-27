@@ -1,6 +1,6 @@
 import React from 'react';
-import data from '../../data/timeline.json';
-import { buildYearRounds, roundPoints, earnsRetry, guessedYearFact, ROUNDS } from './nameYearLogic';
+import { YEAR_CARDS } from '../../data/yearCards';
+import { buildCuratedYearRounds, roundPoints, earnsRetry, guessedYearFact, ROUNDS } from './nameYearLogic';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
 import { gameEntry } from '../../lib/gameStats';
@@ -35,7 +35,7 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
     if (!daily) clearDay();
     const date = daily ? day || localDateKey() : localDateKey();
     const seed = daily ? date : `${Date.now()}`;
-    setGame({ daily, date, rounds: buildYearRounds(data.events, { seed }), index: 0, guesses: [], firsts: {}, pending: null, input: '', mode: answerMode, clock: newClock() });
+    setGame({ daily, date, rounds: buildCuratedYearRounds(YEAR_CARDS, { seed }), index: 0, guesses: [], firsts: {}, pending: null, input: '', mode: answerMode, clock: newClock() });
   };
 
   if (!game) {
@@ -46,10 +46,12 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
         onExit={onExit}
         record={
           <>
-            Three clues from one year. Exact year scores 10, two fewer for every year out. {ROUNDS} rounds.
+            Three cross-domain clues from one year — world headlines, Aussie moments, music, film and sport.
+            Exact year scores 10, two fewer for every year out. {ROUNDS} rounds.
             {entry.plays ? ` ${entry.plays} played · best ${entry.best}/${ROUNDS * 10}.` : ''}
           </>
         }
+        note={`${YEAR_CARDS.length} handcrafted years (${YEAR_CARDS[0].year}–${YEAR_CARDS.at(-1).year}), three clues each.`}
       >
         <SetupRow
           label="Answer"
@@ -138,7 +140,8 @@ export default function NameTheYear({ stats, times = {}, answerMode, onAnswerMod
     }
   };
   const pts = answered ? pointsAt(index) : null;
-  const fact = answered && pts < 10 ? guessedYearFact(guesses[index], r.year, data.events) : null;
+  const yearFacts = YEAR_CARDS.flatMap((c) => c.clues.map((cl) => ({ year: c.year, kind: cl.kind, text: cl.text })));
+  const fact = answered && pts < 10 ? guessedYearFact(guesses[index], r.year, yearFacts) : null;
 
   return (
     <GameCard data-section="lab">

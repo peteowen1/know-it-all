@@ -1,12 +1,16 @@
 import React, { useMemo, useState } from 'react';
-import { Award, CalendarDays, Check, Compass, Flame, Hash, Library, ScrollText, ShieldCheck, Target, TrendingUp } from 'lucide-react';
+import { Award, CalendarDays, Check, Coffee, Compass, Flame, Hash, Library, Newspaper, ScrollText, Share2, ShieldCheck, Target, TrendingUp } from 'lucide-react';
 import { CATEGORY_LIST, DIFFICULTIES } from '../data/categories';
 import { GAMES, SECTIONS } from '../games/registry';
 import { gameEntry } from '../lib/gameStats';
 import { formatClock } from '../lib/roundClock';
 import { buildHeatmapDays } from '../lib/activity';
+import { saturdayKey } from '../lib/dates';
+import { dailyDoneToday } from '../lib/dailyDone';
+import { coffeeRunGames } from '../lib/coffeeRun';
+import { shareDay, shareOrCopy } from '../lib/share';
 import { formatIntervals, INTERVALS, GRADUATED_BOX } from '../lib/scheduler';
-import { Card, CategoryIcon, Chip, Pill } from './ui';
+import { Button, Card, CategoryIcon, Chip, Pill } from './ui';
 import GameIcon from './ui/GameIcon';
 import ProgressTransfer from './ProgressTransfer';
 
@@ -74,6 +78,7 @@ export default function AnalyticsDashboard({
   const [sortCol, setSortCol] = useState('plays');
   const [sortDir, setSortDir] = useState('desc');
   const [showAllGames, setShowAllGames] = useState(false);
+  const [wrapShared, setWrapShared] = useState(null);
 
   const weaknessCount = vaultSummary?.total ?? 0;
   const categoryStats = stats.categoryStats || {};
@@ -97,6 +102,32 @@ export default function AnalyticsDashboard({
   const heatDays = useMemo(() => buildHeatmapDays(activity, 24), [activity]);
   const activeDays = useMemo(() => heatDays.filter((d) => d.count > 0).length, [heatDays]);
   const totalActivityRounds = useMemo(() => heatDays.reduce((s, d) => s + d.count, 0), [heatDays]);
+
+  // Last 7 days for the Sunday / Weekly Wrap card.
+  const weekDays = useMemo(() => {
+    const letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    return heatDays.slice(-7).map((d) => ({
+      ...d,
+      letter: letters[new Date(`${d.date}T12:00:00`).getDay()]
+    }));
+  }, [heatDays]);
+  const weekActiveDays = useMemo(() => weekDays.filter((d) => d.count > 0).length, [weekDays]);
+  const weekRounds = useMemo(() => weekDays.reduce((s, d) => s + d.count, 0), [weekDays]);
+  const thisWeekPaper = weeklyScores?.[saturdayKey()] || null;
+  const doneToday = dailyDoneToday();
+  const coffeeGames = coffeeRunGames();
+  const coffeeDone = coffeeGames.filter((g) => doneToday.has(g.tab)).length;
+
+  const shareWeeklyWrap = async () => {
+    const strip = weekDays.map((d) => (d.count > 0 ? '🟩' : '⬜')).join('');
+    const paperLine = thisWeekPaper ? `🗞️ Saturday paper: ${thisWeekPaper.score}/${thisWeekPaper.total}` : '🗞️ Saturday paper: still to play';
+    const streakPart = stats.streak ? ` · 🔥 ${stats.streak}-day streak` : '';
+    const host = typeof window !== 'undefined' ? window.location.origin.replace(/^https?:\/\//, '') : 'know-it-all.fyi';
+    const text = `Know-It-All · Weekly Wrap · ${shareDay()}\n${strip}  ${weekActiveDays}/7 days · ${weekRounds} rounds${streakPart}\n${paperLine}\n☕ Coffee Run today: ${coffeeDone}/${coffeeGames.length}\n${host}`;
+    const res = await shareOrCopy(text);
+    setWrapShared(res);
+    setTimeout(() => setWrapShared(null), 2500);
+  };
 
   // Cross-game table rows (every game in registry.js, including quiz & weekly).
   const allGameRows = useMemo(() => {
@@ -214,6 +245,50 @@ export default function AnalyticsDashboard({
         <h2>Progress</h2>
         <p>Across the quiz and every game: where you are strong, where you are not, and what to drill next.</p>
       </div>
+
+      <Card className="weekly-wrap-card">
+        <div className="weekly-wrap-head">
+          <div>
+            <h3>This week&apos;s wrap</h3>
+            <p className="weekly-wrap-sub">
+              {weekActiveDays}/7 days active · {fmt(weekRounds)} round{weekRounds === 1 ? '' : 's'} this week
+              {stats.streak ? ` · ${stats.streak}-day streak` : ''}
+            </p>
+          </div>
+          <Button variant="secondary" size="sm" onClick={shareWeeklyWrap}>
+            {wrapShared === 'copied' ? (
+              <><Check size={15} aria-hidden="true" /> Copied</>
+            ) : (
+              <><Share2 size={15} aria-hidden="true" /> Share wrap</>
+            )}
+          </Button>
+        </div>
+        <div className="weekly-wrap-body">
+          <div className="weekly-strip" role="img" aria-label={`${weekActiveDays} of 7 days active this week`}>
+            {weekDays.map((d) => (
+              <div key={d.date} className="weekly-day" data-active={d.count > 0 ? 'true' : undefined} title={`${d.date}: ${d.count} round${d.count === 1 ? '' : 's'}`}>
+                <span className="weekly-day-dot">{d.count > 0 ? d.count : ''}</span>
+                <span className="weekly-day-letter">{d.letter}</span>
+              </div>
+            ))}
+          </div>
+          <div className="weekly-wrap-pills">
+            <button type="button" className="weekly-wrap-pill" onClick={() => onOpenGame?.('weekly')}>
+              <Newspaper size={15} aria-hidden="true" />
+              <span>
+                Saturday paper:{' '}
+                <strong>{thisWeekPaper ? `${thisWeekPaper.score}/${thisWeekPaper.total}` : 'Play now'}</strong>
+              </span>
+            </button>
+            <button type="button" className="weekly-wrap-pill" onClick={() => onOpenGame?.('home')}>
+              <Coffee size={15} aria-hidden="true" />
+              <span>
+                Coffee Run today: <strong>{coffeeDone}/{coffeeGames.length}</strong>
+              </span>
+            </button>
+          </div>
+        </div>
+      </Card>
 
       <div className="stats-grid">
         <div className="stat-tile">

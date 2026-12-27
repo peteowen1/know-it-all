@@ -27,7 +27,10 @@ import { addSeen, countSeen, hasSeen, mergeSeen, coerceSeen } from '../src/lib/s
 import { recordActivity, mergeActivity, coerceActivity, buildHeatmapDays } from '../src/lib/activity.js';
 import { rowMatches } from '../src/games/lists/listMatch.js';
 import { buildRound, sameYear, scoreOrder } from '../src/games/timeline/timelineLogic.js';
-import { buildYearRounds, yearPoints, roundPoints, earnsRetry, guessedYearFact } from '../src/games/nameyear/nameYearLogic.js';
+import { buildYearRounds, buildCuratedYearRounds, yearPoints, roundPoints, earnsRetry, guessedYearFact } from '../src/games/nameyear/nameYearLogic.js';
+import { YEAR_CARDS } from '../src/data/yearCards.js';
+import { buildCuratedWhoRounds, guessIsRight } from '../src/games/whoami/whoLogic.js';
+import { WHO_PROFILES } from '../src/data/whoProfiles.js';
 import { geoNames, pickCategories, scoreGuess } from '../src/games/obscure/obscureLogic.js';
 import { filmPool, formatGross, ratioRange, nextFilm, firstFilms, madeMore, YEAR_WINDOW } from '../src/games/boxoffice/boxLogic.js';
 import { playableCodes, pickTargets, ROUND } from '../src/games/map/mapLogic.js';
@@ -2159,6 +2162,47 @@ test('coffee challenge: encode/decode roundtrips name, tabs and scores cleanly',
   assert.equal(decoded.scores.daily.total, 5);
   assert.equal(decoded.scores['clue-ladder'].score, 16);
   assert.equal(decodeCoffeeChallenge('not-valid'), null);
+});
+
+test('curated who am i: 100 handcrafted profiles with 3 clues, 4 distinct options, and alias/surname matching', () => {
+  assert.ok(WHO_PROFILES.length >= 100);
+  const ids = new Set();
+  for (const p of WHO_PROFILES) {
+    assert.ok(!ids.has(p.id), `dup ${p.id}`);
+    ids.add(p.id);
+    assert.equal(p.clues.length, 3, p.id);
+    assert.equal(p.decoys.length, 3, p.id);
+    assert.equal(new Set([p.name, ...p.decoys].map((x) => x.toLowerCase())).size, 4, p.id);
+    // Clues must never give away the person's full name.
+    for (const c of p.clues) {
+      assert.ok(!c.toLowerCase().includes(p.name.toLowerCase()), `name leak in ${p.id}: ${c}`);
+    }
+  }
+  const rounds = buildCuratedWhoRounds(WHO_PROFILES, { seed: '2026-12-27' });
+  assert.equal(rounds.length, 5);
+  assert.equal(rounds[0].options.length, 4);
+  assert.ok(guessIsRight('Warnie', { id: 'who_001', name: 'Shane Warne', first: 'Shane', aliases: ['Warnie'] }));
+  assert.ok(guessIsRight('Warne', { id: 'who_001', name: 'Shane Warne', first: 'Shane', aliases: ['Warnie'] }));
+  assert.ok(guessIsRight('Beyonce', { id: 'who_064', name: 'Beyoncé', first: 'Beyoncé', aliases: [] }));
+});
+
+test('curated name the year: 76 handcrafted years (1950-2025) with 3 clues each and no year leaks', () => {
+  assert.equal(YEAR_CARDS.length, 76);
+  const years = new Set();
+  for (const c of YEAR_CARDS) {
+    assert.ok(!years.has(c.year), `dup year ${c.year}`);
+    years.add(c.year);
+    assert.equal(c.clues.length, 3, String(c.year));
+    for (const cl of c.clues) {
+      assert.ok(!cl.text.includes(String(c.year)), `year leak in ${c.year}: ${cl.text}`);
+    }
+  }
+  const rounds = buildCuratedYearRounds(YEAR_CARDS, { seed: '2026-12-27' });
+  assert.equal(rounds.length, 5);
+  for (const r of rounds) {
+    assert.equal(r.options.length, 4);
+    assert.ok(r.options.includes(r.year));
+  }
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);

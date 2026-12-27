@@ -1822,3 +1822,91 @@ button { cursor: pointer; }
   width: 30px;
   height: 30px;
 }
+
+/* ---- Progress Weekly Wrap card ---- */
+.weekly-wrap-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+  border-color: var(--accent);
+}
+.weekly-wrap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.weekly-wrap-head h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+.weekly-wrap-sub {
+  margin: 2px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.weekly-wrap-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.weekly-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.weekly-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.weekly-day-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.weekly-day[data-active='true'] .weekly-day-dot {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: var(--on-level);
+}
+.weekly-day-letter {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.weekly-wrap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.weekly-wrap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.weekly-wrap-pill:hover {
+  border-color: var(--accent);
+}

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-// Each first name's top 15 only (scripts/build-game-slices.mjs).
-import data from '../../data/whoAmI.json';
-import { buildWhoRounds, guessIsRight, whoPoints, yearText, ROUNDS, RUNGS } from './whoLogic';
+import { WHO_PROFILES } from '../../data/whoProfiles';
+import { buildCuratedWhoRounds, guessIsRight, whoPoints, yearText, ROUNDS, RUNGS } from './whoLogic';
 import { localDateKey } from '../../lib/dates';
 import { useDaySave, daysOwn, clearDay } from '../../lib/day';
 import { gameEntry } from '../../lib/gameStats';
@@ -16,7 +15,7 @@ import '../clueladder/clueladder.css';
 
 const MAX = ROUNDS * RUNGS;
 const boardOf = (g) => `who-am-i:${g.daily ? 'daily' : 'random'}`;
-const RUNG_LABEL = ['', 'Who', 'Born', 'Known for'];
+const RUNG_LABEL = ['', 'The hook', 'The turning point', 'The signature'];
 
 /**
  * Who am I: a famous person in three clues, vaguest first (what they are, the
@@ -40,7 +39,7 @@ export default function WhoAmI({ stats, times = {}, onRoundComplete, onExit }) {
     const date = daily ? day || localDateKey() : localDateKey();
     const seed = daily ? date : `${Date.now()}`;
     setGuess('');
-    setGame({ daily, date, rounds: buildWhoRounds(data.names, { seed }), index: 0, rung: 1, misses: [], results: [], clock: newClock() });
+    setGame({ daily, date, rounds: buildCuratedWhoRounds(WHO_PROFILES, { seed }), index: 0, rung: 1, misses: [], results: [], clock: newClock() });
   };
 
   if (!game) {
@@ -51,11 +50,12 @@ export default function WhoAmI({ stats, times = {}, onRoundComplete, onExit }) {
         onExit={onExit}
         record={
           <>
-            A famous person in three clues: what they are, the year they were born, their best-known work. Guess
-            early for more points: 4, 3, 2, then 1 for picking from four names. {ROUNDS} people.
+            A famous person in three progressive clues, cryptic to clear. Guess early for more points: 4, 3, 2,
+            then 1 for picking from four names. {ROUNDS} people.
             {entry.plays ? ` ${entry.plays} played · best ${entry.best}/${MAX}.` : ''}
           </>
         }
+        note={`${WHO_PROFILES.length} handcrafted biographies across Australian icons, history, science, sport, music and film.`}
       >
         <EarlierDays day={day} />
         <div className="setup-actions">
@@ -99,8 +99,8 @@ export default function WhoAmI({ stats, times = {}, onRoundComplete, onExit }) {
   const done = results.length > index;
   const res = done ? results[index] : null;
   const shown = done ? RUNGS : rung;
-  // A round saved before works clues existed (2026-10-20) still has its first name.
-  const clues = [r.knownFor, yearText(r.born), r.known || r.first];
+  // Supports both new curated 3-clue profiles and any saved older rounds.
+  const clues = Array.isArray(r.clues) ? r.clues : [r.knownFor, yearText(r.born), r.known || r.first];
 
   const finish = (points, extra) => {
     const next = [...results, { points, ...extra }];
