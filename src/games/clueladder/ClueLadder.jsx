@@ -72,7 +72,7 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
 
   if (failed) {
     return (
-      <GameSetup title="Clue ladder" section="lab" onExit={onExit} record="The questions would not load. Check your connection and try again.">
+      <GameSetup title="Clue ladder" section="puzzles" onExit={onExit} record="The questions would not load. Check your connection and try again.">
         <div className="setup-actions">
           <Button variant="primary" icon="RotateCcw" onClick={() => window.location.reload()}>Try again</Button>
         </div>
@@ -94,7 +94,7 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
     return (
       <GameSetup
         title="Clue ladder"
-        section="lab"
+        section="puzzles"
         onExit={onExit}
         record={
           <>
@@ -119,7 +119,7 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
   if (index >= rounds.length) {
     return (
       <GameResults
-        data-section="lab"
+        data-section="puzzles"
         eyebrow="Clue ladder"
         hero={`${total} / ${MAX} points`}
         score={total}
@@ -191,7 +191,7 @@ export default function ClueLadder({ stats, times = {}, onRoundComplete, onExit 
   const texts = [ladder.hook, ladder.explanation, q.question];
 
   return (
-    <GameCard data-section="lab" className="cl">
+    <GameCard data-section="puzzles" className="cl">
       <PlayHead left={`Question ${index + 1} of ${rounds.length}`}>
         {clock && <Pill><ClockPill clock={clock} /></Pill>}
         <Pill variant="accent">{total} pts</Pill>

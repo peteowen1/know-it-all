@@ -15,10 +15,10 @@ import BANK_STATS from './data/bankStats.json';
 import { localDateKey, previousDateKey } from './lib/dates';
 import { advanceStreak } from './lib/streak';
 import { ArrowRight, Check, Coffee } from 'lucide-react';
-import { onDailyDone, firstFinish, dailyDoneToday } from './lib/dailyDone';
+import { onDailyDone, firstFinish, dailyDoneToday, recordDailyScore } from './lib/dailyDone';
 import { coffeeRunGames } from './lib/coffeeRun';
 import { normaliseVault, recordMiss, recordHit, dueEntries, vaultSummary } from './lib/scheduler';
-import { readChallengeFromUrl, clearChallengeFromUrl } from './lib/transfer';
+import { readChallengeFromUrl, clearChallengeFromUrl, readCoffeeChallengeFromUrl } from './lib/transfer';
 import { pathForTab, tabForPath } from './lib/route';
 import { useDay, dayLabel, searchWithDay } from './lib/day';
 import { EarlierDays } from './components/ui';
@@ -342,6 +342,9 @@ export default function App() {
     if (day && !firstFinish(gameId, day)) return;
     const { time, ...rest } = result;
     const date = localDateKey();
+    if (day && day === date && typeof rest.score === 'number') {
+      recordDailyScore(gameId, rest.score, rest.total, day);
+    }
     setGameStats((prev) => recordRound(prev, gameId, { ...rest, date, newPlay: !resumed }));
     if (!resumed) setActivity((prev) => recordActivity(prev, date));
     // Timed games pass `time` (src/lib/roundClock.js finishClock). After the
@@ -452,6 +455,7 @@ export default function App() {
     setRecentIds((prev) => [...questionIds, ...prev.filter((id) => !questionIds.includes(id))].slice(0, RECENT_MEMORY));
     setSeen((prev) => addSeen(prev, questionIds));
     if (day && !firstFinish('daily', day)) return;
+    if (day && day === localDateKey()) recordDailyScore('daily', score, total, day);
     setActivity((prev) => recordActivity(prev, localDateKey()));
     if (time?.board) {
       postResult({ time, day: boardDay || day || null, score, total });
@@ -511,10 +515,39 @@ export default function App() {
   // A challenge link is read once on mount and then stripped from the address
   // bar, so refreshing or sharing the page later doesn't silently drop the
   // reader back into someone else's round.
+  const [coffeeChallenge, setCoffeeChallenge] = useState(() => {
+    const fromUrl = readCoffeeChallengeFromUrl();
+    if (fromUrl) {
+      try { sessionStorage.setItem('kia_coffee_challenge', JSON.stringify(fromUrl)); } catch { /* ignore */ }
+      return fromUrl;
+    }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('kia_coffee_challenge') || 'null');
+      return saved && Array.isArray(saved.tabs) ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const dismissCoffeeChallenge = useCallback(() => {
+    setCoffeeChallenge(null);
+    try { sessionStorage.removeItem('kia_coffee_challenge'); } catch { /* ignore */ }
+  }, []);
+
   useEffect(() => {
     const challenge = readChallengeFromUrl();
-    if (challenge) startChallenge(challenge).then((opened) => opened && clearChallengeFromUrl());
-  }, [startChallenge]);
+    if (challenge) {
+      startChallenge(challenge).then((opened) => opened && clearChallengeFromUrl());
+      return;
+    }
+    const coffee = readCoffeeChallengeFromUrl();
+    if (coffee) {
+      setCoffeeChallenge(coffee);
+      try { sessionStorage.setItem('kia_coffee_challenge', JSON.stringify(coffee)); } catch { /* ignore */ }
+      clearChallengeFromUrl();
+      setActiveTab('home', { replace: true });
+    }
+  }, [startChallenge, setActiveTab]);
 
   const overallAccuracy = stats.totalAnswered
     ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100)
@@ -542,6 +575,8 @@ export default function App() {
         weeklyScores={weeklyScores}
         pinned={pinned}
         onTogglePin={togglePin}
+        coffeeChallenge={coffeeChallenge}
+        onClearCoffeeChallenge={dismissCoffeeChallenge}
       />
     ),
     flags: () => countryQuiz('flags'),
@@ -741,14 +776,16 @@ export default function App() {
   const coffeeBanner = useMemo(() => {
     void dailyTick;
     if (activeTab === 'home') return null;
-    const run = coffeeRunGames(pinned);
+    const run = coffeeChallenge?.tabs?.length
+      ? coffeeChallenge.tabs.map((t) => GAMES.find((g) => g.tab === t)).filter(Boolean)
+      : coffeeRunGames(pinned);
     if (!run.some((g) => g.tab === activeTab)) return null;
     const done = dailyDoneToday();
     if (!done.has(activeTab)) return null;
     const doneCount = run.filter((g) => done.has(g.tab)).length;
     const nextLeg = run.find((g) => !done.has(g.tab)) || null;
     return { doneCount, total: run.length, nextLeg };
-  }, [activeTab, pinned, dailyTick]);
+  }, [activeTab, pinned, dailyTick, coffeeChallenge]);
 
   return (
     <div className="app-layout">

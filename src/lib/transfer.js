@@ -272,3 +272,68 @@ export function clearChallengeFromUrl() {
   // history entry, so Back would drop the user into the challenge again.
   window.history.replaceState(null, '', window.location.pathname + window.location.search);
 }
+
+// ------------------------------------------------------------ coffee run share
+
+/**
+ * Pack a 3-game Coffee Run challenge into a compact URL fragment (`#coffee=...`)
+ * so a friend sees the exact 3 games and scores to beat, with zero server state.
+ */
+export function encodeCoffeeChallenge({ name = '', date = '', tabs = [], scores = {} }) {
+  const cleanTabs = tabs.filter((t) => typeof t === 'string').slice(0, 3);
+  const cleanScores = {};
+  for (const t of cleanTabs) {
+    const v = scores[t];
+    if (v && typeof v.score === 'number') {
+      cleanScores[t] = typeof v.total === 'number' && v.total > 0 ? [v.score, v.total] : [v.score];
+    }
+  }
+  const cleanName = String(name || '').trim().slice(0, 24);
+  return b64encode(
+    JSON.stringify({
+      v: 1,
+      d: String(date || '').slice(0, 10),
+      ...(cleanName ? { n: cleanName } : {}),
+      t: cleanTabs,
+      s: cleanScores
+    })
+  );
+}
+
+export function decodeCoffeeChallenge(fragment) {
+  if (!fragment) return null;
+  try {
+    const parsed = JSON.parse(b64decode(fragment));
+    if (parsed?.v !== 1 || !Array.isArray(parsed.t) || !parsed.t.length) return null;
+    const tabs = parsed.t.filter((x) => typeof x === 'string').slice(0, 3);
+    if (!tabs.length) return null;
+    const scores = {};
+    if (parsed.s && typeof parsed.s === 'object') {
+      for (const tab of tabs) {
+        const pair = parsed.s[tab];
+        if (Array.isArray(pair) && typeof pair[0] === 'number') {
+          scores[tab] = { score: pair[0], total: typeof pair[1] === 'number' ? pair[1] : null };
+        }
+      }
+    }
+    return {
+      date: typeof parsed.d === 'string' ? parsed.d.slice(0, 10) : '',
+      name: typeof parsed.n === 'string' && parsed.n.trim() ? parsed.n.trim().slice(0, 24) : 'Your friend',
+      tabs,
+      scores
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function coffeeChallengeUrl(payload) {
+  const { origin, pathname, hostname } = window.location;
+  const base = hostname === OLD_HOST ? pathname : '/';
+  return `${origin}${base}#coffee=${encodeCoffeeChallenge(payload)}`;
+}
+
+export function readCoffeeChallengeFromUrl() {
+  const match = window.location.hash.match(/^#coffee=(.+)$/);
+  return match ? decodeCoffeeChallenge(match[1]) : null;
+}

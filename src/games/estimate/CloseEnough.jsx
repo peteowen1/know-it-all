@@ -39,7 +39,7 @@ export default function CloseEnough({ stats, times = {}, onRoundComplete, onExit
     return (
       <GameSetup
         title="Close enough"
-        section="lab"
+        section="puzzles"
         onExit={onExit}
         record={
           <>
@@ -68,7 +68,7 @@ export default function CloseEnough({ stats, times = {}, onRoundComplete, onExit
     ];
     return (
       <GameResults
-        data-section="lab"
+        data-section="puzzles"
         eyebrow="Close enough"
         hero={`${total} / ${maxTotal}`}
         score={total}
@@ -145,7 +145,7 @@ export default function CloseEnough({ stats, times = {}, onRoundComplete, onExit
   };
 
   return (
-    <GameCard data-section="lab">
+    <GameCard data-section="puzzles">
       <PlayHead left={`Question ${index + 1} of ${EST_ROUNDS}`}>
         {clock && <Pill><ClockPill clock={clock} /></Pill>}
         <Pill variant="accent">{total} pts</Pill>

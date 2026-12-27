@@ -422,10 +422,12 @@ export default function QuizSimulator({
       : null;
 
     const shareRows = roundBreakdown
-      ? roundBreakdown.map(
-          (r) =>
-            `R${r.number} ${r.hits.map((ok) => (ok ? '🟩' : '🟥')).join('')} ${r.right}/${r.total}${r.kind !== 'standard' ? ' ★' : ''}`
-        )
+      ? roundBreakdown.map((r) => {
+          // Keep Round 3 Mystery Connection spoiler-free in shared text while
+          // still naming the themed round cleanly.
+          const tag = r.kind === 'mystery' ? '★ Mystery' : r.kind === 'themed' ? `★ ${r.label}` : r.label;
+          return `R${r.number} ${tag} · ${r.hits.map((ok) => (ok ? '🟩' : '🟥')).join('')} ${r.right}/${r.total}`;
+        })
       : undefined;
 
     const hardestCommunity = communityStats

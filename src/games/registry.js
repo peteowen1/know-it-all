@@ -12,10 +12,11 @@
 
 export const SECTIONS = [
   { id: 'weekend', accent: 'var(--accent-weekend)', title: 'The weekend paper', blurb: 'General knowledge, the way the Saturday quiz asks it.' },
+  { id: 'puzzles', accent: 'var(--brand)', title: 'Daily puzzles', blurb: 'Connections, links, sequences and estimations. Handcrafted and fresh every day.' },
   { id: 'geo', accent: 'var(--accent-geo)', title: 'Geography', blurb: 'Flags, capitals and how many people live where.' },
   { id: 'pop', accent: 'var(--accent-pop)', title: 'Pop culture', blurb: 'Charts, box office, awards and famous faces, by year or decade.' },
   { id: 'words', accent: 'var(--accent-words)', title: 'Words', blurb: 'Build your vocabulary: synonyms, opposites and meanings.' },
-  { id: 'lab', accent: 'var(--accent-lab)', title: 'The lab', blurb: 'New kinds of trivia game. Rough edges expected.' }
+  { id: 'lab', accent: 'var(--accent-lab)', title: 'The lab', blurb: 'Data-driven experiments and side games.' }
 ];
 
 const played = (e) => `${e.plays} played`;
@@ -121,12 +122,39 @@ export const GAMES = [
     recordFormat: byPoints(15)
   },
 
-  // -------------------------------------------------------------------- lab
+  // ----------------------------------------------------------- daily puzzles
   {
-    id: 'connections', section: 'lab', tab: 'connections', icon: 'LayoutGrid', title: 'Four by four',
+    id: 'connections', section: 'puzzles', tab: 'connections', icon: 'LayoutGrid', title: 'Four by four',
     blurb: 'Sixteen answers, four hidden groups. Connections for quizzers.',
     recordFormat: byPct
   },
+  {
+    id: 'missing-link', section: 'puzzles', tab: 'missing-link', icon: 'Link', title: 'Missing link',
+    blurb: 'Four clues, rarest first. Name the link early to score more.',
+    recordFormat: byPoints(20)
+  },
+  {
+    id: 'what-comes-4th', section: 'puzzles', tab: 'what-comes-4th', icon: 'ArrowRight', title: 'What comes 4th?',
+    blurb: 'Three clues in order. Call the 4th item early for 5, 3 or 2 points.',
+    recordFormat: byPoints(25)
+  },
+  {
+    id: 'close-enough', section: 'puzzles', tab: 'close-enough', icon: 'Scale', title: 'Close enough',
+    blurb: 'Five surprising numbers a day. Closer guesses score up to 100 each.',
+    recordFormat: byPoints(500)
+  },
+  {
+    id: 'odd-one-out', section: 'puzzles', tab: 'odd-one-out', icon: 'Puzzle', title: 'Odd one out',
+    blurb: 'Three share a link, one does not. Spot it.',
+    recordFormat: (e) => (e.plays ? `${played(e)} · best ${e.best} of 5` : null)
+  },
+  {
+    id: 'clue-ladder', section: 'puzzles', tab: 'clue-ladder', icon: 'Lightbulb', title: 'Clue ladder',
+    blurb: 'Clues get easier as you climb. Name it early for more points.',
+    recordFormat: byPoints(20)
+  },
+
+  // -------------------------------------------------------------------- lab
   {
     id: 'timeline', section: 'lab', tab: 'timeline', icon: 'Hourglass', title: 'Timeline',
     blurb: 'Put five songs, films, leaders and births in order.',
@@ -141,16 +169,6 @@ export const GAMES = [
     id: 'pointless', section: 'lab', tab: 'pointless', icon: 'Gem', title: 'Obscure-est',
     blurb: 'Rarer right answers score more. Bhutan beats India.',
     recordFormat: byPoints(500)
-  },
-  {
-    id: 'missing-link', section: 'lab', tab: 'missing-link', icon: 'Link', title: 'Missing link',
-    blurb: 'Four clues, rarest first. Name the link early to score more.',
-    recordFormat: byPoints(20)
-  },
-  {
-    id: 'odd-one-out', section: 'lab', tab: 'odd-one-out', icon: 'Puzzle', title: 'Odd one out',
-    blurb: 'Three share a link, one does not. Spot it.',
-    recordFormat: (e) => (e.plays ? `${played(e)} · best ${e.best} of 5` : null)
   },
   {
     id: 'match-curve', section: 'lab', tab: 'match-curve', icon: 'TrendingUp', title: 'Fame lines',
@@ -178,11 +196,6 @@ export const GAMES = [
     recordFormat: byPoints(20)
   },
   {
-    id: 'clue-ladder', section: 'lab', tab: 'clue-ladder', icon: 'Lightbulb', title: 'Clue ladder',
-    blurb: 'Clues get easier as you climb. Name it early for more points.',
-    recordFormat: byPoints(20)
-  },
-  {
     id: 'twin-flags', section: 'lab', tab: 'twin-flags', icon: 'Eye', title: 'Twin flags',
     blurb: 'Two flags that look almost the same. Which one is it?',
     recordFormat: byPoints(10)
@@ -191,15 +204,5 @@ export const GAMES = [
     id: 'scramble', section: 'lab', tab: 'scramble', icon: 'Shuffle', title: 'Scramble',
     blurb: 'Unscramble the letters of a country or a capital city.',
     recordFormat: byPoints(20)
-  },
-  {
-    id: 'close-enough', section: 'lab', tab: 'close-enough', icon: 'Scale', title: 'Close enough',
-    blurb: 'Five surprising numbers a day. Closer guesses score up to 100 each.',
-    recordFormat: byPoints(500)
-  },
-  {
-    id: 'what-comes-4th', section: 'lab', tab: 'what-comes-4th', icon: 'ArrowRight', title: 'What comes 4th?',
-    blurb: 'Three clues in order. Call the 4th item early for 5, 3 or 2 points.',
-    recordFormat: byPoints(25)
   }
 ];

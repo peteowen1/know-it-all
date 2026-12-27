@@ -16,7 +16,8 @@ import {
   promote, recordMiss, recordHit, describeDue, vaultSummary
 } from '../src/lib/scheduler.js';
 import {
-  exportProgress, importProgress, mergeProgress, encodeChallenge, decodeChallenge
+  exportProgress, importProgress, mergeProgress, encodeChallenge, decodeChallenge,
+  encodeCoffeeChallenge, decodeCoffeeChallenge
 } from '../src/lib/transfer.js';
 import { localDateKey, previousDateKey, addDaysToKey, daysBetween, saturdayKey } from '../src/lib/dates.js';
 import { countryPool, pickDistractors, buildGeoRound, nextChallenger, formatPopulation, countryInText } from '../src/games/geo/geoPool.js';
@@ -2141,6 +2142,23 @@ test('odd one out: 120 handcrafted rounds with 4 distinct options and clear expl
   assert.equal(rounds.length, 5);
   assert.equal(rounds[0].options.length, 4);
   assert.equal(rounds[0].options[rounds[0].oddIndex], rounds[0].odd);
+});
+
+test('coffee challenge: encode/decode roundtrips name, tabs and scores cleanly', () => {
+  const code = encodeCoffeeChallenge({
+    name: 'Pete',
+    date: '2026-12-27',
+    tabs: ['daily', 'connections', 'clue-ladder'],
+    scores: { daily: { score: 4, total: 5 }, connections: { score: 1, total: 1 }, 'clue-ladder': { score: 16, total: 20 } }
+  });
+  const decoded = decodeCoffeeChallenge(code);
+  assert.equal(decoded.name, 'Pete');
+  assert.equal(decoded.date, '2026-12-27');
+  assert.deepEqual(decoded.tabs, ['daily', 'connections', 'clue-ladder']);
+  assert.equal(decoded.scores.daily.score, 4);
+  assert.equal(decoded.scores.daily.total, 5);
+  assert.equal(decoded.scores['clue-ladder'].score, 16);
+  assert.equal(decodeCoffeeChallenge('not-valid'), null);
 });
 
 console.log(`\n${pass} passed, ${failures.length} failed`);
