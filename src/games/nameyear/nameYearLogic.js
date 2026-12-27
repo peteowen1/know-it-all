@@ -87,6 +87,27 @@ export function buildYearRounds(events, { seed = Date.now(), count = ROUNDS } = 
 }
 
 /**
+ * Five curated Name the year rounds from handcrafted 3-clue year cards
+ * (src/data/yearCards.js). Years stay at least three apart and options remain
+ * inside the card range.
+ */
+export function buildCuratedYearRounds(cards, { seed = Date.now(), count = ROUNDS } = {}) {
+  const rand = makeRng(hashString(`nameyear:curated:${seed}`));
+  const lastYear = Math.max(...cards.map((c) => c.year));
+  const picked = [];
+  for (const card of shuffle(cards, rand)) {
+    if (picked.some((p) => Math.abs(p.year - card.year) < 3)) continue;
+    picked.push(card);
+    if (picked.length === count) break;
+  }
+  return picked.map((card) => ({
+    year: card.year,
+    clues: card.clues,
+    options: yearOptions(card.year, rand, lastYear)
+  }));
+}
+
+/**
  * Four choices for easy mode: the year and three others within six years,
  * at least two apart from each other so the options are distinguishable.
  * None is later than `lastYear`, the newest year the timeline has.
